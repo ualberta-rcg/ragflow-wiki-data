@@ -112,7 +112,7 @@ Doing a test calculation (cores: 4): ... Done
 
 Les résultats du dernier test se trouvent dans le fichier <code>test.txt</code> qui se trouvera dans le répertoire courant.
 
-= Exemple de script =
+= Exemple de script pour une tâche =
 Le script suivant est un exemple de parallélisation hybride OpenMP et MPI.
 Ici, virtualenv se trouve dans votre répertoire $HOME et les ensembles de données sont dans  $SCRATCH comme ci-dessus.
 {{File
@@ -132,11 +132,8 @@ export GPAW_SETUP_PATH=/scratch/$USER/gpaw-setups-0.9.20000
 
 srun --cpus-per-task=$OMP_NUM_THREADS gpaw python my_gpaw_script.py
 }}
-<div class="mw-translate-fuzzy">
 Le scrip utilise un nœud simple avec 8 rangs MPI (ntasks) et 4 fils OpenMP par rang MPI  pour un total de 32 CPU.
-Vous voudrez probablement modifier ces valeurs pour que le produit corresponde au nombre de cœurs d'un nœud entier 
-(soit 32 sur [[Graham/fr|Graham]], 40 sur [[Béluga]] et [[Niagara/fr|Niagara]], 48 sur [[Cedar/fr|Cedar]] ou 64 sur [[Narval]]).
-</div>
+Vous voudrez probablement modifier ces valeurs pour que le produit corresponde au nombre de cœurs d'un nœud entier; voir [[National systems/Systèmes nationaux]] ou le guide de démarrage pour votre grappe.
 
 Le fait de configurer  <code>OMP_NUM_THREADS</code> comme expliqué ci-dessus fait en sorte qu'il a toujours la même valeur que cpus-per-task ou 1 quand cpus-per-task n'est pas défini.
 Le chargement des modules <code>gcc/9.3.0</code> et  <code>openmpi/4.0.3</code> fait en sorte que la bonne bibliothèque MPI est utilisée pour la tâche, la même qui a été utilisée pour construire les wheels.

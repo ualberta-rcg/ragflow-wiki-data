@@ -4,65 +4,68 @@ slug: "nextflow"
 lang: "en"
 
 source_wiki_title: "Nextflow/en"
-source_hash: "3b26e1267ed3ed7eea553c5fd1530f65"
-last_synced: "2026-04-25T23:42:08.699101+00:00"
-last_processed: "2026-04-26T00:21:32.455377+00:00"
+source_hash: "cf3801663aec8b32fe039b6dbc620b25"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T03:59:42.782793+00:00"
 
 tags:
   - software
 
 keywords:
+  - "java OutOfMemoryError"
+  - "SRR6357073_1.fastq.gz"
+  - "raw.githubusercontent.com"
   - "Nextflow"
-  - "Wiki Category"
-  - "rna-seq pipeline"
-  - "environment variable"
-  - "NXF_SINGULARITY_CACHEDIR"
-  - "NXF_OPTS"
-  - "RNAseq pipeline"
-  - "nf-core pipelines"
-  - "nf-test"
+  - "java.lang.OutOfMemoryError"
+  - "GC Failed to create worker thread"
   - "Apptainer"
-  - "Singularity"
-  - "Alliance clusters"
-  - "samplesheet.csv"
-  - "Category:Software"
-  - "Slurm"
-  - "rnaseq pipeline"
-  - "sample sheet"
-  - "Software Category"
-  - "username"
-  - "container utility"
-  - "fastq.gz"
-  - "SIGBUS error"
-  - "scientific workflows"
-  - "job script"
-  - "Software"
-  - "Category"
-  - "leveldb.mmap=false"
+  - "Slurm job script"
+  - "leveldb.mmap"
+  - "unable to create native thread"
+  - "nf-core tools"
+  - "Nextflow issues"
+  - "NXF_OPTS=\"-Dleveldb.mmap=false\""
+  - "GSE110004"
+  - "input fastq files"
+  - "rnaseq"
+  - "pip"
+  - "Nextflow main process"
+  - "SIGBUS"
+  - "nf-core rnaseq pipeline"
   - "nf-core"
+  - "rna-seq pipeline"
+  - "NXF_SINGULARITY_CACHEDIR"
+  - "container images"
+  - "Nextflow configuration"
+  - "configuration file"
+  - "nextflow"
+  - "SLURM_ACCOUNT"
+  - "nf-core pipelines"
+  - "samplesheet.csv"
+  - "ActiveProcessorCount=1"
 
 questions:
-  - "What is Nextflow, and how is it accessed on the described systems?"
-  - "What is the purpose of the Alliance-specific configuration file, and which environment variables must be set to use it properly?"
-  - "What are the required steps and software dependencies for installing nf-core and downloading pipeline containers on a login node?"
-  - "What container utility is highlighted for its strong integration with Nextflow in this setup?"
-  - "Which specific bioinformatics pipeline and version are being used as the primary example?"
-  - "What bash commands are required to create and set the environment variable for the container cache directory?"
-  - "Why is it recommended to store Nextflow container images in the `/project` space rather than the `$HOME` directory?"
-  - "What are the two main components downloaded when running the `nf-core download` command, and where is each component stored?"
-  - "What types of input files are required to run the Nextflow pipeline, and what specific modification must be made to the sample sheet?"
-  - "What specific environment variables and paths must be adapted in the provided Slurm job script to successfully launch the Nextflow pipeline?"
-  - "How can a user monitor the overall progression of the Nextflow pipeline and check the status of individual jobs within the Slurm queue?"
-  - "What are the known Java memory and SIGBUS issues associated with running Nextflow, and which specific environment variables should be configured to resolve them?"
-  - "What is the exact file path where the sample sheet should be saved?"
-  - "What specific information must the user change in the provided text before using it?"
-  - "What are the four column headers required in the sample sheet CSV format?"
-  - "What does the tag \"[[Category:Software]]\" signify in the context of a wiki or content management system?"
-  - "What types of articles or pages would typically be grouped under this specific category?"
-  - "How does the double bracket syntax function in organizing and linking metadata within this platform?"
-  - "What specific error has been reported by some users regarding the Nextflow main process?"
-  - "Which GitHub issue numbers are suspected to be connected to this Nextflow problem?"
-  - "What environment variable configuration is reported to solve the SIGBUS error?"
+  - "How do you obtain and configure the Nextflow configuration file for Alliance clusters, including setting the $SLURM_ACCOUNT environment variable?"
+  - "What modules and commands are required to install the nf-core tool on a login node for the StdEnv/2023 and StdEnv/2026 environments?"
+  - "How does the Alliance configuration control job‑submission limits and cluster‑specific resources, and why is running generic pipelines on Trillium discouraged?"
+  - "Which command is used to install the nf‑core tools Python package?"
+  - "Why can the installation of the nf‑core tools be slow and take several minutes?"
+  - "What software and container utility must be loaded to download and run the rna‑seq pipeline?"
+  - "Why should the $NXF_SINGULARITY_CACHEDIR be placed in the /project directory rather than in $HOME?"
+  - "What are the two components that the `nf-core download` command retrieves for the rnaseq pipeline, and where are each of them stored?"
+  - "Which input files must be prepared for the rnaseq workflow, and how should they be downloaded?"
+  - "What steps are needed to create and customize the `samplesheet.csv` for the nf‑core rnaseq pipeline?"
+  - "Which environment variables and Slurm directives must be set in the job script before running `sbatch nextflow_test.sh`?"
+  - "How can the “java.lang.OutOfMemoryError: unable to create native thread” issue be resolved when executing Nextflow?"
+  - "What type of data files are referenced by the URLs in the text?"
+  - "Which public repository or project do the provided fastq file URLs belong to?"
+  - "How many distinct sequencing samples are listed in the given list of URLs?"
+  - "What is the SIGBUS error that some users encounter when running the Nextflow main process?"
+  - "Which Nextflow GitHub issues are suspected to be related to this SIGBUS problem?"
+  - "How does setting the environment variable `NXF_OPTS=\"-Dleveldb.mmap=false\"` resolve the SIGBUS error?"
+  - "What is the exact error message reported and what does it suggest about memory or resource limits?"
+  - "Why does Java try to create threads equal to the number of physical cores, leading to this failure?"
+  - "How does setting `export NXF_OPTS='-XX:ActiveProcessorCount=1'` when running Nextflow fix the problem?"
 
 status:
   downloaded: true
@@ -104,15 +107,17 @@ export SLURM_ACCOUNT=def-pname
 
 This configuration contains profiles for Fir, Narval, Nibi, Rorqual, and Trillium. The appropriate cluster configuration is automatically selected based on the `$CC_CLUSTER` environment variable. It ensures that there are no more than 100 jobs in the Slurm queue and that no more than 60 jobs are submitted per minute. It contains cluster-specific information that Nextflow needs, for example that Rorqual machines have 192 cores and 750 GB of RAM with a maximum time limit of one week (168 hours).
 
-!!! warning "Discouraged Use"
+!!! warning "Trillium Usage"
     We discourage you from running nf-core pipelines or any other generic Nextflow pipeline on [Trillium](../clusters/trillium.md). We recommend running a pipeline on Trillium only if it was designed specifically for Trillium.
 
-The configuration is linked to the system you are running on, but it is also related to the pipeline itself. In this rnaseq example cpu = 1 is the default value, but steps in the pipeline can have more than that. This can get quite complicated and labels in the `nf-core-rnaseq_3.21.0/3_21_0/conf/base.config` file are used by the pipeline to identify steps with non-default configurations. We do not cover this more advanced topic here, but note that tweaking these labels could make a big difference in the queuing and execution time of your pipeline.
+The configuration is linked to the system you are running on, but it is also related to the pipeline itself. In this rnaseq example `cpu = 1` is the default value, but steps in the pipeline can have more than that. This can get quite complicated and labels in the `nf-core-rnaseq_3.21.0/3_21_0/conf/base.config` file are used by the pipeline to identify steps with non-default configurations. We do not cover this more advanced topic here, but note that tweaking these labels could make a big difference in the queuing and execution time of your pipeline.
 
-### Step 2: Install nf-core
+### Step 2. Install nf-core
 
-To use nf-core pipelines on an Alliance cluster, the pipelines must be downloaded on a **login node** because some clusters do not allow internet access from the compute nodes.
+To use nf-core pipelines on an Alliance cluster, the pipelines must be downloaded on a login node because some clusters do not allow internet access from the compute nodes.
 Run the following on a **login node** to install `nf-core`.
+
+#### StdEnv/2023
 
 ```bash
 module purge
@@ -124,10 +129,21 @@ source nf-core-env/bin/activate
 python -m pip install nf_core==2.13
 ```
 
+#### StdEnv/2026
+
+```bash
+module load StdEnv/2026
+module load python/3.15.2
+module load rust
+module load postgresql
+python -m venv nf-core-env
+source nf-core-env/bin/activate
+python -m pip install nf_core==4.2.2
+```
+
 We use `pip` to install a [Python](python.md) package to help with the setup. The nf-core tools can be slow to install; this step may take several minutes.
 
-### Step 3: Download the container images and the pipeline
-
+### Step 3. Download the container images and the pipeline
 Set the name of the pipeline to be tested, and load Nextflow and the container utility [Apptainer](containers/apptainer.md).
 Nextflow integrates well with Apptainer.
 As noted above, we are using the `rna-seq` pipeline as an example.
@@ -159,12 +175,12 @@ Run the following command to download the `rnaseq` pipeline and container images
 ```bash
 cd ~/scratch
 mkdir -p nf-test && cd nf-test
-nf-core download --container-cache-utilisation amend --container-system singularity --compress none -l docker.io -r ${PL_VERSION} -p 6 ${NFCORE_PL}
+nf-core download --container-cache-utilisation amend --container-system singularity --compress none -l docker.io -r ${PL_VERSION}  -p 6  ${NFCORE_PL}
 ```
 
 Type "Y" when you see `Include the nf-core's default institutional configuration files into the download? (Y/n)`
 
-!!! important "Workflow Components"
+!!! important
     This workflow downloads two components of `rnaseq`:
 
     1.  Container image files go into `$NXF_SINGULARITY_CACHEDIR`
@@ -173,7 +189,7 @@ Type "Y" when you see `Include the nf-core's default institutional configuration
 When the pipeline is launched, Nextflow will look at the `nextflow.config` file in the working directory and also at `~/.nextflow/config` (if it exists) in your home to control how to run the workflow.
 The nf-core pipelines all have a default configuration, a test configuration, and container configurations (singularity, podman, etc).
 
-### Step 4: Prepare the input files
+### Step 4. Prepare the input files
 
 Nextflow uses sequence files and a sample sheet as inputs.
 To download the sequence files needed for our 'rnaseq' example, run the following:
@@ -194,7 +210,8 @@ wget https://raw.githubusercontent.com/nf-core/test-datasets/rnaseq/testdata/GSE
 wget https://raw.githubusercontent.com/nf-core/test-datasets/rnaseq/testdata/GSE110004/SRR6357076_2.fastq.gz
 ```
 
-To prepare a sample sheet, copy and paste the following into `~/scratch/nf-test/samplesheet.csv` and then **change the username to your own**:
+To prepare a sample sheet, copy and paste the following into `~/scratch/nf-test/samplesheet.csv`
+and then **change the username to your own**:
 
 ```text
 sample,fastq_1,fastq_2,strandedness
@@ -210,11 +227,11 @@ RAP1_IAA_30M_REP1,/home/<username>/scratch/nf-test/input/SRR6357076_1.fastq.gz,/
 You can of course use your own data if you prefer.
 Read more [here](https://nf-co.re/rnaseq/3.2/docs/usage) about the `rnaseq` example and sample sheets.
 
-### Step 5: Create a job script
+### Step 5. Create a job script
 
 Here is the example job script for use on Fir.
 Adapt the script to use the correct:
-*   pipeline (`NFCORE_PL`) and version (`PL_VERSION`, `FD_VERSION`)
+*   pipeline (`NFCORE_PL`) and version (`PL_VERSION, FD_VERSION`)
 *   Apptainer cache path (`NXF_SINGULARITY_CACHEDIR`)
 *   Slurm account (`SLURM_ACCOUNT`)
 *   paths for `--input` and `--output`
@@ -253,25 +270,21 @@ To learn more about configurations and profiles in Nextflow, see:
 
 ## Known issues
 
-!!! note
-    Nextflow is mainly written in Java which tends to use a lot of virtual memory. On some clusters, this may be a problem when running from a login node.
+Note that Nextflow is mainly written in Java which tends to use a lot of virtual memory. On some clusters, this may be a problem when running from a login node.
 
 Be careful if you have an AWS configuration in your `~/.aws` directory, as Nextflow might complain that it can't download the pipeline test dataset with your default id.
 
 ### "unable to create native thread"
 
 The following error has been observed:
-
 ```text
 java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached
 [error][gc,task] GC Failed to create worker thread
 ```
-
 We believe this is due to Java trying to create threads to match the number of physical cores on a machine.
 Setting `export NXF_OPTS='-XX:ActiveProcessorCount=1'` when executing `nextflow` is reported to solve the problem.
 
 ### SIGBUS
-
 Some users have reported getting a `SIGBUS` error from the Nextflow main process.
 We suspect this is connected with these Nextflow issues:
 *   https://github.com/nextflow-io/nextflow/issues/842

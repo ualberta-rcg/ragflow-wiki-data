@@ -40,6 +40,7 @@ La configuration est liée au système sur lequel se fait l'exécution, mais ell
 <span id="Step_2._Install_nf-core"></span>
 ==== Étape 2, Installer nf-core ====
 
+<div class="mw-translate-fuzzy">
 Pour utiliser les pipelines nf-core sur une de nos grappes, il est nécessaire de les télécharger sur un nœud de connexion, car certaines grappes ne permettent pas l'accès à Internet à partir des nœuds de calcul.
 Exécutez la commande suivante '''sur un nœud de connexion''' pour installer <code>nf-core</code>.
 <source lang="bash">
@@ -51,6 +52,34 @@ python -m venv nf-core-env
 source nf-core-env/bin/activate
 python -m pip install nf_core==2.13
 </source>
+</div> 
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+<tabs>
+<tab name="StdEnv/2023">
+<source lang="bash">
+module purge 
+module load python/3.11
+module load rust         # New nf-core installations will error out if rust hasn't been loaded
+module load postgresql   # Python modules which list psycopg2 as a dependency may crash without postgresql here.
+python -m venv nf-core-env
+source nf-core-env/bin/activate
+python -m pip install nf_core==2.13
+</source>
+</tab>
+<tab name="StdEnv/2026">
+<source lang="bash">
+module load StdEnv/2026
+module load python/3.15.2
+module load rust
+module load postgresql
+python -m venv nf-core-env
+source nf-core-env/bin/activate
+python -m pip install nf_core==4.2.2
+</source>
+</tab>
+</tabs>
+</div>
 
 Pour faciliter la configuration, nous utilisons <code>pip</code> pour installer un paquet [[Python/fr|Python]]. L'installation des outils nf-core peut être longue; cette étape peut prendre plusieurs minutes.
 

@@ -1,0 +1,35 @@
+{{Languages}}
+< [[SubatomicPhysics]]
+__TOC__
+
+= ATLAS =
+
+ATLAS researchers using Alliance resources as a Tier-3 facility or for local analysis should follow the official ATLAS Canada setup instructions rather than building custom environments from scratch:
+
+* [https://atlas-canada.ca ATLAS Canada Tier-3 Documentation (TRIUMF TWiki)]
+* [https://atlas-canada.ca ATLAS Canada Container Guide]
+* [https://cern.ch CERN ADC Containers Deployment]
+
+= Belle II =
+
+Belle II software (<code>basf2</code>) and externals are distributed via CVMFS under <code>/cvmfs/belle.cern.ch/</code>.
+* Use an [[Apptainer]] container matching the target Enterprise Linux version required by your <code>basf2</code> release.
+* Bind <code>/cvmfs</code>, <code>/project</code>, and <code>/scratch</code> when launching your container, then initialize the Belle II environment using the standard <code>b2setup</code> scripts.
+
+= SNOLAB and Underground Experiments =
+
+Experiments based at SNOLAB (such as SNO+, DEAP-3600, PICO, SuperCDMS, nEXO, and NEWS-G) commonly rely on experiment-specific builds of ROOT, Geant4, and custom simulation frameworks (such as RAT):
+
+* '''Containerized Builds:''' Package experiment software stacks inside [[Apptainer]] <code>.sif</code> images stored in <code>/project</code> so all team members share a reproducible environment across clusters.
+* '''CVMFS Access:''' Check whether your collaboration maintains a dedicated CVMFS repository (e.g., under <code>oasis.opensciencegrid.org</code> or <code>computecanada.ca</code>) and contact the SPNT if it needs to be mounted on a specific cluster.
+
+= T2K, Hyper-Kamiokande, and TRIUMF Experiments =
+
+* '''CVMFS & Containers:''' Neutrino and nuclear physics frameworks (including ND280 software, WCSim, and Geant4-based detector simulations) run cleanly inside EL8/EL9 [[Apptainer]] containers with <code>/cvmfs</code> mounted.
+* '''GPU Acceleration:''' Photon-tracking simulations (such as Chroma or GPU-accelerated Geant4/Opticks workflows) can leverage GPU nodes on [[Narval]], [[Fir]], [[Nibi]], [[Rorqual]], or PAICE clusters ([[Killarney]], [[tamIA]], [[Vulcan]]) using Apptainer's <code>--nv</code> flag.
+
+= Adding Your Experiment =
+
+If you are a member of a Canadian subatomic physics group and would like to document recommended setup steps for your collaboration here, please edit this page or [[Getting help|submit a ticket]] with <code>[SPNT]</code> in the subject line.
+
+[[Category:SubatomicPhysics]]

@@ -1,0 +1,63 @@
+{{Languages}}
+< [[SubatomicPhysics]]
+__TOC__
+
+= Overview =
+
+The standard Alliance software environment (<code>StdEnv</code>) provides libraries via CVMFS (<code>/cvmfs/soft.computecanada.ca</code>) built with EasyBuild, rather than installing packages on the base operating system of the compute nodes. Because many HEP frameworks expect standard enterprise Linux RPMs (such as <code>HEP_OSlibs</code>) to be present on the host OS, running external experiment setups directly in the default shell can cause library conflicts.
+
+= Pre-installed Modules and Python Wheels =
+
+Several core physics and data-analysis packages are natively installed on Alliance clusters and can be loaded via [[Using modules|Lmod modules]] or installed into a [[Python#Creating_and_using_a_virtual_environment|Python virtual environment]]:
+
+* '''Modules:''' Packages such as <code>root</code>, <code>geant4</code>, <code>pythia8</code>, and <code>openmpi</code> are available as modules. Use <code>module spider <package></code> to check available versions and compatible <code>StdEnv</code> modules.
+* '''Python Wheels:''' Common HEP Python libraries (such as <code>uproot</code>, <code>awkward</code>, <code>hist</code>, <code>iminuit</code>, and <code>scikit-hep</code> tools) are available in the Alliance wheelhouse. Run <code>avail_wheels</code> on a cluster to check available versions.
+* '''Conda Warning:''' Do not install Anaconda or Miniconda directly in your <code>/home</code> or <code>/project</code> directories. See [[Anaconda]] for details. If your collaboration requires Conda, wrap it inside an [[Apptainer]] container.
+
+= CVMFS Repositories (CERN & OSG) =
+
+Many subatomic physics collaborations distribute software releases, compilers, and geometry databases through the CERN Virtual Machine File System (CVMFS). Alliance compute and login nodes mount standard repositories under <code>/cvmfs/</code>, including:
+
+* <code>/cvmfs/sft.cern.ch</code> (LCG releases, ROOT, Geant4, compilers)
+* <code>/cvmfs/atlas.cern.ch</code> and <code>/cvmfs/atlas-condb.cern.ch</code>
+* <code>/cvmfs/cms.cern.ch</code>
+* <code>/cvmfs/belle.cern.ch</code>
+* <code>/cvmfs/unpacked.cern.ch</code> (Unpacked container images)
+* <code>/cvmfs/oasis.opensciencegrid.org</code>
+
+== Setting up an LCG View ==
+For lightweight analysis or compilation using the CERN LCG software stack (which includes ROOT, Geant4, Python, and compilers), you can source an LCG view directly from <code>sft.cern.ch</code>. To avoid conflicts with the default Alliance environment, run inside a clean container matching the target OS (e.g., AlmaLinux 9 / EL9):
+
+<source lang="bash">
+# Example: Sourcing a modern LCG release for Enterprise Linux 9 (el9)
+source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-el9-gcc13-opt/setup.sh
+</source>
+
+''Note: Ensure the OS tag in the LCG path (e.g., <code>el9</code>) matches the operating system of your compute node or container.''
+
+== Requesting Additional CVMFS Repositories ==
+If your collaboration requires a CVMFS repository (from CERN, OSG, or an experiment stratum-1) that is not currently mounted on a specific cluster, please [[Getting help|submit a support ticket]] with <code>[SPNT]</code> in the subject line and provide the repository name and configuration details.
+
+= Running in Containers (Apptainer) =
+
+Because many subatomic physics frameworks assume <code>HEP_OSlibs</code> RPMs are installed—or require legacy operating systems (such as CentOS 7 or AlmaLinux 8) that differ from the host cluster OS—the '''recommended approach''' for complex workflows is using [[Apptainer]] (formerly Singularity).
+
+On all Alliance clusters (including [[Trillium]], [[Fir]], [[Narval]], [[Nibi]], and [[Rorqual]]), containers are executed using the <code>apptainer</code> command.
+
+== Container Repositories on CVMFS ==
+Two primary CVMFS repositories provide ready-to-use container images for HEP workflows:
+
+* '''WLCG Unpacked Repository (<code>/cvmfs/unpacked.cern.ch/</code>):''' Uses DUCC (Docker Unpacked CVMFS) to automatically publish container images from registries like Docker Hub and GitLab into an unpacked directory structure ready for Apptainer.
+* '''ATLAS Containers (<code>/cvmfs/atlas.cern.ch/repo/containers/</code>):''' Provides both single-file packed SIF/Singularity images (<code>.../images/singularity/</code>) and unpacked filesystem images (<code>.../fs/singularity/</code>).
+
+== Invoking a Container ==
+You can execute a container directly from CVMFS (which caches accessed files locally on the node) or pull a <code>.sif</code> image to your <code>/project</code> or <code>$SLURM_TMPDIR</code> space for repeated batch jobs:
+
+<source lang="bash">
+# Run an interactive shell inside an unpacked EL9 container with CVMFS bound
+apptainer exec --bind /cvmfs,/project,/scratch /cvmfs/unpacked.cern.ch/://docker.com /bin/bash
+</source>
+
+For details on binding filesystems, GPU passthrough, and running Apptainer inside Slurm batch scripts, see our [[Apptainer]] guide.
+
+[[Category:SubatomicPhysics]]

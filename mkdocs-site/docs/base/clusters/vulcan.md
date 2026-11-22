@@ -4,40 +4,24 @@ slug: "vulcan"
 lang: "base"
 
 source_wiki_title: "Vulcan"
-source_hash: "29726645d3285878c819f8f7fa24dc41"
-last_synced: "2026-09-20T00:48:35.777859+00:00"
-last_processed: "2026-09-20T01:56:36.306597+00:00"
+source_hash: "974b5e8a84e21d37e10b68ef183c8644"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T04:13:41.748485+00:00"
 
 tags:
   []
 
 keywords:
-  - "100Gbps Ethernet"
-  - "100 Gbps Ethernet with RoCE"
-  - "Alliance software stack"
-  - "Filesystem quotas"
-  - "Daily backup"
-  - "5 PB Dell PowerScale storage"
-  - "RoCE (RDMA over Converged Ethernet)"
-  - "Dell R760xa nodes with NVIDIA L40 GPUs"
-  - "user workloads"
-  - "Project space"
-  - "Vulcan AI cluster"
-  - "Vulcan cluster"
-  - "module-based software stack"
+  - "100 Gbps Ethernet interconnect"
   - "Pan-Canadian AI Compute Environment (PAICE)"
+  - "Vulcan cluster"
   - "Slurm scheduler"
+  - "Dell PowerScale storage (5 PB)"
 
 questions:
-  - "What are the access requirements and steps for a researcher to log in to Vulcan and submit jobs?"
-  - "What are the hardware specifications of Vulcan, including node models, CPU cores, memory, and GPU resources?"
-  - "How is Vulcan’s storage system organized, and what are the quota and backup policies for Home, Scratch, and Project spaces?"
-  - "What scheduler does the Vulcan cluster use to manage user workloads?"
-  - "How do the basic scheduling commands on Vulcan compare to those on other national systems?"
-  - "What types of software are available through Vulcan’s module‑based software stack?"
-  - "What are the distinct quota limits and backup policies for user space versus project space?"
-  - "How is inactive data managed and eventually removed according to the described policies?"
-  - "Which network technology connects the nodes, and what bandwidth and features does it provide?"
+  - "What are the hardware specifications of the Vulcan cluster, including node models, CPU cores, memory, and GPU resources?"
+  - "How can researchers request access to Vulcan, and what site‑specific policies (e.g., internet access, maximum job duration) must they follow?"
+  - "What storage spaces does Vulcan provide (home, scratch, project), and what are the quotas, backup, and purging policies for each?"
 
 status:
   downloaded: true
@@ -48,8 +32,9 @@ status:
   qa_generated: false
 ---
 
+| Key | Value |
+| :---------------- | :--------------------------------------------------------------------------------------------- |
 | Availability | April 15, 2025 |
-|---|---|
 | Login node | **vulcan.alliancecan.ca** |
 | Globus collection | [Vulcan Globus v5](https://app.globus.org/file-manager?origin_id=97bda3da-a723-4dc0-ba7e-728f35183b43) |
 | System Status Page | [https://status.alliancecan.ca/system/Vulcan](https://status.alliancecan.ca/system/Vulcan) |
@@ -60,39 +45,34 @@ status:
 This cluster is part of the Pan-Canadian AI Compute Environment (PAICE).
 
 ## Site-specific policies
-Internet access is not generally available from the compute nodes. A globally available Squid proxy is enabled by default with certain domains whitelisted. Contact [technical support](../support/technical_support.md) if you are not able to connect to a domain and we will evaluate whether it belongs on the whitelist.
 
-Maximum duration of jobs is 7 days.
+!!! warning "Internet Access"
+    Internet access is not generally available from the compute nodes. A globally available Squid proxy is enabled by default with certain domains whitelisted. Contact [technical support](../support/technical_support.md) if you are not able to connect to a domain and we will evaluate whether it belongs on the whitelist.
+
+!!! note "Maximum Job Duration"
+    The maximum duration for jobs is 7 days.
 
 Vulcan is currently open to all researchers doing research on AI or applying AI methods in their research.
 
 ## Access
 To be able to log in to Vulcan, you must [request access in CCDB](https://ccdb.alliancecan.ca/me/access_services).
-
-To be able to submit jobs, you must be a member of an AIP RAP.
-If you are a PI and you do not already have one, apply for [General Access to PAICE Systems](https://ccdb.alliancecan.ca/paice/general_access_to_paice_systems).
-
-If you are a PI and need to sponsor other researchers you will have to add them to your AIP RAP. Follow these steps to manage users:
-* Go to the "Resource Allocation Projects" table on the [CCDB home page](https://ccdb.alliancecan.ca).
-* Locate the RAPI of your AIP project (with the `aip-` prefix) and click on it to reach the RAP management page.
-* At the bottom of the RAP management page, click on "Manage RAP memberships."
-* Enter the CCRI of the user you want to add in the "Add Members" section.
+See [Accessing the PAICE clusters](../general/accessing_the_paice_clusters.md) for more information.
 
 ## Vulcan hardware specifications
 
 | Nodes | Model | CPU | Cores | System Memory | GPUs per node | Total GPUs |
-|---|---|---|---|---|---|---|
+| :---- | :---------- | :------------------------ | :---- | :------------ | :------------------ | :--------- |
 | 252 | Dell R760xa | 2 x Intel Xeon Gold 6448Y | 64 | 512 GB | 4 x NVIDIA L40s 48GB | 1008 |
 
 ## Storage system
 
 **Vulcan**'s storage system uses a combination of NVMe flash and HDD storage running on the Dell PowerScale platform with a total usable capacity of approximately 5PB. Home, Scratch, and Project are on the same Dell PowerScale system.
 
-| | |
-|---|---|
-| **Home space** | * Location of /home directories.<br>* Each /home directory has a small fixed [quota](../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies).<br>* Not allocated via [RAS](https://alliancecan.ca/en/services/advanced-research-computing/accessing-resources/rapid-access-service) or [RAC](https://alliancecan.ca/en/services/advanced-research-computing/accessing-resources/resource-allocation-competition). Larger requests go to the /project space.<br>* Has daily backup |
+| Space | Details |
+| :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home space** | * Location of `/home` directories.<br>* Each `/home` directory has a small fixed [quota](../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies).<br>* Not allocated via [RAS](https://alliancecan.ca/en/services/advanced-research-computing/accessing-resources/rapid-access-service) or [RAC](https://alliancecan.ca/en/services/advanced-research-computing/accessing-resources/resource-allocation-competition). Larger requests go to the `/project` space.<br>* Has daily backup |
 | **Scratch space** | * For active or temporary (scratch) storage.<br>* Not allocated.<br>* Large fixed [quota](../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies) per user.<br>* Inactive data will be [purged](../storage-and-data/scratch_purging_policy.md). |
-| **Project space** | * Large adjustable [quota](../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies) per project.<br>* Has daily backup |
+| **Project space** | * Large adjustable [quota](../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies) per project.<br>* Has daily backup. |
 
 ## Network interconnects
 
@@ -102,5 +82,5 @@ Nodes are interconnected with 100Gbps Ethernet with RoCE (RDMA over Converged Et
 The **Vulcan** cluster uses the Slurm scheduler to run user workloads. The basic scheduling commands are similar to the other national systems.
 
 ## Software
-* Module-based software stack.
-* Both the standard Alliance software stack as well as cluster-specific software.
+*   Module-based software stack.
+*   Both the standard Alliance software stack as well as cluster-specific software.

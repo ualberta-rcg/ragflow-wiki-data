@@ -55,6 +55,10 @@ The configuration is linked to the system you are running on, but it is also rel
 <!--T:38-->
 To use nf-core pipelines on an Alliance cluster, the pipelines must be downloaded on a login node because some clusters do not allow internet access from the compute nodes.
 Run the following on a '''login node''' to install <code>nf-core</code>. 
+
+<!--T:67-->
+<tabs>
+<tab name="StdEnv/2023">
 <source lang="bash">
 module purge 
 module load python/3.11
@@ -64,6 +68,19 @@ python -m venv nf-core-env
 source nf-core-env/bin/activate
 python -m pip install nf_core==2.13
 </source>
+</tab>
+<tab name="StdEnv/2026">
+<source lang="bash">
+module load StdEnv/2026
+module load python/3.15.2
+module load rust
+module load postgresql
+python -m venv nf-core-env
+source nf-core-env/bin/activate
+python -m pip install nf_core==4.2.2
+</source>
+</tab>
+</tabs>
 
 <!--T:39-->
 We use <code>pip</code> to install a [[Python]] package to help with the setup. The nf-core tools can be slow to install; this step may take several minutes.
@@ -109,6 +126,12 @@ Run the following command to download the <code>rnaseq</code> pipeline and conta
 cd ~/scratch
 mkdir -p nf-test && cd nf-test
 nf-core download --container-cache-utilisation amend --container-system singularity --compress none -l docker.io -r ${PL_VERSION}  -p 6  ${NFCORE_PL}
+</source>
+
+If you encounter an error such as <code>manifest is not defined</code> when using Nextflow 26.04 or later, try enabling the legacy syntax parser before running the download command:
+
+<source lang="bash">
+export NXF_SYNTAX_PARSER=v1
 </source>
 
 <!--T:48-->

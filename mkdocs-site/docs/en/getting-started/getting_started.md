@@ -4,40 +4,40 @@ slug: "getting_started"
 lang: "en"
 
 source_wiki_title: "Getting started/en"
-source_hash: "cc5d3ab87171131ca25134385df738e9"
-last_synced: "2026-09-20T00:48:35.777859+00:00"
-last_processed: "2026-09-20T01:42:26.687891+00:00"
+source_hash: "47d7acbc36737d2b7b0497c35a244393"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T03:51:59.626222+00:00"
 
 tags:
   []
 
 keywords:
-  - "network bandwidth"
-  - "technical support"
+  - "online and in-person workshops"
+  - "memory and computing resources"
+  - "job frequency"
   - "CCDB account"
-  - "AI research clusters"
-  - "SciNet education site"
-  - "ACENET training"
-  - "technical support team"
-  - "graphical interface"
-  - "Linux operating system"
-  - "webinars"
-  - "regional training calendars"
-  - "online workshops"
-  - "general-purpose clusters"
-  - "memory and computing power"
   - "Access Systems"
+  - "Explora training events"
+  - "graphical interface"
+  - "technical support team"
+  - "AI research"
+  - "HPC clusters"
+  - "SciNet"
+  - "Globus file transfer"
+  - "WestDRI"
+  - "Linux operating system"
+  - "regional training calendars"
 
 questions:
-  - "How can a new user request access to the different HPC clusters and cloud resources listed in the CCDB?"
-  - "What criteria should be considered when deciding which system (e.g., general‑purpose clusters, Trillium, AI‑focused clusters) is best suited for a particular job?"
-  - "Where can users find guidance on available software, environment modules, job submission procedures, and file‑system organization for these systems?"
-  - "What types of training opportunities does the Alliance provide, and are they offered online, in‑person, or both?"
-  - "Where can users access the calendars, recordings, and materials for upcoming and past workshops from the regional partners?"
-  - "Which regional partners and online platforms (e.g., WestDRI, SHARCNET, SciNet, Calcul Québec, ACENET) offer training resources and how can they be accessed?"
-  - "Does the application provide a graphical user interface?"
+  - "How do I request access to the various HPC systems and obtain a CCDB account?"
+  - "Which cluster or cloud resource should I choose based on my software requirements, hardware needs, and job characteristics?"
+  - "Where can I find information about available software, environment modules, and instructions for submitting jobs on the Alliance CAN HPC systems?"
+  - "What types of training (online and in‑person) and subject levels are provided by the Alliance’s regional partners?"
+  - "Where can users locate the calendars and websites for upcoming training events from each regional partner (e.g., WestDRI, SHARCNET, SciNet, Calcul Québec, ACENET)?"
+  - "How can participants access recorded webinars or past workshop materials for the listed training programs?"
+  - "Can the software be operated through a graphical interface?"
   - "Is the software compatible with the Linux operating system?"
-  - "What are the typical resource requirements (memory, CPU, accelerators, storage, network bandwidth) for a typical job?"
+  - "What are the typical memory, CPU, storage, network bandwidth, and accelerator requirements for a typical job, and how often will such jobs need to be executed?"
 
 status:
   downloaded: true
@@ -50,27 +50,27 @@ status:
 
 ## What do you want to do?
 * If you don't already have an account, see
-  * [Apply for a CCDB account](apply_for_a_ccdb_account.md)
-  * [Multifactor authentication](multifactor_authentication.md)
-  * [Frequently Asked Questions about the CCDB](frequently_asked_questions_about_the_ccdb.md)
-* If you are ready to log in to a cluster, you probably want to know
-  * [what systems are available](#what-systems-are-available) and how to obtain login permissions;
-  * [what software is available](../programming/available_software.md);
-  * [how environment modules work](../programming/utiliser_des_modules.md);
-  * [how to submit jobs](../running-jobs/running_jobs.md);
-  * [how filesystems are organized](../storage-and-data/storage_and_file_management.md).
+    * [Apply for a CCDB account](apply_for_a_ccdb_account.md)
+    * [Multifactor authentication](multifactor_authentication.md)
+    * [Frequently Asked Questions about the CCDB](frequently_asked_questions_about_the_ccdb.md)
+* If you are ready to log into a cluster, you probably want to know
+    * [what systems are available](#what-systems-are-available) and how to obtain login permissions;
+    * [what software is available](../programming/available_software.md);
+    * how environment modules work;
+    * [how to submit jobs](../running-jobs/running_jobs.md);
+    * [how filesystems are organized](../storage-and-data/storage_and_file_management.md).
 * If you are new to HPC, you can
-  * [read about how to connect to our HPC systems with SSH](ssh.md);
-  * [read an introduction to Linux systems](linux_introduction.md);
-  * [read about how to transfer files to and from our systems](transferring_data.md);
+    * read about how to connect to our HPC systems [with SSH](ssh.md) or [using your Web browser](../interactive/jupyterhub.md);
+    * [read an introduction to Linux systems](linux_introduction.md);
+    * [read about how to transfer files to and from our systems](transferring_data.md);
 * If you want to know which software and hardware are available for a specific discipline, a series of discipline guides is in preparation. At this time, you can consult the guides on
-  * [AI and Machine Learning](../software/ai-ml/ai_and_machine_learning.md)
-  * [Bioinformatics](../software/bioinformatics/bioinformatics.md)
-  * [Biomolecular simulation](../software/molecular-sim/biomolecular_simulation.md)
-  * [Computational chemistry](../software/chemistry/computational_chemistry.md)
-  * [Computational fluid dynamics](../programming/computational_fluid_dynamics.md) (CFD)
-  * Geographic information systems ([GIS](../software/gis.md))
-  * [Visualization](../software/visualization.md)
+    * [AI and Machine Learning](../software/ai-ml/ai_and_machine_learning.md)
+    * [Bioinformatics](../software/bioinformatics/bioinformatics.md)
+    * [Biomolecular simulation](../software/molecular-sim/biomolecular_simulation.md)
+    * [Computational chemistry](../software/chemistry/computational_chemistry.md)
+    * [Computational fluid dynamics](../programming/computational_fluid_dynamics.md) (CFD)
+    * Geographic information systems ([GIS](../software/gis.md))
+    * [Visualization](../software/visualization.md)
 * If you have hundreds of gigabytes of data to move across the network, [read about the Globus file transfer service](globus.md).
 * Python users can learn how to [install modules in a virtual environment](../software/python.md#creating-and-using-a-virtual-environment).
 * R users can learn how to [install packages](../software/r.md).
@@ -79,7 +79,7 @@ status:
 For any other questions, you might try the *Search* box in the upper right corner of this page, the main page for [our technical documentation](../general/technical_documentation.md) or [contact us by email](../support/technical_support.md).
 
 ## Username and password
-Your password to log in to all national systems is [the same one you use to log into CCDB](https://ccdb.alliancecan.ca/). Your **username** will be displayed at the top of the page once you've logged in.
+Your password to log into all national systems is [the same one you use to log into CCDB](https://ccdb.alliancecan.ca/). Your **username** will be displayed at the top of the CCDB page once you've logged in.
 
 ## What systems are available?
 You must request access separately to each of our systems on [this CCDB page](https://ccdb.alliancecan.ca/me/access_systems).
@@ -96,9 +96,9 @@ This question is hard to answer because of the range of needs we serve and the w
 
 In order to identify the best resource to use, we may ask specific questions, such as:
 * What software do you want to use?
-  * Does the software require a commercial license?
-  * Can the software be used non-interactively? That is, can it be controlled from a file prepared prior to its execution rather than through a graphical interface?
-  * Can it run on the Linux operating system?
+    * Does the software require a commercial license?
+    * Can the software be used non-interactively? That is, can it be controlled from a file prepared prior to its execution rather than through a graphical interface?
+    * Can it run on the Linux operating system?
 * How much memory, time, computing power, accelerators, storage, network bandwidth and so forth—are required by a typical job? Rough estimates are fine.
 * How frequently will you need to run this type of job?
 
@@ -107,19 +107,19 @@ You may know the answer to these questions or not. If you do not, our technical 
 ## What training is available?
 Most workshops are organized by the Alliance's regional partners; both online and in-person training opportunities exist on a wide variety of subjects and at different levels of sophistication. We invite you to consult the following regional training calendars and websites for more information,
 * WestDRI (Western Canada Research Computing covering both BC and the Prairies regions)
-  * [Training Materials website](https://training.westdri.ca): click on *Upcoming sessions* or browse the menu at the top for recorded webinars
-  * [UAlberta ARC Bootcamp](https://www.ualberta.ca/information-services-and-technology/research-computing/bootcamps.html): videos of previous sessions available
+    * [Training Materials website](https://training.westdri.ca): click on *Upcoming sessions* or browse the menu at the top for recorded webinars
+    * [UAlberta ARC Bootcamp](https://www.ualberta.ca/information-services-and-technology/research-computing/bootcamps.html): videos of previous sessions available
 * [SHARCNET](https://www.sharcnet.ca)
-  * [Training Events Calendar](https://www.sharcnet.ca/my/news/calendar)
-  * [YouTube Channel](http://youtube.sharcnet.ca/)
-  * [Online Workshops](https://training.sharcnet.ca/)
+    * [Training Events Calendar](https://www.sharcnet.ca/my/news/calendar)
+    * [YouTube Channel](http://youtube.sharcnet.ca/)
+    * [Online Workshops](https://training.sharcnet.ca/)
 * [SciNet](https://www.scinethpc.ca)
-  * [SciNet Education Site](https://education.scinet.utoronto.ca)
-  * [SciNet YouTube Channel](https://www.youtube.com/c/SciNetHPCattheUniversityofToronto)
+    * [SciNet Education Site](https://education.scinet.utoronto.ca)
+    * [SciNet YouTube Channel](https://www.youtube.com/c/SciNetHPCattheUniversityofToronto)
 * [Calcul Québec](https://www.calculquebec.ca/en/)
-  * [Workshops](https://calculquebec.eventbrite.ca/)
-  * [Training information](https://www.calculquebec.ca/en/academic-research-services/training/)
+    * [Workshops](https://calculquebec.eventbrite.ca/)
+    * [Training information](https://www.calculquebec.ca/en/academic-research-services/training/)
 * [ACENET](https://www.ace-net.ca/)
-  * [Training information](https://www.ace-net.ca/training.html)
-  * [ACENET YouTube Channel](https://www.youtube.com/@ACENETDRI)
+    * [Training information](https://www.ace-net.ca/training.html)
+    * [ACENET YouTube Channel](https://www.youtube.com/@ACENETDRI)
 See the complete and merged list of [upcoming training events on Explora](https://explora.alliancecan.ca/events).

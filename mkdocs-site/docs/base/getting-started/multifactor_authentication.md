@@ -4,9 +4,9 @@ slug: "multifactor_authentication"
 lang: "base"
 
 source_wiki_title: "Multifactor authentication"
-source_hash: "73f0dbcb6fd7ce598c2dc37fa70de5ea"
-last_synced: "2026-11-15T02:27:25.182546+00:00"
-last_processed: "2026-11-15T03:39:33.945168+00:00"
+source_hash: "f46936bc757cfbfa49d254f49c830130"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T03:56:09.424290+00:00"
 
 tags:
   []
@@ -34,15 +34,16 @@ This feature will be gradually deployed and will not be immediately available fo
 
 ## Recorded webinars
 Two webinars were presented in October 2023. Their recordings are available here:
-*   [Authentification multifacteur pour la communauté de recherche](https://www.youtube.com/watch?v=ciycOUbchl8&ab_channel=TheAlliance%7CL%E2%80%99Alliance) (French)
-*   [Multifactor authentication for researchers](https://www.youtube.com/watch?v=qNsUsZ73HP0&ab_channel=TheAlliance%7CL%E2%80%99Alliance) (English)
+*   [Authentification multifacteur pour la communauté de recherche](https://www.youtube.com/watch?v=ciycOUbchl8&ab_channel=TheAlliance) (French)
+*   [Multifactor authentication for researchers](https://www.youtube.com/watch?v=qNsUsZ73HP0&ab_channel=TheAlliance) (English)
 
 ## Registering factors
 ### Registering multiple factors
-!!! warning "Strong Recommendation"
+!!! tip "Register multiple factors"
     When you enable multifactor authentication for your account, we **strongly recommend** that you configure at least two options for your second factor. For example, you can use a phone and single-use codes; a phone and a hardware key; or two hardware keys. This will ensure that if you lose one factor, you can still use your other one to access your account.
 
 ### Use a smartphone or tablet
+
 1.  Install the Duo Mobile authentication application from the [Apple Store](https://itunes.apple.com/us/app/duo-mobile/id422663827) or [Google Play](https://play.google.com/store/apps/details?id=com.duosecurity.duomobile). Make sure to get the correct application. TOTP applications such as Aegis, Google Authenticator, and Microsoft Authenticator are **not** compatible with Duo and will not scan the QR code.
 2.  Go to the [CCDB](https://ccdb.alliancecan.ca), log in to your account and select *My account → [Multifactor authentication management](https://ccdb.alliancecan.ca/multi_factor_authentications)*.
 3.  Under *Register a device*, click on *Duo Mobile*.
@@ -50,36 +51,40 @@ Two webinars were presented in October 2023. Their recordings are available here
 5.  In the Duo Mobile application, tap *Set up account* or the “+” sign.
 6.  Tap *Use a QR code*.
 7.  Scan the QR code shown to you in CCDB.
-    !!! important
+    !!! important "Internet Connection Required"
         Make sure that your mobile device is connected to the internet (over wi-fi or cellular data) while you are scanning the QR code.
 
 ### Use a YubiKey
 A YubiKey is a small hardware token made by the [Yubico](https://www.yubico.com/) company. If you do not wish to use your phone or tablet for multifactor authentication, do not have a smartphone or tablet that supports Duo, or are often in a situation when using your phone or tablet is not possible, then a YubiKey is your best option. Different YubiKey models can fit in USB-A, USB-C, or Lightning ports, and some also support near-field communication (NFC) for use with a phone or tablet.
 
-!!! important
-    A YubiKey must support the "Yubico OTP" function to work with our systems.
+!!! warning "YubiKey OTP Support"
+    **A YubiKey must support the "Yubico OTP" function to work with our systems.**
     We recommend using the YubiKey 5 Series, but older or newer devices may also work.
     See this [Yubico identification page](https://www.yubico.com/products/identifying-your-yubikey/) to determine whether a specific product offers the function "Yubico OTP".
 
-If you register a YubiKey for multifactor authentication, when you log on to one of our clusters you will be prompted for a one-time password (OTP)---although the prompt may use different terminology such as "Enter a passcode". You respond by touching a button on your YubiKey, which generates a string of characters to complete your authentication. Using a YubiKey does not require any typing on the keyboard: the YubiKey connected to your computer “types” the string when you touch its button.
+If you register a YubiKey for multifactor authentication, when you log on to one of our clusters you will be prompted for a one-time password (OTP)---
+although the prompt may use different terminology such as "Enter a passcode".
+You respond by touching a button on your YubiKey, which generates a string of characters to complete your authentication.
+Using a YubiKey does not require any typing on the keyboard: the YubiKey connected to your computer “types” the string when you touch its button.
 
-To register a YubiKey you will need its Public ID, Private ID, and Secret Key. If you have this information, go to the [Multifactor authentication management page](https://ccdb.computecanada.ca/multi_factor_authentications). If you do not have this information, configure your key using the steps below.
+To register a YubiKey you will need its Public ID, Private ID, and Secret Key.
+If you have this information, go to the [Multifactor authentication management page](https://ccdb.computecanada.ca/multi_factor_authentications).
+If you do not have this information, configure your key using the steps below.
 
 #### Configuring your YubiKey for Yubico OTP
+
 1.  If you use a pop-up blocker, disable it because some of the following steps involve pop-up windows
 2.  Download and install the YubiKey Authenticator application from the [Yubico website](https://www.yubico.com/products/yubico-authenticator/).
 3.  Insert your YubiKey and launch the YubiKey Authenticator software.
 4.  In YubiKey Authenticator, select *Slots*.
 5.  Select either slot 1 or slot 2. Slot 1 corresponds to a short touch (pressing for 1 to 2.5 seconds), while slot 2 is a long touch on the key (pressing for 3 to 5 seconds). Slot 1 is typically pre-registered for Yubico cloud mode. If you are already using this slot for other services, either use slot 2, or click on *Swap slots* to transfer the configuration to slot 2 before configuring slot 1.
 6.  Select *Yubico OTP / Program a Yubico OTP credential*.
-7.  In the "Public ID" field click *Use serial*, then generate a Private ID and a Secret key.
-    !!! tip
-        Securely save a copy of the data in the Public ID, Private ID, and Secret key fields, as you will need them shortly.
+7.  In the "Public ID" field click *Use serial*, then generate a Private ID and a Secret key. **Securely save a copy of the data in the Public ID, Private ID, and Secret key fields, as you will need them shortly.**
 8.  !!! important
-        Click on "Save".
-9.  Log into the CCDB to register your YubiKey in the [*Multifactor authentication management page*](https://ccdb.alliancecan.ca/multi_factor_authentications).
+    **Click on "Save".**
+9.  Log into the CCDB to register your YubiKey in the *[Multifactor authentication management page](https://ccdb.alliancecan.ca/multi_factor_authentications)*.
 
-You can test your YubiKey setup by pressing the button on it any time while it is inserted into your computer. If set up correctly, it should generate a code at your prompt or cursor.
+You can test your Yubikey setup by pressing the button on it any time while it is inserted into your computer. If set up correctly, it should generate a code at your prompt or cursor.
 
 ## Using your second factor
 ### When connecting via SSH
@@ -87,8 +92,6 @@ When you connect to a cluster using SSH, you will be prompted for your second fa
 
 ```bash
 ssh cluster.computecanada.ca
-```
-```text
 Duo two-factor login for name
 
 Enter a passcode or select one of the following options:
@@ -99,11 +102,11 @@ Passcode or option (1-1):
 ```
 At this point, you can select which phone or tablet you want Duo to send a notification to. If you have multiple devices enrolled, you will be shown a list. You will then get a notification on your device, which you accept to complete the authentication.
 
-If you are using a YubiKey, simply touch the YubiKey when the "Passcode" prompt appears. If you are using a backup code or a time-based one-time password that the Duo Mobile application shows, you will have to paste it or type it at the prompt.
+If you are using a YubiKey, simply touch the YubiKey when the "Passcode" prompt appears.
+If you are using a backup code or a time-based one-time password that the Duo Mobile application shows, you will have to paste it or type it at the prompt.
+
 ```bash
 ssh cluster.computecanada.ca
-```
-```text
 Duo two-factor login for name
 
 Enter a passcode or select one of the following options:
@@ -117,9 +120,9 @@ Success. Logging you in...
 #### Configuring your SSH client with ControlMaster
 
 ##### Linux and MacOS
-If you use OpenSSH to connect, you can reduce how frequently you are asked for a second factor. To do so, edit your `.ssh/config` to add the lines:
+If you use OpenSSH to connect, you can reduce how frequently you are asked for a second factor. To do so, edit your `~/.ssh/config` to add the lines:
 
-```
+```text
 Host HOSTNAME
     ControlPath ~/.ssh/cm-%r@%h:%p
     ControlMaster auto
@@ -127,8 +130,7 @@ Host HOSTNAME
 ```
 where you would replace `HOSTNAME` with the host name of the server for which you want this configuration. This setting allows a first SSH session to ask for the first and second factors, but subsequent SSH connections on the same device will reuse the connection of the first session (without asking for authentication), even up to 10 minutes after that first session was disconnected.
 
-!!! note
-    The above ControlMaster mechanism (a.k.a. Multiplexing) doesn't work with native Windows, in which case [Windows Subsystem for Linux](https://learn.microsoft.com/en-gb/windows/wsl/about) will be required. [See the link below](configuring_wsl_as_a_controlmaster_relay_server.md).
+Note that the above ControlMaster mechanism (a.k.a. Multiplexing) doesn't work with native Windows, in which case [Windows Subsystem for Linux](https://learn.microsoft.com/en-gb/windows/wsl/about) will be required. See [Configuring WSL as a ControlMaster relay server](configuring_wsl_as_a_controlmaster_relay_server.md).
 
 ##### Windows
 
@@ -136,9 +138,7 @@ See [Configuring WSL as a ControlMaster relay server](configuring_wsl_as_a_contr
 
 ### When authenticating to our account portal
 Once multifactor authentication is enabled on your account, you will be required to use it when connecting to our account portal. After entering your username and password, you will see a prompt similar to this, where you click on the option you want to use.
-
-!!! note
-    *This screen will be updated*.
+(Note: *This screen will be updated*.)
 
 ## Configuring common SSH clients
 Command line clients will typically support multifactor authentication without additional configuration. This is however often not the case for all clients. Below are instructions specific to a few of them.
@@ -151,9 +151,9 @@ To avoid entering the password and second factor multiple times, you can limit t
 1.  Launch FileZilla and select “Site Manager”
 2.  From the “Site Manager”, create a new site (or edit an existing one)
 3.  On the “General” tab, specify the following:
-    *   Protocol: “SFTP – SSH File Transfer Protocol”
+    *   Protocol: "SFTP – SSH File Transfer Protocol"
     *   Host: [the cluster login hostname]
-    *   Logon Type: “Interactive”
+    *   Logon Type: "Interactive"
     *   User: [your username]
 4.  On the “Transfer Settings” tab, specify the following:
     *   Limit number of simultaneous connections: [checked]
@@ -162,21 +162,28 @@ To avoid entering the password and second factor multiple times, you can limit t
 6.  Test the connection
 
 #### Clusters requiring SSH keys and MFA
-Connections in FileZilla can only be configured to use either SSH keys or interactive prompts, not both. Since some clusters, such as Trillium and Killarney, require both SSH keys and an MFA prompt, using FileZilla is challenging. We recommend using a different SCP client that has better support for interactive prompt, but one possible way to work around is to:
+Connections in FileZilla can only be configured to use either SSH keys or interactive prompts, not both. Since some clusters, currently Trillium and Killarney, require both SSH keys and an MFA prompt, using FileZilla is challenging. We recommend using a different SCP client that has better support for interactive prompt, but one possible way to work around is to:
 
 1.  Attempt to connect with an SSH key. This will fail because of the interactive prompt for the second factor. FileZilla will then remember your key.
 2.  Change the login method to interactive and attempt to connect again. You will then receive the 2FA prompt.
 
 ### MobaXTerm
-Install version 23.1 or later. [Version 23.5](https://web.archive.org/web/20231214123606/mobaxterm.mobatek.net/download-home-edition.html) (on Archive.org) is the latest version for which the following instructions work for most users.
+Install version 23.1 or later.
+[Version 23.5](https://web.archive.org/web/20231214123606/mobaxterm.mobatek.net/download-home-edition.html) (on Archive.org) is the latest version for which the following instructions work for most users.
 
 #### Prompt on file transfer
-When connecting to a remote server, MobaXterm establishes two connections by default: the first for the terminal and the second for the remote file browser. By default, the file browser uses the *SFTP protocol*, which causes a mandatory second prompt for your second factor of authentication.
 
-This behaviour can be improved by switching the *SSH-browser type* to "SCP (enhanced speed)" or "SCP (normal speed)" in the session's *Advanced SSH settings*.
+When connecting to a remote server, MobaXterm establishes two connections by default:
+the first for the terminal and the second for the remote file browser.
+By default, the file browser uses the *SFTP protocol*,
+which causes a mandatory second prompt for your second factor of authentication.
+
+This behaviour can be improved by switching the *SSH-browser type* to
+"SCP (enhanced speed)" or "SCP (normal speed)" in the session's *Advanced SSH settings*.
 
 #### Use SSH key instead of password
-To resolve the following issues (1) allow downloads and (2) use SSH passphrase instead of Digital Research Alliance of Canada password, make the following changes to SSH settings (*SSH tab in Settings dialogue*):
+
+To resolve the following issues (1) allow downloads and (2) use SSH passphrase instead of Digital Research Alliance of Canada password, make the following changes to SSH settings (SSH tab in Settings dialogue):
 
 1.  Uncheck "GSSAPI Kerberos"
 2.  Uncheck "Use external Pageant"
@@ -190,7 +197,6 @@ Basically there are pretty much 3 independent sessions that need to be initiated
 1.  to open the ssh terminal
 2.  to display the contents of the folder on the left pane
 3.  to start the transfer of files
-
 It's possible that 1 or 2 hidden MFA-Duo windows (behind other windows) on your computer are waiting for authentication.
 
 In addition, each time you navigate to a different folder on the left pane, another transaction requiring MFA is started. Some versions of MobaXterm handle this better than others.
@@ -220,7 +226,8 @@ When using Bitvise SSH client, select "Password" for initial method, then "keybo
 No. Only Duo Mobile will work.
 
 ### I do not have a smartphone or tablet, and I do not want to buy a YubiKey
-Unfortunately, that means you cannot use our services. Multifactor authentication is mandatory. A YubiKey hardware token is the cheapest way to enable multifactor authentication on your account, and is expected to be covered by the principal investigator's research funding like any other work-related hardware. Mandating multifactor authentication is a requirement from our funding bodies.
+!!! warning "MFA is Mandatory"
+    Unfortunately, that means you cannot use our services. Multifactor authentication is mandatory. A YubiKey hardware token is the cheapest way to enable multifactor authentication on your account, and is expected to be covered by the principal investigator's research funding like any other work-related hardware. Mandating multifactor authentication is a requirement from our funding bodies.
 
 ### Why can't you send me one-time passcodes through SMS?
 Sending SMS costs money which we do not have. Multifactor using SMS is also widely regarded as insecure by most security experts.
@@ -273,14 +280,13 @@ We are currently deploying a set of login nodes dedicated to automated processes
 Duo blocks authentications from users whose IP address originates in a country or a region subject to economic and trade sanctions: [Duo help](https://help.duo.com/s/article/7544?language=en_US).
 
 ## Advanced usage
-### Configuring your YubiKey for Yubico OTP using the Command Line (`` `ykman` ``)
-1.  Install the command line YubiKey Manager software (`` `ykman` ``) following instructions for your OS from Yubico's [ykman guide](https://docs.yubico.com/software/yubikey/tools/ykman/Install_ykman.html#download-ykman).
-2.  Insert your YubiKey and read key information with the command `` `ykman info` ``.
-3.  Read OTP information with the command `` `ykman otp info` ``.
-4.  Select the slot you wish to program and use the command `` `ykman otp yubiotp` `` to program it.
-5.  !!! tip
-        Securely save a copy of the data in the Public ID, Private ID, and Secret Key fields. You will need the data for the next step.
-6.  Log into the CCDB to register your YubiKey in the [*Multifactor authentication management page*](https://ccdb.alliancecan.ca/multi_factor_authentications).
+### Configuring your YubiKey for Yubico OTP using the Command Line (`ykman`)
+1.  Install the command line YubiKey Manager software (`ykman`) following instructions for your OS from Yubico's [ykman guide](https://docs.yubico.com/software/yubikey/tools/ykman/Install_ykman.html#download-ykman).
+2.  Insert your YubiKey and read key information with the command `ykman info`.
+3.  Read OTP information with the command `ykman otp info`.
+4.  Select the slot you wish to program and use the command `ykman otp yubiotp` to program it.
+5.  **Securely save a copy of the data in the Public ID, Private ID, and Secret Key fields. You will need the data for the next step.**
+6.  Log into the CCDB to register your YubiKey in the *[Multifactor authentication management page](https://ccdb.alliancecan.ca/multi_factor_authentications)*.
 
 ```console
 [name@yourLaptop]$ ykman otp yubiotp -uGgP vvcccctffclk 2

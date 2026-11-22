@@ -4,56 +4,54 @@ slug: "visualization"
 lang: "base"
 
 source_wiki_title: "Visualization"
-source_hash: "ff0bde737d84a04ad598a73eeb85a096"
-last_synced: "2026-11-15T02:27:25.182546+00:00"
-last_processed: "2026-11-15T03:51:15.028057+00:00"
+source_hash: "a0801dfc5e134ab04e0a9043580762c2"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T04:12:18.889271+00:00"
 
 tags:
   - software
 
 keywords:
-  - "VisIt"
-  - "VTK"
-  - "YT series"
-  - "VNC remote desktop"
-  - "ssh"
-  - "cluster login node"
-  - "Using YT for analysis and visualization of volumetric data"
-  - "VisIt scripting"
-  - "ParaViewWeb"
-  - "ParaView"
-  - "module load vmd"
-  - "visualization workshops"
-  - "Western Canada visualization training materials"
-  - "OSPRay rendering"
-  - "Xvfb off-screen rendering"
-  - "Scientific visualization with Plotly"
-  - "graphical application"
-  - "VNC"
-  - "interactive job salloc"
-  - "NetworkX graph visualization"
-  - "VMD"
-  - "YT"
+  - "Gephi"
+  - "heavy graphics"
   - "X11-forwarding"
-  - "HPC visualization"
-  - "Ontario HPC Summer School 2016"
+  - "Xvfb"
+  - "module load vmd"
+  - "remote visualization"
+  - "ParaView"
+  - "ssh"
+  - "VisIt"
+  - "X-server"
+  - "Plotly scientific visualization"
+  - "VNC remote desktop"
+  - "visualization webinars"
+  - "client-server visualization"
+  - "NetworkX"
+  - "YT series"
+  - "VMD"
+  - "interactive job"
+  - "OSPRay"
+  - "volumetric data analysis"
+  - "visualization training"
+  - "VNC"
+  - "Western Canada visualization training"
 
 questions:
-  - "What are the key features, supported platforms, and scripting capabilities of the visualization packages listed (ParaView, VisIt, VMD, VTK, and YT)?"
-  - "How does client‑server interactive visualization operate on Alliance systems, and which packages (e.g., ParaView, VisIt) support this mode?"
-  - "What remote visualization methods are recommended for interactive versus non‑interactive rendering on Alliance clusters, and why are X11‑forwarding and VNC considered less efficient alternatives?"
-  - "How can I request an interactive job on a compute node and run a visualization program like VMD using Slurm on Trillium?"
-  - "What are the recommended approaches for running graphical applications off‑screen (e.g., with Xvfb) versus using a remote desktop via VNC, and when should each method be chosen?"
-  - "Where can I access visualization training resources, such as workshop slides, webinars, and video recordings for tools like VisIt, ParaView, YT, and others?"
-  - "Why is VNC generally faster than X11 forwarding for heavy graphics workloads on clusters?"
-  - "How can you enable X11 forwarding when connecting to a cluster using SSH, and what prerequisites are required on your local machine?"
-  - "What types of graphical applications are suitable to run on the login node, and what limitations should you be aware of?"
-  - "What visualization tools and topics are covered in the webinars listed on the Western Canada visualization training materials page?"
-  - "Where can the video recordings and slide decks for the YT series and the Plotly webinar be accessed?"
-  - "What specific subjects are addressed in the “Using YT for analysis and visualization of volumetric data” (Part 1) and “Working with data objects in YT” (Part 2) webinars?"
+  - "Which visualization packages are highlighted in the text and what are their main capabilities and supported platforms?"
+  - "What remote visualization methods are recommended on Alliance systems, and what are the pros and cons of each approach?"
+  - "How is client‑server interactive visualization implemented for ParaView and VisIt, and which hardware resources does it utilize?"
+  - "How can I request an interactive job on a compute node and run a visualization program such as VMD using Slurm on the Trillium cluster?"
+  - "What are the recommended approaches for running graphical applications without X11‑forwarding, including off‑screen rendering with Xvfb and remote desktops via VNC?"
+  - "Where can I access visualization training resources, including workshops, slides, and webinars for tools like VisIt, ParaView, YT, and Plotly?"
+  - "What are the drawbacks of using VNC for heavy graphics workloads compared to other methods?"
+  - "How do you enable X11 forwarding when connecting to a cluster via SSH, and what command‑line flags are required?"
+  - "What software must be installed on your local machine before you can run graphical applications on the cluster using X11 forwarding?"
+  - "What types of resources (e.g., video recordings, slides) are available on the Western Canada visualization training materials page?"
+  - "Which specific webinars are listed, and what visualization topics do they address?"
+  - "Which institutions or events are associated with the webinars and training materials mentioned in the text?"
   - "What visualization tools and techniques are highlighted in the presentations and tutorials listed?"
-  - "How can users run ParaView on Compute Canada’s HPC clusters, including client‑server and batch modes on both CPU and GPU partitions?"
-  - "Where can users access additional visualization resources, community pages, and obtain technical support?"
+  - "How can users run ParaView (client‑server and batch scripts) on Compute Canada’s CPU and GPU HPC partitions?"
+  - "Where can users access additional visualization resources, webinars, and support mentioned in the text?"
 
 status:
   downloaded: true
@@ -105,7 +103,8 @@ YT is a Python library for analyzing and visualizing volumetric, multi-resolutio
 
 There are many options for remote visualization on our systems. In general, whenever possible, for interactive rendering we recommend **client-server visualization** on interactive or high-priority nodes, and for non-interactive visualization we recommend **off-screen batch jobs** on regular compute nodes.
 
-Other, *less efficient* options are X11-forwarding and VNC. For some packages these are the only available remote GUI options.
+!!! warning
+    Other, *less efficient* options are X11-forwarding and VNC. For some packages these are the only available remote GUI options.
 
 ### Client-server interactive visualization
 
@@ -113,46 +112,55 @@ In the client-server mode, supported by both ParaView and VisIt, all data will b
 
 ### Remote windows with X11-forwarding
 
-In general, X11-forwarding should be avoided for any heavy graphics, as it requires many round trips and is much slower than VNC (below). However, in some cases you can connect via ssh with X11. Below we show how you would do this on our clusters. We assume you have an X-server installed on your local computer.
+In general, X11-forwarding should be avoided for any heavy graphics, as it requires many round trips and is much slower than VNC (below). However, in some cases you can connect via ssh with X11. We describe how you would do this on our clusters. We assume you have an X-server installed on your local computer.
 
-=== "Rorqual, Fir, Nibi, Narval"
+<div class="tabbed-set" data-tabs="1">
+<div class="tabbed-content">
+<div class="tabbed-block" id="tab-rorqual-fir-nibi-narval">
+<p class="tabbed-label">Rorqual, Fir, Nibi, Narval</p>
 
-    Connect to the cluster with the `-X/-Y` flag for X11-forwarding. You can start your graphical application on the login node (small visualizations)
+Connect to the cluster with the `-X/-Y` flag for X11-forwarding. You can start your graphical application on the login node (small visualizations):
 
+```bash
+module load vmd
+vmd
+```
+
+or you can request interactive resources on a compute node (large visualizations):
+
+```bash
+salloc --time=1:00:0 --ntasks=1 --mem=3500 --account=def-someprof --x11
+```
+
+and, once the job is running, start your graphical application inside the job:
+
+```bash
+module load vmd
+vmd
+```
+
+</div>
+<div class="tabbed-block" id="tab-trillium">
+<p class="tabbed-label">Trillium</p>
+
+Since runtime is limited on the login nodes, you might want to request a testing job in order to have more time for exploring and visualizing your data. On the plus side, you will have access to 40 cores on each of the nodes requested. For performing an interactive visualization session in this way please follow these steps:
+
+1.  ssh into `trillium.alliancecan.ca` with the `-X/-Y` flag for X11-forwarding
+2.  Request an interactive job, i.e.:
+    ```bash
+    debugjob
+    ```
+    This will connect you to a node, let's say for the argument "niaXYZW".
+3.  Run your visualization program, e.g., VMD:
     ```bash
     module load vmd
     vmd
     ```
+4.  Exit the debug session.
 
-    or you can request interactive resources on a compute node (large visualizations)
-
-    ```bash
-    salloc --time=1:00:0 --ntasks=1 --mem=3500 --account=def-someprof --x11
-    ```
-
-    and, once the job is running, start your graphical application inside the job
-
-    ```bash
-    module load vmd
-    vmd
-    ```
-
-=== "Trillium"
-
-    Since runtime is limited on the login nodes, you might want to request a testing job in order to have more time for exploring and visualizing your data. On the plus side, you will have access to 40 cores on each of the nodes requested. For performing an interactive visualization session in this way please follow these steps:
-
-    1.  ssh into `trillium.alliancecan.ca` with the `-X/-Y` flag for X11-forwarding
-    2.  Request an interactive job, i.e.,
-        ```bash
-        debugjob
-        ```
-        This will connect you to a node, let's say for the argument "niaXYZW".
-    3.  Run your visualization program, e.g., VMD
-        ```bash
-        module load vmd
-        vmd
-        ```
-    4.  Exit the debug session.
+</div>
+</div>
+</div>
 
 ### Remote off-screen windows via Xvfb
 
@@ -168,7 +176,7 @@ if using the CPU for rendering or
 xvfb-run vglrun -d egl <name-of-application>
 ```
 
-if using the GPU for rendering, in which case you need to reserve one GPU with Slurm, see [Using GPUs with Slurm](../running-jobs/using_gpus_with_slurm.md). Note that, depending on the workload the GPU may not necessarily be faster than the CPU, so it's important to benchmark before committing to using the more expensive GPU.
+if using the GPU for rendering, in which case you need to reserve one GPU with Slurm; see [Using GPUs with Slurm](../running-jobs/using_gpus_with_slurm.md). Note that, depending on the workload, the GPU may not necessarily be faster than the CPU, so it's important to benchmark before committing to using the more expensive GPU.
 
 ### Start a remote desktop via VNC
 
@@ -207,15 +215,15 @@ Other visualization presentations:
 
 ## Tips and tricks
 
-This section will describe visualization workflows not included into the workshop/webinar slides above. It is meant to be user-editable, so please feel free to add your cool visualization scripts and workflows here so that everyone can benefit from them.
+This section will describe visualization workflows not included in the workshop/webinar slides above. It is meant to be user-editable, so please feel free to add your cool visualization scripts and workflows here so that everyone can benefit from them.
 
 ## Regional and other visualization pages
 
-*   [**National Visualization Team's page**](https://ccvis.netlify.app) with many sci-vis examples
+*   [National Visualization Team's page](https://ccvis.netlify.app) with many sci-vis examples
 *   [SFU's visualization webinars archive](https://training.westdri.ca/tools/visualization)
 
 ### [SciNet HPC at the University of Toronto](http://www.scinet.utoronto.ca)
-*   [Trillium Quickstart#Testing and debugging](../clusters/trillium_quickstart.md#testing-and-debugging) for X11 forwarding and interactive graphical sessions on Trillium
+*   [Testing and debugging](../clusters/trillium_quickstart.md#testing-and-debugging) for X11 forwarding and interactive graphical sessions on Trillium
 *   [VNC](../interactive/vnc.md) for remote desktop access
 
 ## How to get visualization help

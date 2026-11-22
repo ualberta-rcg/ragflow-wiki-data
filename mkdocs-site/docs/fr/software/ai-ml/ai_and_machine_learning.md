@@ -4,58 +4,59 @@ slug: "ai_and_machine_learning"
 lang: "fr"
 
 source_wiki_title: "AI and Machine Learning/fr"
-source_hash: "fa0b451fbf57603820317535ead0fc6e"
-last_synced: "2026-04-10T14:10:18.226633+00:00"
-last_processed: "2026-04-10T14:22:07.466561+00:00"
+source_hash: "a44cb357d331d62bce8bd6d5d22f443c"
+last_synced: "2026-11-22T02:53:44.276809+00:00"
+last_processed: "2026-11-22T03:49:10.104886+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "ensembles de données"
-  - "$SLURM_TMPDIR"
-  - "Mégadonnées"
-  - "Optimisation des hyperparamètres"
-  - "grappes de calcul"
-  - "Apprentissage machine"
-  - "TensorFlow"
-  - "Python"
+  - "/scratch"
+  - "stockage local du nœud"
+  - "téraoctet"
+  - "déterminisme"
+  - "stockage du nœud"
+  - "cuDNN non déterministe"
+  - "/project"
   - "mégadonnées"
-  - "CUDA"
-  - "nœud"
-  - "répertoire temporaire"
-  - "apprentissage à grande échelle"
-  - "stockage"
-  - "espace de stockage"
-  - "cuDNN"
-  - "comportement non déterministe"
-  - "Ensembles de données"
-  - "apprentissage machine"
-  - "Tutoriel Apprentissage machine"
-  - "Points de contrôle"
-  - "CUBLAS_WORKSPACE_CONFIG"
+  - "grappes d'apprentissage machine"
+  - "exécution de tâches similaires"
+  - "ensembles de petits fichiers"
+  - "$SLURM_TMPDIR"
+  - "points de contrôle"
+  - "espace partagé"
   - "réseaux de neurones récurrents"
-  - "scalabilité"
+  - "paquets logiciels (TensorFlow"
+  - "Keras)"
+  - "espace partagé /project"
+  - "apprentissage à grande échelle"
+  - "CUBLAS_WORKSPACE_CONFIG"
+  - "suivi d'expérimentation et optimisation d'hyperparamètres"
+  - "/home"
+  - "méthodes classiques d’apprentissage machine"
+  - "TensorFlow"
+  - "CUDA"
+  - "PyTorch"
+  - "gestion des ensembles de données"
+  - "virtualenv"
 
 questions:
-  - "Pourquoi est-il crucial d'adapter la gestion de ses ensembles de données et le choix du stockage (comme la mémoire ou $SLURM_TMPDIR) lors de l'utilisation des grappes de calcul ?"
-  - "Pour quelles raisons est-il fortement recommandé d'utiliser virtualenv au lieu d'Anaconda pour configurer son environnement Python ?"
-  - "Quelles sont les ressources, tutoriels et bibliothèques logicielles mis à la disposition des utilisateurs pour faciliter l'apprentissage machine sur ces systèmes ?"
-  - "Comment optimiser le stockage et la gestion des ensembles de données contenant de nombreux petits fichiers sur le système de fichiers partagé ?"
-  - "Quels sont les avantages d'utiliser des points de contrôle (checkpoints) pour la gestion des calculs de longue durée ?"
-  - "Quelles stratégies et quels outils sont recommandés pour regrouper plusieurs tâches similaires et effectuer le suivi des expérimentations ?"
-  - "Où se trouve le répertoire temporaire mis à disposition pour chaque tâche ?"
-  - "Quel problème d'espace de stockage peut être causé par l'exécution d'une tâche appartenant à un autre utilisateur ?"
-  - "Quelle quantité maximale d'espace de stockage un utilisateur pourrait-il obtenir sur un nœud dans le meilleur des cas ?"
-  - "Quels outils sont mentionnés comme offrant des utilitaires et de nombreux tutoriels pour l'apprentissage à grande échelle ?"
-  - "Quel sujet concernant l'apprentissage machine classique est considéré comme étant peu abordé ?"
-  - "Vers quelle ressource le texte renvoie-t-il pour obtenir plus d'informations sur l'apprentissage machine avec les mégadonnées ?"
-  - "Dans quelles conditions un comportement non déterministe peut-il apparaître dans les réseaux de neurones récurrents utilisant CUDA ?"
-  - "Quelle variable d'environnement permet de corriger ce problème et quelles valeurs peuvent lui être attribuées ?"
-  - "De quelle manière la configuration de cette variable modifie-t-elle l'allocation de la mémoire GPU par cuBLAS ?"
-  - "Dans quelles conditions un comportement non déterministe peut-il apparaître dans les réseaux de neurones récurrents utilisant CUDA ?"
-  - "Quelle variable d'environnement permet de corriger ce problème et quelles valeurs peuvent lui être attribuées ?"
-  - "De quelle manière la configuration de cette variable modifie-t-elle l'allocation de la mémoire GPU par cuBLAS ?"
+  - "Quels sont les critères pour choisir le type de stockage approprié en fonction de la taille de votre ensemble de données sur les grappes ?"
+  - "Pourquoi l’article recommande‑t‑il d’utiliser virtualenv au lieu d’Anaconda sur les grappes, et quels avantages cela apporte‑t‑il ?"
+  - "Où peut‑on trouver les ressources et tutoriels recommandés pour démarrer et exécuter des travaux d’apprentissage machine sur les grappes de l’Alliance ?"
+  - "Quels espaces de stockage (/project, /scratch, /home) sont conseillés pour des ensembles de données volumineux et quelles contraintes (quota, performance, persistance) faut‑il prendre en compte ?"
+  - "Comment l’utilisation de points de contrôle (checkpoints) permet‑elle de sécuriser les calculs de longue durée et d’optimiser la priorisation des tâches ?"
+  - "Quels outils (META, GLOST, GNU Parallel, Weights & Biases, Comet.ml) recommande‑t‑on pour regrouper des jobs similaires et assurer le suivi et l’optimisation des hyperparamètres ?"
+  - "Comment les répertoires partagés /​home, /​project et /​scratch sont‑ils gérés pour chaque tâche sur le cluster ?"
+  - "À quoi sert la variable $SLURM_TMPDIR et comment l’utiliser correctement dans un script ?"
+  - "Quelles stratégies ou solutions sont envisagées pour éviter qu’une tâche d’un autre utilisateur monopolise tout l’espace de stockage du nœud ?"
+  - "Quelles sont les utilités offertes par PyTorch et TensorFlow pour les travaux natifs d’apprentissage à grande échelle ?"
+  - "Pourquoi la scalabilité des méthodes classiques d’apprentissage machine (hors deep learning) est‑elle peu abordée dans la littérature ?"
+  - "Où peut‑on trouver des informations détaillées sur l’apprentissage machine à grande échelle (mégadonnées) ?"
+  - "Quel problème de non‑déterminisme peut‑il survenir dans les réseaux de neurones récurrents lorsqu’on utilise cuDNN avec CUDA Toolkit 10.2 ou supérieur ?"
+  - "Comment la variable d’environnement CUBLAS_WORKSPACE_CONFIG doit‑elle être configurée pour assurer le déterminisme des appels RNN et d’auto‑attention ?"
+  - "Quelles sont les deux configurations d’exemple pour CUBLAS_WORKSPACE_CONFIG et que représentent les valeurs « :16:8 » et « :4096:2 » ?"
 
 status:
   downloaded: true
@@ -69,6 +70,10 @@ status:
 Pour tirer le maximum de vos applications d'apprentissage machine, il faut connaître certains aspects particuliers de nos grappes. Ces machines sont beaucoup plus complexes que l'ordinateur local avec lequel vous faites du prototypage. Entre autres, une grappe possède des systèmes de fichiers distribués qui vont d'un type de stockage à un autre de façon transparente. Bien que l'accès à un fichier dans `/project` **peut donner l'impression de se faire de la même manière** que s'il était situé dans le nœud courant, sous le capot les effets sur la performance sont bien différents. Il est donc important de prendre connaissance de la section [Gérer vos ensembles de données](ai_and_machine_learning.md#gérer-vos-ensembles-de-données) ci-dessous.
 
 Cette page décrit les bonnes pratiques dans l'utilisation des grappes ainsi que des références à de l'information utile.
+
+## Services et assistance
+
+Pour un aperçu des services d'IA offerts aux utilisateurs de l'Alliance — inférence hébergée sur Brine et Aleph, vLLM, le SciNet Chatbot et les serveurs MCP de SciNet — consultez Services d'inférence d'IA.
 
 ## Tutoriels
 
@@ -84,10 +89,9 @@ Voyez aussi ce [tutoriel préparé par un utilisateur](https://prashp.gitlab.io/
 
 ### Éviter Anaconda
 
-!!! attention "Éviter Anaconda"
-    Nous vous recommandons d'utiliser `virtualenv` pour éviter les problèmes suivants causés par Anaconda et évoqués sur [cette page](../anaconda.md).
+Nous vous recommandons d'utiliser `virtualenv` pour éviter les problèmes suivants causés par Anaconda et évoqués sur [cette page](../anaconda.md).
 
-    **Dans la plupart des cas, il est facile de passer à `virtualenv`. Vous n'avez qu'à installer les mêmes paquets, à l'exception de CUDA, CuDNN et d'autres bibliothèques de bas niveau qui sont déjà sur nos grappes.**
+**Dans la plupart des cas, il est facile de passer à `virtualenv`. Vous n'avez qu'à installer les mêmes paquets, à l'exception de CUDA, CuDNN et d'autres bibliothèques de bas niveau qui sont déjà sur nos grappes.**
 
 ## Information sur les paquets logiciels disponibles
 
@@ -127,11 +131,10 @@ Avec un système de fichiers distribué, les données devraient être rassemblé
 Si vos calculs exigent beaucoup de temps, il est recommandé d'utiliser des points de contrôle (*checkpoints*); par exemple, plutôt que trois jours d'entraînement, vous pourriez avoir trois blocs de 24 heures chacun. De cette manière, votre travail ne serait pas perdu en cas de panne et vous pourriez bénéficier d'une meilleure priorisation de vos tâches puisqu'il y a plus de nœuds qui sont réservés pour les tâches courtes.
 Votre bibliothèque préférée supporte probablement les *checkpoints*; voyez le cas type présenté dans [notre tutoriel](tutoriel_apprentissage_machine.md). Si votre programme ne le permet pas, consultez la [solution générique](../../running-jobs/points_de_contrôle.md).
 
-Voir les autres exemples dans
+Voir les autres exemples dans :
 
-[Points de contrôle PyTorch](../pytorch.md#créer-des-points-de-contrôle)
-
-[Points de contrôle TensorFlow](../tensorflow.md#créer-des-points-de-contrôle)
+*   [Points de contrôle PyTorch](../pytorch.md#créer-des-points-de-contrôle)
+*   [Points de contrôle TensorFlow](../tensorflow.md#créer-des-points-de-contrôle)
 
 ## Exécution de plusieurs tâches similaires
 
@@ -145,7 +148,7 @@ vous devriez grouper plusieurs tâches pour n'en former qu'une avec un outil com
 
 ## Suivi de l'expérimentation et optimisation des hyperparamètres
 
-[Weights & Biases (wandb)](weights___biases__wandb.md) et [Comet.ml](comet_ml.md) peuvent vous aider à optimiser votre allocation de calcul en
+[Weights & Biases (wandb)](weights___biases__wandb.md) et [Comet.ml](comet_ml.md) peuvent vous aider à optimiser votre allocation de calcul en :
 
 *   facilitant le suivi et l'analyse des processus d'apprentissage,
 *   permettant une optimisation bayésienne d'hyperparamètres.
@@ -158,4 +161,5 @@ Les paquets d'apprentissage profond modernes comme PyTorch et TensorFlow offrent
 
 ### Déterminisme dans les réseaux de neurones récurrents avec CUDA
 
-Quand la bibliothèque cuDNN est présente dans CUDA Toolkit versions 10.2 et plus, il est possible de voir un comportement non déterministe dans les réseaux de neurones récurrents (RNN) et les appels à l’API d’auto-attention multitêtes. Pour éviter ce problème, vous pouvez configurer la variable d’environnement CUBLAS_WORKSPACE_CONFIG avec une seule taille pour la mémoire tampon, par exemple `:16:8` ou `:4096:2`. Ainsi, cuBLAS fixe la mémoire GPU à 8 tampons de 16Ko chacun ou à 2 tampons de 4Mo chacun.
+Quand la bibliothèque cuDNN est présente dans CUDA Toolkit versions 10.2 et plus, il est possible de voir un comportement non déterministe dans les réseaux de neurones récurrents (RNN) et les appels à l’API d’auto-attention multitêtes.
+Pour éviter ce problème, vous pouvez configurer la variable d’environnement CUBLAS_WORKSPACE_CONFIG avec une seule taille pour la mémoire tampon, par exemple `:16:8` ou `:4096:2`. Ainsi, cuBLAS fixe la mémoire GPU à 8 tampons de 16Ko chacun ou à 2 tampons de 4Mo chacun.

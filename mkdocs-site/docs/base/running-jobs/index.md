@@ -22,7 +22,6 @@ Auto-generated index for `base/running-jobs`.
 - [Meta Farm](meta-farm.md)
 - [Meta Farm  Advanced Features And Troubleshooting](meta-farm__advanced_features_and_troubleshooting.md)
 - [Monitoring Jobs](monitoring_jobs.md)
-- [Paice Allocations And Compute Scheduling](paice_allocations_and_compute_scheduling.md)
 - [Points De Contrôle](points_de_contrôle.md)
 - [Prolonging Terminal Sessions](prolonging_terminal_sessions.md)
 - [Resource Allocation Competition](resource_allocation_competition.md)

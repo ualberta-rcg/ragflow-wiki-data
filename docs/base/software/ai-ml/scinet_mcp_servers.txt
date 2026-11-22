@@ -1,0 +1,480 @@
+{{Draft}}
+<languages />
+
+The '''SciNet MCP servers''' provide read-only access to SciNet and Alliance HPC data through the [https://modelcontextprotocol.io/ Model Context Protocol] (MCP). An MCP-capable client, such as an AI agent or a desktop assistant, calls tools on the server to look up jobs, allocations, documentation, and files.
+
+The servers are a tool-access layer, not an inference service. They do not host or serve a language model and do not generate text. Your client supplies the model; the server supplies the data.
+
+== Who can use them ==
+
+Anyone with an Alliance account can sign in to the SciNet token portal and mint a token. Access to each server's data still depends on your entitlements:
+
+* <code>/jobs</code>, <code>/status</code>, <code>/ccdb</code>, and <code>/docs</code> require an Alliance account.
+* <code>/files</code>, <code>/slurm/trillium</code>, and <code>/slurm/trillium-gpu</code> require Trillium access.
+* <code>/slurm/balam</code> requires [https://docs.scinet.utoronto.ca/index.php/Balam Balam] membership (<code>lcl_balam</code>) and current Trillium access.
+
+A token identifies you. It does not grant access. Requests for data you are not entitled to are refused.
+
+== Endpoints ==
+
+All endpoints use streamable HTTP over HTTPS. Use the route exactly as shown; these servers serve MCP at the route itself, so do not append <code>/mcp</code>.
+
+{| class="wikitable"
+! Endpoint
+! Service ID
+! Data
+! Access
+|-
+| <code>https://mcp.scinet.utoronto.ca/jobs</code>
+| <code>jobs</code>
+| Job history, accounting, efficiency, queue and wait estimates
+| Alliance account
+|-
+| <code>https://mcp.scinet.utoronto.ca/status</code>
+| <code>status</code>
+| Allocations, usage, shares, quotas, cluster status, login-node load
+| Alliance account
+|-
+| <code>https://mcp.scinet.utoronto.ca/ccdb</code>
+| <code>ccdb</code>
+| CCDB allocations and resource allocation projects
+| Alliance account
+|-
+| <code>https://mcp.scinet.utoronto.ca/docs</code>
+| <code>docs</code>
+| Alliance and SciNet documentation search and page content
+| Alliance account
+|-
+| <code>https://mcp.scinet.utoronto.ca/files</code>
+| <code>file-mcp</code>
+| Read-only access to your home, scratch, and project files
+| Trillium access
+|-
+| <code>https://mcp.scinet.utoronto.ca/slurm/trillium</code>
+| <code>slurm-trillium</code>
+| Live Slurm state on Trillium
+| Trillium access
+|-
+| <code>https://mcp.scinet.utoronto.ca/slurm/trillium-gpu</code>
+| <code>slurm-trillium-gpu</code>
+| Live Slurm state on Trillium-GPU
+| Trillium access
+|-
+| <code>https://mcp.scinet.utoronto.ca/slurm/balam</code>
+| <code>slurm-balam</code>
+| Live Slurm state on [https://docs.scinet.utoronto.ca/index.php/Balam Balam]
+| <code>lcl_balam</code> and Trillium access
+|}
+
+The MCP handshake and tool listing are public. Every <code>tools/call</code> requires a credential and returns <code>401 Unauthorized</code> without one. A credential that is present but invalid fails at the handshake. Some MCP servers use a <code>/mcp</code> suffix; these do not. Use the route exactly as shown.
+
+== Authentication ==
+
+Use a SciNet MCP API token. It is a self-contained credential in the form <code>fmcpv1.*</code>, bound to your Alliance username and to one server. Mint one token for each server you use.
+
+The portal at [https://token.scinet.utoronto.ca token.scinet.utoronto.ca] is a SciNet service. It issues tokens for these MCP servers only; it is not a general Alliance token service.
+
+To mint a token:
+
+# Go to [https://token.scinet.utoronto.ca token.scinet.utoronto.ca].
+# Sign in with your Alliance account.
+# Select the service. Slurm entries appear only if you have access to that cluster.
+# Choose a lifetime and, optionally, a name. The default is 30 days; the maximum is 365 days.
+# Copy the token when it is shown. It is not shown again.
+
+Store the token in an environment variable or a secret store. Do not commit it, paste it into a prompt, or include it in a support ticket.
+
+Each token works on one endpoint. A token minted for <code>/jobs</code> does not work on <code>/status</code>.
+
+Revoke a token from the same page when you no longer need it. Revocation takes effect without waiting for the token to expire.
+
+=== Authentication is not authorization ===
+
+A valid credential proves who you are. It does not grant access to a cluster, an allocation, or another user's data. Each tool applies the same entitlement checks as the corresponding SciNet service. A valid token can still receive <code>403 Forbidden</code>, an empty result, or a structured refusal.
+
+There are no per-tool scopes. The token is bound to one server; the tools on that server then enforce your permissions.
+
+== Connecting a client ==
+
+Your client must support MCP over streamable HTTP and a custom <code>Authorization</code> header. A client that cannot set a header cannot use a SciNet MCP API token.
+
+=== Generic configuration ===
+
+Most clients accept a JSON configuration like this. The exact key names vary; check your client's documentation.
+
+<pre>
+{
+  "mcpServers": {
+    "scinet-jobs": {
+      "type": "http",
+      "url": "https://mcp.scinet.utoronto.ca/jobs",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+</pre>
+
+Some clients use <code>servers</code> instead of <code>mcpServers</code>, or <code>streamableHttp</code> instead of <code>http</code>. If your client supports environment substitution, use it instead of pasting the token into the file.
+
+=== Claude Code ===
+
+Claude Code connects natively to these servers over streamable HTTP. Mint a SciNet MCP API token for the endpoint, then add the server with the token in an <code>Authorization</code> header. For installing Claude Code itself, see [[Getting started with Claude on Alliance clusters]].
+
+'''1. Mint a token''' for the endpoint in the [https://token.scinet.utoronto.ca token portal].
+
+'''2. Put it in a shell variable''' without leaving it in your history:
+
+<pre>
+read -rs MCP_TOKEN
+</pre>
+
+The shell waits for input. Paste the token and press Enter; it is not echoed and is not written to your shell history.
+
+'''3. Add the server.'''
+
+<pre>
+claude mcp add --transport http --scope user scinet-jobs \
+  https://mcp.scinet.utoronto.ca/jobs \
+  --header "Authorization: Bearer $MCP_TOKEN"
+</pre>
+
+<code>--scope user</code> makes the server available in every project. Omit it to limit the entry to the current project.
+
+'''4. Remove the variable.'''
+
+<pre>
+unset MCP_TOKEN
+</pre>
+
+'''5. Check the connection.'''
+
+<pre>
+claude mcp list
+</pre>
+
+<code>scinet-jobs</code> should show <code>✔ Connected</code>.
+
+'''6. Call a tool.''' Start <code>claude</code>, run <code>/mcp</code>, and ask a question that uses the server, for example "Show my five most recent jobs."
+
+A successful connection alone does not prove the token works. The handshake and tool listing are public; only the tool call authenticates. If the connection succeeds but every tool call returns <code>401</code>, the header is missing or the token is wrong.
+
+Claude Code stores the header in <code>~/.claude.json</code>. Protect that file as a credential: do not commit it, sync it, or copy it to a shared account. Revoke the token in the portal when you no longer need it.
+
+Each token is bound to one endpoint. For another server, mint another token and add another entry:
+
+<pre>
+read -rs MCP_TOKEN
+claude mcp add --transport http --scope user scinet-slurm-trillium \
+  https://mcp.scinet.utoronto.ca/slurm/trillium \
+  --header "Authorization: Bearer $MCP_TOKEN"
+unset MCP_TOKEN
+</pre>
+
+To remove an entry, run <code>claude mcp remove scinet-jobs</code>. Removing the entry deletes the stored header but does not revoke the token; revoke it in the portal as well.
+
+The current flags are documented in the [https://code.claude.com/docs/en/mcp Claude Code MCP documentation]. Check <code>claude mcp add --help</code> if your version differs.
+
+Claude Desktop's remote custom connector can also send request headers, but that feature is in beta and available only to a limited set of organizations. It is intended for a credential shared by everyone who uses the connector, not for per-user tokens. The Claude Code recipe above is the per-user path documented here.
+
+=== Test with curl ===
+
+This request checks that the endpoint is reachable, without any client library:
+
+<pre>
+curl -sS -X POST https://mcp.scinet.utoronto.ca/jobs \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"0"}}}'
+</pre>
+
+A <code>200</code> response with a JSON-RPC result means the endpoint is reachable. It does not prove the token works: the handshake is public and succeeds without a token. A <code>tools/call</code> with a valid token is the real test; without one it returns <code>401</code>. With a token that is present but invalid, the handshake itself returns <code>401</code>.
+
+A raw HTTP client must send the <code>Mcp-Session-Id</code> returned by <code>initialize</code> on later requests. MCP client libraries handle this for you.
+
+== Tools ==
+
+Tool names are case-sensitive. The tables list the user-facing tools. Staff-only tools are not available to general users.
+
+''Tool catalogue last verified: 2026-11-20.''
+
+=== Jobs (<code>/jobs</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>get_my_recent_jobs</code>
+| Your recent accounting rows, newest first, with paging.
+|-
+| <code>get_job_details</code>
+| One of your jobs, with the recorded command, environment, and script when available.
+|-
+| <code>get_my_job_utilization</code>
+| CPU and GPU utilization for your jobs, in time buckets.
+|-
+| <code>get_job_efficiency</code>
+| CPU and memory efficiency, wasted core-hours, and allocated resources.
+|-
+| <code>get_job_run_history</code>
+| Per-submission history for one job name.
+|-
+| <code>get_job_gpu_diagnostics</code>
+| Per-node and per-GPU DCGM metrics for one of your jobs.
+|-
+| <code>get_job_status</code>
+| One job's state, exit code, timings, resources, and derived efficiency.
+|-
+| <code>get_account_usage</code>
+| Core-hour and GPU-hour usage by cluster, account, and QoS.
+|-
+| <code>get_my_queue</code>
+| Your queued rows recorded in accounting, longest wait first.
+|-
+| <code>queue_outlook</code>
+| Backlog, queue position, and a wait estimate for one queued job.
+|}
+
+<code>get_my_queue</code> and <code>queue_outlook</code> read the accounting table, which does not contain most queued jobs. For the live queue, use <code>list_active_jobs</code> or <code>count_jobs_in_queue</code> on a Slurm endpoint.
+
+=== Status (<code>/status</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>get_user_allocations</code>
+| The allocation names you belong to, by cluster.
+|-
+| <code>get_allocation_usage</code>
+| An account's cores and percentage used, by cluster.
+|-
+| <code>get_allocation_sshare</code>
+| An account's per-user share fractions, by cluster.
+|-
+| <code>get_disk_usage</code>
+| Quota usage for one filesystem entry.
+|-
+| <code>get_cluster_status</code>
+| A cluster's live scheduler and health snapshot.
+|-
+| <code>get_login_node_load</code>
+| Load, CPU, and memory on the login nodes.
+|-
+| <code>get_catalog</code>
+| The cluster and filesystem names the server accepts.
+|-
+| <code>get_user_overview</code>
+| Your accounts, usage, shares, and quotas in one call.
+|}
+
+=== CCDB (<code>/ccdb</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>get_CCDB_allocations_from_username</code>
+| Your allocation projects, RAP identifiers, and profile fields.
+|-
+| <code>get_CCDB_resource_allocation_project_details_from_RAP</code>
+| Details for one resource allocation project (RAP).
+|}
+
+Non-staff callers can query only their own record. Staff can query other users.
+
+=== Slurm (<code>/slurm/trillium</code>, <code>/slurm/trillium-gpu</code>, <code>/slurm/balam</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>get_cluster_summary</code>
+| Partitions, node counts, and a queue snapshot.
+|-
+| <code>list_partitions</code>
+| Partitions, time limits, and GRES.
+|-
+| <code>list_nodes</code>
+| A per-partition node rollup, or paged node rows.
+|-
+| <code>get_node</code>
+| One node, a list, or a Slurm hostlist.
+|-
+| <code>list_reservations</code>
+| Reservations and their windows.
+|-
+| <code>list_active_jobs</code>
+| Live <code>squeue</code> rows.
+|-
+| <code>count_jobs_in_queue</code>
+| Queue counts by state and partition.
+|-
+| <code>list_slurm_accounts</code>
+| Accounts you may submit under, with association details.
+|-
+| <code>get_job</code>
+| One job, array element, or job step.
+|-
+| <code>list_job_history</code>
+| Finished jobs in a time range, newest first.
+|-
+| <code>get_accounting_summary</code>
+| Finished-job totals for a time window.
+|}
+
+Without a <code>user</code> filter, <code>list_active_jobs</code> requires staff access; otherwise it returns your jobs. <code>count_jobs_in_queue</code> and the cluster-wide node and partition tools are open to any authenticated caller.
+
+=== Documentation (<code>/docs</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>search_alliance_docs</code>
+| Search Alliance and SciNet documentation.
+|-
+| <code>list_alliance_docs_categories</code>
+| List documentation categories.
+|-
+| <code>get_alliance_page_by_title</code>
+| Find a page and return its metadata.
+|-
+| <code>get_alliance_page_info</code>
+| Metadata for one page.
+|-
+| <code>list_all_alliance_pages</code>
+| A paged directory of pages.
+|-
+| <code>get_alliance_page_content</code>
+| The full content of a page, or one section.
+|}
+
+All six accept a <code>site</code> argument for the Alliance or SciNet wiki.
+
+=== Files (<code>/files</code>) ===
+
+{| class="wikitable"
+! Tool
+! Returns
+|-
+| <code>read_file</code>
+| Read one file.
+|-
+| <code>read_multiple_files</code>
+| Read several files in one call.
+|-
+| <code>list_directory</code>
+| List a directory.
+|-
+| <code>list_user_directory</code>
+| List a user's directory by filesystem.
+|-
+| <code>search_files</code>
+| Find files by name pattern.
+|-
+| <code>get_file_info</code>
+| Metadata for one file or directory.
+|-
+| <code>get_directory_size</code>
+| Size of a directory.
+|-
+| <code>list_allowed_directories</code>
+| The roots you may read.
+|}
+
+Paths are restricted to your home, scratch, and project roots. Reads are capped at about 1 MB per file by default. The server is read-only.
+
+== Limits ==
+
+* '''Read-only.''' There is no job submission, cancellation, file write, or delete tool.
+* '''Self-scoped.''' Tools return your data. Staff tools are separately gated, and cross-user file access requires the other user's consent.
+* '''Paged.''' Tools that can return large results report <code>total_matching</code>, <code>returned</code>, <code>truncated</code>, and <code>next_offset</code>. Use <code>limit</code> and <code>offset</code>.
+* '''Accounting lag.''' The <code>/jobs</code> tools are snapshots. Check <code>as_of</code> and <code>data_through</code>. Use <code>/slurm/*</code> for live state.
+* '''Payload caps.''' Some tools cap the response size and trim at a row boundary; <code>truncated</code> and <code>next_offset</code> tell you what was cut.
+* '''No live module catalogue.''' The <code>/docs</code> tools search documentation; they do not query the installed module tree.
+
+== Security ==
+
+Treat a token as a password.
+
+* Never put a token in a prompt, a support ticket, a screenshot, a URL, shell history, or a committed file.
+* Use an environment variable, a secret store, or a client configuration file that only you can read.
+* Mint one token per server, and revoke tokens you no longer use.
+* If a token appears in a prompt or a public place, revoke it and mint a new one.
+
+Every tool call is logged for audit with the account, tool, target, outcome, and duration. Tool arguments such as paths and search terms may be logged. File contents are not.
+
+If you suspect a token has leaked, revoke it at [https://token.scinet.utoronto.ca token.scinet.utoronto.ca] and contact support.
+
+== Troubleshooting ==
+
+{| class="wikitable"
+! Symptom
+! Likely cause
+! What to try
+|-
+| <code>401 Unauthorized</code>
+| Missing, expired, revoked, or wrong-server token; malformed header
+| Mint a token for this endpoint and send <code>Authorization: Bearer &lt;token&gt;</code>.
+|-
+| Claude Code shows <code>Connected</code>, but every tool call fails with <code>401</code>
+| No <code>Authorization</code> header (for example, the server was added without <code>--header</code>)
+| Re-add the server with <code>--header</code> and a token for that endpoint. The handshake and tool listing are public, so a connection alone does not test the token.
+|-
+| Claude Code shows <code>! Needs authentication</code>
+| No <code>Authorization</code> header; Claude Code is looking for a login flow
+| Remove and re-add the server with <code>--header</code> and a token for that endpoint.
+|-
+| <code>403 Forbidden</code>
+| Authenticated but not entitled
+| Check your cluster access, allocation, or [https://docs.scinet.utoronto.ca/index.php/Balam Balam] membership, and whether you requested another user's data.
+|-
+| <code>404 Not Found</code>
+| Wrong path
+| Use the endpoint exactly as listed; do not append <code>/mcp</code>.
+|-
+| <code>unknown_filter</code>
+| A partition, account, or user does not match
+| Use one of the names returned in the error.
+|-
+| <code>unknown_user</code>
+| No accounting record for that username
+| Check the spelling. A very new account may have no rows yet.
+|-
+| <code>ambiguous_jobid</code>
+| The same numeric ID exists on more than one cluster
+| Prefix it with <code>tric:</code>, <code>trig:</code>, or <code>balam:</code>.
+|-
+| An empty Slurm result
+| No jobs match the filter, or you have no association on that cluster
+| Check the filter, then <code>list_slurm_accounts</code> and your CCDB access.
+|-
+| Stale accounting rows
+| Ingest lag
+| Check <code>as_of</code> and <code>data_through</code>; use <code>/slurm/*</code> for live state.
+|-
+| A token works on one endpoint but not another
+| Tokens are bound to one server
+| Mint a token for the other server.
+|}
+
+== Status and support ==
+
+* Alliance service status: [https://status.alliancecan.ca status.alliancecan.ca]
+* Email: <code>support@scinet.utoronto.ca</code>
+* SciNet documentation: [https://docs.scinet.utoronto.ca docs.scinet.utoronto.ca]
+
+Include the endpoint, the tool name, the approximate time, and the error code. Do not include the token.
+
+== Related pages ==
+
+* [[SciNet Chatbot]]
+* [[AI inference services]]
+* [[Using AI Agents]]
+* [[Getting started with Claude on Alliance clusters]]
+* [[Trillium]]
+* [[Technical support]]
+
+[[Category:AI and Machine Learning]]

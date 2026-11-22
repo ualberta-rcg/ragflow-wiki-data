@@ -78,17 +78,12 @@ title: Home
 |---------|--------|
 | **Vulcan** | :material-check-circle:{ style="color: green" } Operational |
 | **Trillium** | :material-check-circle:{ style="color: green" } Operational |
-| **Narval** | :material-check-circle:{ style="color: green" } Operational |
-| **Graham Cloud** | :material-check-circle:{ style="color: green" } Operational |
-| **Nibi** | :material-check-circle:{ style="color: green" } Operational |
+| **Nibi** | :material-calendar:{ style="color: blue" } Planned Outage |
 | **Rorqual** | :material-check-circle:{ style="color: green" } Operational |
 | **Arbutus** | :material-alert:{ style="color: orange" } Ongoing Volume Storage Slowness |
-| **Juno** | :material-check-circle:{ style="color: green" } Operational |
-| **Killarney** | :material-check-circle:{ style="color: green" } Operational |
-| **Lunaris** | :material-check-circle:{ style="color: green" } Operational |
 | **tamIA** | :material-check-circle:{ style="color: green" } Operational |
 
-<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-11-15 03:54 UTC. See that page for current incident details.*</small>
+<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-11-22 04:18 UTC. See that page for current incident details.*</small>
 
 ---
 
@@ -98,18 +93,18 @@ Events from the [Alliance training calendar](https://explora.alliancecan.ca/even
 
 | Date | Event | Link |
 |------|-------|------|
-| TBD | Untitled | [Details](https://hub.bioinformatics.ca/en/workshops/cbw/2026-large-language-models-for-bioinformatics-edmonton-ab-2026) |
-| TBD | Untitled | [Details](https://www.eventbrite.com/e/inscription-comment-travailler-avec-r-sur-les-superordinateurs-2002430101337?aff=explora) |
-| TBD | Untitled | [Details](https://www.ace-net.ca/training-course/introduction-a-python-pour-les-shs-partie-i/) |
+| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/1_zxZuzQRDi9fsgyENqzWw#/registration) |
 | TBD | Untitled | [Details](https://scinet.courses/1408) |
-| TBD | Untitled | [Details](https://www.eventbrite.com/e/inscription-introduction-a-python-pour-les-shs-partie-i-en-ligne-pytshs101-2002430107355?aff=explora) |
-| TBD | Untitled | [Details](https://www.ace-net.ca/training-course/introduction-to-r-for-reproducible-scientific-analysis/) |
-| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/w_QcbDm1QtuM4z1wxW5D1w) |
-| TBD | Untitled | [Details](https://training.sharcnet.ca/courses/course/view.php?id=47) |
-| TBD | Untitled | [Details](https://crdcn.ca/events/crdcn-statcan-open-mic-longitudinal-immigration-statistical-environment/) |
-| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4052917) |
+| TBD | Untitled | [Details](https://www.eventbrite.com/e/quantum-programming-with-pennylane-online-ciq102-registration-2002430399228?aff=explora) |
+| TBD | Untitled | [Details](https://www.ace-net.ca/training-course/visualization-with-r/) |
+| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/aAifrbi4R1y3QOmUpMvAKQ) |
+| TBD | Untitled | [Register](https://forms.gle/kQpAYLdgkKAMknvXA) |
+| TBD | Untitled | [Details](https://www.eventbrite.com/e/free-tools-and-resources-for-protein-sequences-and-structures-tickets-2004726375555) |
+| TBD | Untitled | [Details](https://training.sharcnet.ca/courses/course/view.php?id=49) |
+| TBD | Untitled | [Register](https://libcal.library.ubc.ca/event/4058335) |
+| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053027) |
 
-<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-11-15 03:54 UTC.*</small>
+<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-11-22 04:18 UTC.*</small>
 
 ---
 
