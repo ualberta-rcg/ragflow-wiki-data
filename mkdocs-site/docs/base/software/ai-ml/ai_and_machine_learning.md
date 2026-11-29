@@ -4,40 +4,42 @@ slug: "ai_and_machine_learning"
 lang: "base"
 
 source_wiki_title: "AI and Machine Learning"
-source_hash: "0a5b508fa1466bdb4c21f31e2de08215"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T03:48:15.011598+00:00"
+source_hash: "e2e5298d19e68432f4b503bb7ab51327"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:27:31.403379+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "checkpointing"
-  - "shared storage"
-  - "cluster storage management"
-  - "small file datasets"
-  - "AI inference services"
-  - "scratch space"
-  - "experiment tracking"
+  - "storage options (local"
+  - "machine learning clusters"
   - "hyperparameter search"
-  - "deterministic CUDA RNN"
-  - "low frequency reads"
-  - "project space"
-  - "terabyte"
+  - "dataset size-based storage selection"
+  - "filesystem quotas"
+  - "low frequency access"
+  - "image datasets"
+  - "experiment tracking"
+  - "distributed filesystem"
+  - "shared"
+  - "determinism with RNN using CUDA"
+  - "scratch)"
+  - "scratch space"
+  - "permanent storage"
   - "virtualenv instead of Anaconda"
-  - "dataset size guidelines"
-  - "Python environment on clusters"
+  - "shared storage"
+  - "checkpointing"
 
 questions:
-  - "What storage options should be chosen for datasets of different sizes when using the clusters?"
-  - "Why is the use of Anaconda discouraged on the clusters, and which Python environment is recommended instead?"
-  - "Which AI services, inference platforms, and tutorials are provided for Alliance users to develop and run machine learning applications?"
-  - "How can large collections of small files (e.g., image datasets) be stored efficiently on cluster filesystems to avoid quota limits and slow I/O?"
-  - "What checkpointing strategies are recommended for long‑running training jobs to prevent loss of work and improve scheduling priority?"
-  - "Which tools and methods are suggested for experiment tracking and hyperparameter optimization in large‑scale machine learning workflows?"
-  - "What are the key differences between shared storage and scratch space in terms of speed and intended usage?"
-  - "How much data can realistically be kept in scratch space before it needs to be moved to shared storage?"
-  - "What read‑frequency patterns are recommended for using shared storage (home, project, scratch) effectively?"
+  - "What are the recommended guidelines for selecting the appropriate storage type based on dataset size when using the clusters?"
+  - "Why does the documentation advise users to avoid Anaconda and prefer virtualenv for Python environments on the clusters?"
+  - "Which tutorials and services are available to help AI practitioners get started with machine learning on the Alliance clusters?"
+  - "What strategies are recommended for handling very large collections of small files on a distributed filesystem?"
+  - "How and why should checkpointing be used for long‑running machine learning training jobs?"
+  - "Which tools can be used to group many similar jobs, perform hyperparameter optimization, and track experiments?"
+  - "What storage options are recommended for large datasets compared to datasets that need frequent low‑latency access?"
+  - "Why is scratch space described as unsuitable for permanent storage?"
+  - "How should datasets consisting of many small files, such as image collections, be handled?"
 
 status:
   downloaded: true
@@ -54,7 +56,7 @@ The sections below list links relevant to AI practitioners, and good practices t
 
 ## Services and assistants
 
-For an overview of the AI services available to Alliance users — hosted inference on Brine and Aleph, vLLM, the [SciNet Chatbot](scinet_chatbot.md), and the [SciNet MCP servers](scinet_mcp_servers.md) — see [AI inference services](ai_inference_services.md).
+For an overview of the AI services available to Alliance users, see [AI inference services](ai_inference_services.md).
 
 ## Tutorials
 
@@ -72,8 +74,7 @@ Python is very popular in the field of machine learning. If you (plan to) use it
 
 We ask our users to avoid using Anaconda, and use virtualenv instead. Reasons are explained on the [Anaconda](../anaconda.md) page.
 
-!!! note
-    Switching to virtualenv is easy in most cases. Just install all the same packages, except CUDA, CuDNN and other low-level libraries, which are already installed on our clusters.
+**Switching to virtualenv is easy in most cases. Just install all the same packages, except CUDA, CuDNN and other low-level libraries, which are already installed on our clusters.**
 
 ## Useful information about software packages
 
@@ -97,11 +98,11 @@ Our clusters have a wide range of storage options to cover the needs of our very
 
 *   If your dataset is around 10 GB or less, it can probably fit in the memory, depending on how much memory your job has. You should not read data from disk during your machine learning tasks.
 *   If your dataset is around 100 GB or less, it can fit in the local storage of the compute node; please transfer it there at the beginning of the job. This storage is orders of magnitude faster and more reliable than shared storage (home, project, scratch). A temporary directory is available for each job at `$SLURM_TMPDIR`. An example is given in [our tutorial](tutoriel_apprentissage_machine.md). A caveat of local node storage is that a job from another user might be using it fully, leaving you no space (we are currently studying this problem). However, you might also get lucky and have a whole terabyte at your disposal.
-*   If your dataset is larger, you may have to leave it in the shared storage. You can leave your datasets permanently in your project space. Scratch space can be faster, but it is not for permanent storage. Also, all shared storage (home, project, scratch) is for storing and reading at low frequencies (e.g. 1 large chunk every 10 seconds, rather than 10 small chunks every second).
+*   If your dataset is larger, you may have to leave it in the shared storage. You can leave your datasets permanently in your project space. Scratch space can be faster, but it is not for permanent storage. Also, all shared storage (home, project, scratch) is for storing and reading at low frequencies (e.g., 1 large chunk every 10 seconds, rather than 10 small chunks every second).
 
-### Datasets containing lots of small files (e.g. image datasets)
+### Datasets containing lots of small files (e.g., image datasets)
 
-In machine learning, it is common to have to manage very large collections of files, meaning hundreds of thousands or more. The individual files may be fairly small, e.g. less than a few hundred kilobytes. In these cases, problems arise:
+In machine learning, it is common to have to manage very large collections of files, meaning hundreds of thousands or more. The individual files may be fairly small, e.g., less than a few hundred kilobytes. In these cases, problems arise:
 
 *   filesystem [quotas](../../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies) on our clusters limit the number of filesystem objects;
 *   your software could be significantly slowed down from streaming lots of small files from `/project` (or `/scratch`) to a compute node.
@@ -114,8 +115,9 @@ If your computations are long, you should use checkpointing. For example, if you
 
 For more examples, please see
 
-*   [Checkpointing with PyTorch](../pytorch.md#creating-model-checkpoints)
-*   [Checkpointing with TensorFlow](../tensorflow.md#creating-model-checkpoints)
+[Checkpointing with PyTorch](../pytorch.md#creating-model-checkpoints)
+
+[Checkpointing with TensorFlow](../tensorflow.md#creating-model-checkpoints)
 
 ## Running many similar jobs
 

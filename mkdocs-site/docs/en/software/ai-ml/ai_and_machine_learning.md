@@ -4,40 +4,40 @@ slug: "ai_and_machine_learning"
 lang: "en"
 
 source_wiki_title: "AI and Machine Learning/en"
-source_hash: "d09400150be01e1183624f1c4a4c8ab2"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T03:48:34.135173+00:00"
+source_hash: "d3bc5d78827bd511b8747d29ef28760f"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:27:55.762192+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "non-deterministic behaviour"
-  - "avoid Anaconda"
-  - "checkpointing"
-  - "compute node"
-  - "filesystem quotas"
-  - "distributed filesystem"
-  - "streaming small files"
-  - "cluster storage options"
-  - "AI inference services"
-  - "machine learning"
-  - "hyperparameter search"
-  - "Python virtualenv"
-  - "large collections of files"
-  - "Weights & Biases"
+  - "Weights & Biases (wandb)"
   - "dataset size guidelines"
+  - "avoid Anaconda"
+  - "small files"
+  - "hyperparameter search"
+  - "streaming"
+  - "large single-file archives"
+  - "virtualenv"
+  - "filesystem quotas"
+  - "compute node"
+  - "Python environments"
+  - "CUBLAS_WORKSPACE_CONFIG"
+  - "cluster storage options"
+  - "large collections of files"
+  - "checkpointing"
 
 questions:
-  - "What storage options should be chosen for datasets of varying sizes (e.g., ≤10 GB, ≤100 GB, larger) when running machine learning jobs on the clusters?"
-  - "Why does the documentation advise using virtualenv instead of Anaconda for Python on the clusters, and how can users switch easily?"
-  - "Which AI services, tutorials, and machine‑learning software package resources are provided to Alliance users for developing and deploying models on the clusters?"
-  - "Why should data on a distributed filesystem be stored in large single‑file archives, and what advantages does this provide?"
-  - "How can long‑running machine learning jobs be protected with checkpointing, and which native or external tools does the guide recommend?"
-  - "What tools and strategies are suggested for grouping many similar jobs and for tracking experiments or performing hyperparameter optimization?"
-  - "What problems can occur when managing hundreds of thousands of small files in machine‑learning projects?"
-  - "How do filesystem quotas on cluster storage impact the handling of large numbers of file objects?"
-  - "Why does streaming many small files from directories like /project or /scratch to a compute node significantly slow down software?"
+  - "What factors should be considered when selecting the appropriate storage type for a dataset on the cluster?"
+  - "Why does the documentation advise users to avoid Anaconda and use virtualenv instead?"
+  - "Which tutorials and services are provided for AI practitioners to get started with machine learning on the Alliance clusters?"
+  - "Why is checkpointing recommended for long-running machine learning jobs, and how can it be implemented if the library does not provide native support?"
+  - "What tools are suggested for grouping and managing many similar jobs such as hyperparameter searches or multiple training variants?"
+  - "How can non‑deterministic behavior of cuDNN RNN and multi‑head attention APIs be eliminated, and what role does the CUBLAS_WORKSPACE_CONFIG environment variable play?"
+  - "What challenges arise when managing hundreds of thousands of small files on a cluster?"
+  - "How do filesystem quotas limit the number of filesystem objects in large file collections?"
+  - "Why can streaming many small files from /project or /scratch to a compute node significantly slow down software?"
 
 status:
   downloaded: true
@@ -48,13 +48,16 @@ status:
   qa_generated: false
 ---
 
-To get the most out of our clusters for machine learning applications, special care must be taken. A cluster is a complicated beast that is very different from your local machine that you use for prototyping. Notably, a cluster uses a distributed filesystem, linking many storage devices seamlessly. Accessing a file on `/project` may *feel the same* as accessing one from the current node, but under the hood, these two IO operations have very different performance implications. In short, you need to [choose wisely where to put your data](#managing-your-datasets).
+To get the most out of our clusters for machine learning applications, special care must be taken. A cluster is a complicated beast that is very different from your local machine that you use for prototyping. Notably, a cluster uses a distributed filesystem, linking many storage devices seamlessly. Accessing a file on `/project` may *feel the same* as accessing one from the current node, but under the hood, these two IO operations have very different performance implications.
 
-The sections below list links relevant to AI practitioners, and good practices to be observed on our clusters.
+!!! note "Optimizing for Machine Learning on Clusters"
+    You need to [choose wisely where to put your data](#managing-your-datasets).
+
+The sections below list links relevant to AI practitioners and good practices to be observed on our clusters.
 
 ## Services and assistants
 
-For an overview of the AI services available to Alliance users — hosted inference on Brine and Aleph, vLLM, the SciNet Chatbot, and the SciNet MCP servers — see AI inference services.
+For an overview of the AI services available to Alliance users, see [AI inference services](ai_inference_services.md).
 
 ## Tutorials
 
@@ -70,7 +73,7 @@ Python is very popular in the field of machine learning. If you (plan to) use it
 
 ### Avoid Anaconda
 
-!!! warning "Avoid Anaconda"
+!!! warning "Avoid Anaconda; Use virtualenv"
     We ask our users to avoid using Anaconda, and use virtualenv instead. Reasons are explained on the [Anaconda](../anaconda.md) page.
 
     **Switching to virtualenv is easy in most cases. Just install all the same packages, except CUDA, CuDNN and other low-level libraries, which are already installed on our clusters.**
@@ -97,11 +100,11 @@ Our clusters have a wide range of storage options to cover the needs of our very
 
 *   If your dataset is around 10 GB or less, it can probably fit in the memory, depending on how much memory your job has. You should not read data from disk during your machine learning tasks.
 *   If your dataset is around 100 GB or less, it can fit in the local storage of the compute node; please transfer it there at the beginning of the job. This storage is orders of magnitude faster and more reliable than shared storage (home, project, scratch). A temporary directory is available for each job at `$SLURM_TMPDIR`. An example is given in [our tutorial](tutoriel_apprentissage_machine.md). A caveat of local node storage is that a job from another user might be using it fully, leaving you no space (we are currently studying this problem). However, you might also get lucky and have a whole terabyte at your disposal.
-*   If your dataset is larger, you may have to leave it in the shared storage. You can leave your datasets permanently in your project space. Scratch space can be faster, but it is not for permanent storage. Also, all shared storage (home, project, scratch) is for storing and reading at low frequencies (e.g. 1 large chunk every 10 seconds, rather than 10 small chunks every second).
+*   If your dataset is larger, you may have to leave it in the shared storage. You can leave your datasets permanently in your project space. Scratch space can be faster, but it is not for permanent storage. Also, all shared storage (home, project, scratch) is for storing and reading at low frequencies (e.g., 1 large chunk every 10 seconds, rather than 10 small chunks every second).
 
-### Datasets containing lots of small files (e.g. image datasets)
+### Datasets containing lots of small files (e.g., image datasets)
 
-In machine learning, it is common to have to manage very large collections of files, meaning hundreds of thousands or more. The individual files may be fairly small, e.g. less than a few hundred kilobytes. In these cases, problems arise:
+In machine learning, it is common to have to manage very large collections of files, meaning hundreds of thousands or more. The individual files may be fairly small, e.g., less than a few hundred kilobytes. In these cases, problems arise:
 
 *   filesystem [quotas](../../storage-and-data/storage_and_file_management.md#filesystem-quotas-and-policies) on our clusters limit the number of filesystem objects;
 *   your software could be significantly slowed down from streaming lots of small files from `/project` (or `/scratch`) to a compute node.
@@ -110,34 +113,35 @@ On a distributed filesystem, data should be stored in large single-file archives
 
 ## Long running computations
 
-If your computations are long, you should use checkpointing. For example, if your training time is 3 days, you should split it in 3 chunks of 24 hours. This will prevent you from losing all the work in case of an outage, and give you an edge in terms of priority (more nodes are available for short jobs). Most machine learning libraries natively support checkpointing; the typical case is covered in our [tutorial](tutoriel_apprentissage_machine.md#checkpointing-a-long-running-job). If your program does not natively support this, we provide a [general checkpointing solution](../../running-jobs/points_de_contrôle.md).
+!!! tip "Checkpointing Long-Running Jobs"
+    If your computations are long, you should use checkpointing. For example, if your training time is 3 days, you should split it into 3 chunks of 24 hours. This will prevent you from losing all the work in case of an outage, and give you an edge in terms of priority (more nodes are available for short jobs). Most machine learning libraries natively support checkpointing; the typical case is covered in our [tutorial](tutoriel_apprentissage_machine.md#checkpointing-a-long-running-job). If your program does not natively support this, we provide a [general checkpointing solution](../../running-jobs/points_de_contrôle.md).
 
-For more examples, please see
+For more examples, please see:
 
-[Checkpointing with PyTorch](../pytorch.md#creating-model-checkpoints)
-
-[Checkpointing with TensorFlow](../tensorflow.md#creating-model-checkpoints)
+*   [Checkpointing with PyTorch](../pytorch.md#creating-model-checkpoints)
+*   [Checkpointing with TensorFlow](../tensorflow.md#creating-model-checkpoints)
 
 ## Running many similar jobs
 
-If you are in one of these situations:
+!!! tip "Grouping Similar Jobs"
+    If you are in one of these situations:
 
-*   Hyperparameter search
-*   Training many variants of the same method
-*   Running many optimization processes of similar duration
+    *   Hyperparameter search
+    *   Training many variants of the same method
+    *   Running many optimization processes of similar duration
 
-... you should consider grouping many jobs into one. [META](../../running-jobs/meta-farm.md), [GLOST](../../running-jobs/glost.md), and [GNU Parallel](../../running-jobs/gnu_parallel.md) are available to help you with this.
+    ... you should consider grouping many jobs into one. [META](../../running-jobs/meta-farm.md), [GLOST](../../running-jobs/glost.md), and [GNU Parallel](../../running-jobs/gnu_parallel.md) are available to help you with this.
 
 ## Experiment tracking and hyperparameter optimization
 
-[Weights & Biases (wandb)](weights___biases__wandb.md) and [Comet.ml](comet_ml.md) can help you get the most out of your compute allocation, by
+[Weights & Biases (wandb)](weights___biases__wandb.md) and [Comet.ml](comet_ml.md) can help you get the most out of your compute allocation, by:
 
 *   allowing easier tracking and analysis of training runs;
 *   providing Bayesian hyperparameter search.
 
 ## Large-scale machine learning (big data)
 
-Modern deep learning packages like Pytorch and TensorFlow include utilities to handle large-scale training natively and tutorials on how to do it abound. Scaling classic machine learning (i.e., not deep learning) methods, however, is not as widely discussed and can often be a frustrating problem to solve. [This guide](large_scale_machine_learning__big_data.md) contains ideas and practical options, along with tutorials, to tackle training classic ML models on very large datasets.
+Modern deep learning packages like PyTorch and TensorFlow include utilities to handle large-scale training natively, and tutorials on how to do it abound. Scaling classic machine learning (i.e., not deep learning) methods, however, is not as widely discussed and can often be a frustrating problem to solve. [This guide](large_scale_machine_learning__big_data.md) contains ideas and practical options, along with tutorials, to tackle training classic ML models on very large datasets.
 
 ## Troubleshooting
 

@@ -4,59 +4,56 @@ slug: "ai_and_machine_learning"
 lang: "fr"
 
 source_wiki_title: "AI and Machine Learning/fr"
-source_hash: "a44cb357d331d62bce8bd6d5d22f443c"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T03:49:10.104886+00:00"
+source_hash: "40704ca250baa08796bc2f8ba4553b17"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:28:28.631437+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "/scratch"
-  - "stockage local du nœud"
+  - "espace partagé"
+  - "grappes d'apprentissage machine"
   - "téraoctet"
   - "déterminisme"
-  - "stockage du nœud"
-  - "cuDNN non déterministe"
-  - "/project"
-  - "mégadonnées"
-  - "grappes d'apprentissage machine"
-  - "exécution de tâches similaires"
-  - "ensembles de petits fichiers"
   - "$SLURM_TMPDIR"
-  - "points de contrôle"
-  - "espace partagé"
-  - "réseaux de neurones récurrents"
-  - "paquets logiciels (TensorFlow"
-  - "Keras)"
-  - "espace partagé /project"
-  - "apprentissage à grande échelle"
   - "CUBLAS_WORKSPACE_CONFIG"
-  - "suivi d'expérimentation et optimisation d'hyperparamètres"
-  - "/home"
-  - "méthodes classiques d’apprentissage machine"
-  - "TensorFlow"
-  - "CUDA"
-  - "PyTorch"
+  - "espace /scratch"
+  - "services d'inférence"
   - "gestion des ensembles de données"
+  - "grands ensembles de données"
+  - "cuDNN"
+  - "réseaux de neurones récurrents"
+  - "espace /project"
+  - "méthodes classiques d’apprentissage machine"
+  - "stockage du nœud"
+  - "points de contrôle"
+  - "CUDA Toolkit"
+  - "tâche d'un autre utilisateur"
+  - "TensorFlow"
+  - "optimisation des hyperparamètres"
+  - "stockage local du nœud"
+  - "ensembles de données composés de petits fichiers"
   - "virtualenv"
+  - "apprentissage à grande échelle"
+  - "PyTorch"
 
 questions:
-  - "Quels sont les critères pour choisir le type de stockage approprié en fonction de la taille de votre ensemble de données sur les grappes ?"
-  - "Pourquoi l’article recommande‑t‑il d’utiliser virtualenv au lieu d’Anaconda sur les grappes, et quels avantages cela apporte‑t‑il ?"
-  - "Où peut‑on trouver les ressources et tutoriels recommandés pour démarrer et exécuter des travaux d’apprentissage machine sur les grappes de l’Alliance ?"
-  - "Quels espaces de stockage (/project, /scratch, /home) sont conseillés pour des ensembles de données volumineux et quelles contraintes (quota, performance, persistance) faut‑il prendre en compte ?"
-  - "Comment l’utilisation de points de contrôle (checkpoints) permet‑elle de sécuriser les calculs de longue durée et d’optimiser la priorisation des tâches ?"
-  - "Quels outils (META, GLOST, GNU Parallel, Weights & Biases, Comet.ml) recommande‑t‑on pour regrouper des jobs similaires et assurer le suivi et l’optimisation des hyperparamètres ?"
-  - "Comment les répertoires partagés /​home, /​project et /​scratch sont‑ils gérés pour chaque tâche sur le cluster ?"
-  - "À quoi sert la variable $SLURM_TMPDIR et comment l’utiliser correctement dans un script ?"
-  - "Quelles stratégies ou solutions sont envisagées pour éviter qu’une tâche d’un autre utilisateur monopolise tout l’espace de stockage du nœud ?"
-  - "Quelles sont les utilités offertes par PyTorch et TensorFlow pour les travaux natifs d’apprentissage à grande échelle ?"
-  - "Pourquoi la scalabilité des méthodes classiques d’apprentissage machine (hors deep learning) est‑elle peu abordée dans la littérature ?"
-  - "Où peut‑on trouver des informations détaillées sur l’apprentissage machine à grande échelle (mégadonnées) ?"
-  - "Quel problème de non‑déterminisme peut‑il survenir dans les réseaux de neurones récurrents lorsqu’on utilise cuDNN avec CUDA Toolkit 10.2 ou supérieur ?"
-  - "Comment la variable d’environnement CUBLAS_WORKSPACE_CONFIG doit‑elle être configurée pour assurer le déterminisme des appels RNN et d’auto‑attention ?"
-  - "Quelles sont les deux configurations d’exemple pour CUBLAS_WORKSPACE_CONFIG et que représentent les valeurs « :16:8 » et « :4096:2 » ?"
+  - "Quels impacts les systèmes de fichiers distribués des grappes ont‑ils sur les performances d’accès aux fichiers comparé à un accès local ?"
+  - "Pourquoi l’utilisation de virtualenv est‑elle recommandée plutôt qu’Anaconda sur les grappes, et comment migrer ses paquets sans problème ?"
+  - "Comment choisir le type de stockage adéquat pour son ensemble de données selon sa taille et quelles bonnes pratiques suivre pour la gestion des fichiers sur les nœuds ?"
+  - "Quels espaces de stockage partagés (/home, /project, /scratch) sont recommandés pour les données permanentes ou temporaires, et quelles sont leurs performances respectives ?"
+  - "Quels problèmes peuvent survenir avec des ensembles de données composés de nombreux petits fichiers, et comment les atténuer en utilisant un système de fichiers distribué ou d’autres solutions ?"
+  - "Quelles pratiques (comme les points de contrôle) et quels outils (META, GLOST, GNU Parallel, Weights & Biases, Comet.ml) sont suggérés pour les calculs de longue durée, l’exécution de multiples tâches similaires et le suivi d’expérimentation en apprentissage machine ?"
+  - "Quels sont les répertoires partagés mentionnés et à quoi servent-ils sur le système ?"
+  - "Comment accéder et utiliser le répertoire temporaire $SLURM_TMPDIR pour chaque tâche, selon le tutoriel indiqué ?"
+  - "Quels problèmes de saturation d’espace de stockage peuvent survenir à cause des tâches d’autres utilisateurs, et quelles solutions sont envisagées ?"
+  - "Quels utilitaires PyTorch et TensorFlow offrent-ils pour les travaux natifs d’apprentissage à grande échelle ?"
+  - "Pourquoi la scalabilité des méthodes classiques d’apprentissage machine (non deep learning) pour les grands ensembles de données est‑elle peu abordée ?"
+  - "Où peut‑on consulter la page wiki mentionnée pour approfondir l’apprentissage machine à grande échelle ?"
+  - "Quel problème de non‑déterminisme apparaît dans les réseaux de neurones récurrents et l’API d’auto‑attention multitêtes lorsqu’on utilise cuDNN à partir de CUDA Toolkit 10.2 ?"
+  - "Comment la variable d’environnement CUBLAS_WORKSPACE_CONFIG permet‑elle de garantir le déterminisme des calculs sur GPU ?"
+  - "Quelles sont les configurations d’exemple de CUBLAS_WORKSPACE_CONFIG présentées (ex. :16:8, :4096:2) et que signifient leurs valeurs ?"
 
 status:
   downloaded: true
@@ -71,9 +68,9 @@ Pour tirer le maximum de vos applications d'apprentissage machine, il faut conna
 
 Cette page décrit les bonnes pratiques dans l'utilisation des grappes ainsi que des références à de l'information utile.
 
-## Services et assistance
+## Services et assistants
 
-Pour un aperçu des services d'IA offerts aux utilisateurs de l'Alliance — inférence hébergée sur Brine et Aleph, vLLM, le SciNet Chatbot et les serveurs MCP de SciNet — consultez Services d'inférence d'IA.
+Pour un aperçu des services offerts par l'Alliance, voir [IA : Services d'inférence](ai_inference_services.md).
 
 ## Tutoriels
 
@@ -89,9 +86,11 @@ Voyez aussi ce [tutoriel préparé par un utilisateur](https://prashp.gitlab.io/
 
 ### Éviter Anaconda
 
-Nous vous recommandons d'utiliser `virtualenv` pour éviter les problèmes suivants causés par Anaconda et évoqués sur [cette page](../anaconda.md).
+!!! note "Éviter Anaconda"
 
-**Dans la plupart des cas, il est facile de passer à `virtualenv`. Vous n'avez qu'à installer les mêmes paquets, à l'exception de CUDA, CuDNN et d'autres bibliothèques de bas niveau qui sont déjà sur nos grappes.**
+    Nous vous recommandons d'utiliser `virtualenv` pour éviter les problèmes suivants causés par Anaconda et évoqués sur [cette page](../anaconda.md).
+
+    **Dans la plupart des cas, il est facile de passer à `virtualenv`. Vous n'avez qu'à installer les mêmes paquets, à l'exception de CUDA, CuDNN et d'autres bibliothèques de bas niveau qui sont déjà sur nos grappes.**
 
 ## Information sur les paquets logiciels disponibles
 
@@ -113,8 +112,8 @@ Les besoins pour la recherche sont diversifiés; nous offrons donc plusieurs sol
 
 ### Choisir le type de stockage selon la taille de votre ensemble de données
 
-*   Si votre ensemble de données est d'environ 10Go ou moins, il entre probablement dans la mémoire, dépendant de la quantité de mémoire de votre tâche. Vos tâches d'apprentissage machine ne devraient pas lire de données sur disque.
-*   Si votre ensemble de données est d'environ 100Go ou moins, il entre dans l'espace de stockage local du nœud de calcul; transférez-le dans cet espace au début de la tâche puisqu'il est beaucoup plus rapide et fiable que les espaces partagés que sont `/home`, `/project` et `/scratch`. Pour chaque tâche, un répertoire temporaire est disponible à `$SLURM_TMPDIR`; voyez l'exemple de [notre tutoriel](tutoriel_apprentissage_machine.md). Il faut toutefois savoir qu'une tâche d'un autre utilisateur peut occuper pleinement l'espace de stockage du nœud et ne vous laisser aucune place (nous cherchons une solution à ce problème); par contre, si c'est votre jour de chance, vous pourriez avoir un téraoctet juste pour vous.
+*   Si votre ensemble de données est d'environ 10 Go ou moins, il entre probablement dans la mémoire, dépendant de la quantité de mémoire de votre tâche. Vos tâches d'apprentissage machine ne devraient pas lire de données sur disque.
+*   Si votre ensemble de données est d'environ 100 Go ou moins, il entre dans l'espace de stockage local du nœud de calcul; transférez-le dans cet espace au début de la tâche puisqu'il est beaucoup plus rapide et fiable que les espaces partagés que sont `/home`, `/project` et `/scratch`. Pour chaque tâche, un répertoire temporaire est disponible à `$SLURM_TMPDIR`; voyez l'exemple de [notre tutoriel](tutoriel_apprentissage_machine.md). Il faut toutefois savoir qu'une tâche d'un autre utilisateur peut occuper pleinement l'espace de stockage du nœud et ne vous laisser aucune place (nous cherchons une solution à ce problème); par contre, si c'est votre jour de chance, vous pourriez avoir un téraoctet juste pour vous.
 *   Si votre ensemble de données est plus grand, vous pourriez devoir le laisser dans un espace partagé. Vous pouvez stocker des données de façon permanente dans votre espace `/project`; l'espace `/scratch` est parfois plus rapide, mais n'est pas conçu pour du stockage permanent. Tous les espaces de stockage partagés (`/home`, `/project` et `/scratch`) servent à lire et à stocker des données à faible fréquence (par exemple, 1 gros bloc par 10 secondes plutôt que 10 petits blocs par seconde).
 
 ### Ensembles de données composés de plusieurs petits fichiers
@@ -162,4 +161,4 @@ Les paquets d'apprentissage profond modernes comme PyTorch et TensorFlow offrent
 ### Déterminisme dans les réseaux de neurones récurrents avec CUDA
 
 Quand la bibliothèque cuDNN est présente dans CUDA Toolkit versions 10.2 et plus, il est possible de voir un comportement non déterministe dans les réseaux de neurones récurrents (RNN) et les appels à l’API d’auto-attention multitêtes.
-Pour éviter ce problème, vous pouvez configurer la variable d’environnement CUBLAS_WORKSPACE_CONFIG avec une seule taille pour la mémoire tampon, par exemple `:16:8` ou `:4096:2`. Ainsi, cuBLAS fixe la mémoire GPU à 8 tampons de 16Ko chacun ou à 2 tampons de 4Mo chacun.
+Pour éviter ce problème, vous pouvez configurer la variable d’environnement `CUBLAS_WORKSPACE_CONFIG` avec une seule taille pour la mémoire tampon, par exemple `:16:8` ou `:4096:2`. Ainsi, cuBLAS fixe la mémoire GPU à 8 tampons de 16 Ko chacun ou à 2 tampons de 4 Mo chacun.

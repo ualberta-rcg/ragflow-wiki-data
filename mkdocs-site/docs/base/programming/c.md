@@ -5,39 +5,39 @@ lang: "base"
 
 source_wiki_title: "C++"
 source_hash: "c7b09b188074cbdf67fb8065e597ea0e"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T03:49:36.645585+00:00"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:31:33.747638+00:00"
 
 tags:
   []
 
 keywords:
-  - "C++11 concurrency and memory model"
-  - "C11/C++11 atomic operations"
-  - "compiler optimization"
-  - "compiler support for language features"
-  - "GCC -O3 unsafe optimizations"
   - "high-performance computing"
-  - "libstdc++ standard library"
-  - "-D_GLIBCXX_USE_CXX11_ABI=0"
-  - "volatile keyword pitfalls"
+  - "C++ ABI change in GCC 5.1"
   - "synchronization"
-  - "volatile"
   - "Intel -fp-model precise/source"
-  - "GCC ABI change 4.9 to 5.1"
-  - "Dual ABI feature"
+  - "volatile"
+  - "concurrency and memory models"
+  - "GCC -O3 unsafe optimizations"
+  - "compiler optimization"
+  - "volatile keyword"
+  - "C11/C++11 atomic operations"
   - "ISO C++ standards"
+  - "recompile with same compiler version"
+  - "Dual ABI -D_GLIBCXX_USE_CXX11_ABI=0"
+  - "C++ language"
+  - "compiler support"
 
 questions:
-  - "What are the major ISO C++ standard versions released so far, and what is the planned future release schedule?"
-  - "Why is it recommended to compile concurrent C++ code using C++11 or newer standards rather than older versions?"
-  - "What are the common pitfalls of using the volatile keyword in C++, and what should be used instead for proper synchronization?"
-  - "What are the risks of using GCC’s -O3 optimization flag and how can they be mitigated?"
-  - "How does the ABI change introduced in GCC 5.1 affect linking with precompiled libraries, and which option can be used to maintain compatibility?"
-  - "Which Intel compiler flags should be used to ensure standards‑compliant floating‑point behavior, and why are they recommended?"
-  - "In what situations is the `volatile` keyword appropriate to use in high‑performance C/C++ code?"
-  - "Why should `volatile` never be used for thread synchronization, and what alternatives are recommended?"
-  - "How does the meaning of `volatile` differ between C/C++ and other languages such as Java?"
+  - "What are the major ISO C++ standard versions released so far, and how does the ISO committee schedule future releases?"
+  - "Why is compiling concurrent C++ code with C++11 or newer standards preferred, and what problems can occur with pre‑C++11 concurrency?"
+  - "What common pitfalls should developers avoid regarding compiler/library configuration and the misuse of the `volatile` keyword?"
+  - "What are the risks of using GCC’s -O3 optimization level and how can they be mitigated?"
+  - "How can developers resolve ABI incompatibilities when linking code compiled with different GCC versions (e.g., 4.9 vs. 5.1)?"
+  - "Which Intel compiler options should be used to ensure ANSI/ISO/IEEE‑compliant floating‑point behavior?"
+  - "When is it appropriate to use `volatile` in high‑performance C/C++ code, and what specific side‑effects does it prevent the compiler from optimizing away?"
+  - "Why is `volatile` considered unsuitable for thread synchronization, and what problems can arise if it is used for that purpose?"
+  - "What C11/C++11 constructs should be used instead of `volatile` to achieve correct synchronization between threads?"
 
 status:
   downloaded: true
@@ -67,7 +67,7 @@ Various compilers implement various language features differently. Compiler rele
 ### Standard library implementation
 It is important to realize that many C++ compilers under Linux do not actually provide their own implementation of the C++ Standard Library under certain operating systems (especially Linux). Instead these compilers will use one that is normally installed on the system. Typically this implies that libstdc++, which is distributed with GCC, is used.
 
-!!! note
+!!! note "Note"
     While you need not worry about this, this is a reason C++ compilers other than GCC on systems across Compute Canada must be configured by administrators to use a specific version of libstdc++ as several versions of GCC (and therefore libstdc++) are typically installed on a system. If such is set improperly, then there may be issues. This is also a reason why users should **never** hard-code paths to administrator-installed libraries in order to compile software.
 
 The GCC documentation has a section which details [Standard Library components are supported in libstdc++](https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html).
@@ -78,13 +78,12 @@ If you are new to C++ or need an update then start by checking out the ISO C++ a
 
 ## Pitfalls
 ### The `volatile` keyword
-The reader should note that `volatile` in C and C++ have very specific meanings, e.g., see [this page](http://en.cppreference.com/w/cpp/language/cv). Needing to use `volatile` in C/C++ code is a rare event. Within high-performance computing code, `volatile` in rare instances might be used to declare a variable in order to tell the compiler to not optimize away load/store side-effects from/to that variable. That said, **never** use volatile for synchronization: instead, use C11/C++11 atomic operations and locks, etc. Finally, know `volatile` in other programming languages, e.g., Java, is often different than in C/C++. Typically the latter would be implemented in C/C++ using synchronization constructs.
+The reader should note that `volatile` in C and C++ have very specific meanings, e.g., see [this page](http://en.cppreference.com/w/cpp/language/cv). Needing to use `volatile` in C/C++ code is a rare event. Within high-performance computing code, `volatile` in rare instances might be used to declare a variable in order tell the compiler to not optimize away load/store side-effects from/to that variable. That said, **never** use volatile for synchronization: instead, use C11/C++11 atomic operations and locks, etc. Finally, know `volatile` in other programming languages, e.g., Java, is often different than in C/C++. Typically the latter would be implemented in C/C++ using synchronization constructs.
 
 ### Compilers
 #### GCC
 ##### -O3
-!!! warning
-    The GCC compiler's `-O3` option includes possibly unsafe optimizations for some types of code (e.g., code relying on aliasing). If unsure, compile and optimize code using the `-O2` option instead. If you've more time, read the man page (e.g., `man g++`) and unset the appropriate options by searching for "`-O3`" to see which options are turned on and turn off the settings that are not safe.
+The GCC compiler's `-O3` option includes possibly unsafe optimizations for some types of code (e.g., code relying on aliasing). If unsure, compile and optimize code using the `-O2` option instead. If you've more time, read the man page (e.g., `man g++`) and unset the appropriate options by searching for "-O3" to see which options are turned on and turn off the settings that are not safe.
 
 ##### Linking with older previously compiled binaries
 The transition from GCC version 4.9 to version 5.1 introduced a major change to its ABI. If all source code including all dependent libraries is recompiled using the same version of the compiler then there will be no issues. If different compilers are used, the ABI change may cause linking to fail. The latter is likely to occur if you are linking to precompiled libraries provided in a vendor's product. If this occurs, you can use GCC's Dual ABI[^1] feature to tell GCC to use the old ABI in order for your application to link properly with those legacy libraries, e.g., you would pass `-D_GLIBCXX_USE_CXX11_ABI=0` to GCC if using GCC v5.1 or higher to link to libraries built using the older ABI.
@@ -94,8 +93,7 @@ An example of how the ABI is affected by various GCC command-line options here: 
 Generally speaking, the C++ ABI is frequently updated. One should assume each major compiler release might break the C++ ABI enough that older binaries will have trouble linking C++ code. The solution is typically to keep using the same compiler, or, recompile the older binaries from source with the newer compiler. With GCC such options can be controlled, e.g., see [this page](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html) on `-fabi-version`.
 
 #### Intel
-!!! warning
-    Intel C/C++ compilers may default to using possibly unsafe optimizations for floating-point operations. Users using the Intel compilers should read the Intel man pages (e.g., `man icpc`) and are recommended to use one of two options, `-fp-model precise` or `-fp-model source`, for ANSI/ISO/IEEE standards-compliant floating-point support. For more details, read this Intel slideshow called, [Floating-point control in the Intel compiler and libraries](https://software.intel.com/sites/default/files/article/326703/fp-control-2012-08.pdf).
+Intel C/C++ compilers may default to using possibly unsafe optimizations for floating-point operations. Users using the Intel compilers should read the Intel man pages (e.g., `man icpc`) and are recommended to use one of two options, `-fp-model precise` or `-fp-model source`, for ANSI/ISO/IEEE standards-compliant floating-point support. For more details, read this Intel slideshow called, [Floating-point control in the Intel compiler and libraries](https://software.intel.com/sites/default/files/article/326703/fp-control-2012-08.pdf).
 
 ## References
 [^1]: Free Software Foundation. The GNU C++ Library, Chapter 3. https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html

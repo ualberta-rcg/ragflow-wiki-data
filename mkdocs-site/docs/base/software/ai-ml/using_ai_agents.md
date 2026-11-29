@@ -4,9 +4,9 @@ slug: "using_ai_agents"
 lang: "base"
 
 source_wiki_title: "Using AI Agents"
-source_hash: "1333fa2788912990f6d0b08c098930b8"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:15:18.223372+00:00"
+source_hash: "556f2d92407eed24b976a7633738279e"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:49:24.978289+00:00"
 
 tags:
   - ai-and-machine-learning
@@ -14,32 +14,32 @@ tags:
   - running-jobs
 
 keywords:
-  - "multifactor authentication"
-  - "human oversight"
-  - "SLURM scheduler"
-  - "AI agents"
+  - "automation nodes usage policies"
+  - "read or modify"
+  - "SLURM workload management"
+  - "secrets in prompt"
+  - "login node"
+  - "account permissions"
+  - "human oversight of agent actions"
   - "compute node"
-  - "model provided through external service"
   - "restrict agent to project directory"
-  - "do not provide secrets"
-  - "data privacy"
+  - "agent authorization mode"
   - "external service"
-  - "SSH"
-  - "automation nodes"
-  - "review permissions and policies"
-  - "SLURM"
-  - "agent client"
+  - "AI agents"
+  - "SSH and multifactor authentication"
+  - "SLURM allocation"
+  - "data protection"
 
 questions:
-  - "What are the recommended locations for running an AI agent on Alliance clusters, and what best‑practice considerations apply to each option?"
-  - "How should AI agents be integrated with SLURM (interactive allocations and batch jobs) to comply with high‑performance computing policies?"
-  - "What security, privacy, and data‑protection issues must be considered when an AI agent accesses local files or sends data to an external language‑model service?"
-  - "What safeguards and human‑oversight procedures should be enforced before an AI agent is allowed to execute commands, modify files, or submit jobs on the cluster?"
-  - "How must SSH keys, multifactor authentication, and interactive sessions be managed when an agent or automation tool wraps an SSH connection to the cluster?"
-  - "Which deployment architectures and best‑practice rules are permitted for running AI agents on Alliance/Calcul Québec resources, and what configurations (e.g., login‑node computation, persistent agents on automation nodes) are explicitly prohibited?"
-  - "What precautions should be taken before using an external agent to ensure that secrets, passwords, private keys, tokens, or MFA codes are not exposed?"
-  - "How can the agent’s access be restricted to only the necessary project directory and unrelated files be avoided?"
-  - "Why is it important to review the provider’s, institution’s, and project’s policies as well as the requested permissions and proposed commands before allowing data to be sent to an external service?"
+  - "What are the recommended locations for running an AI agent on Alliance clusters, and why are certain locations (e.g., automation nodes) discouraged?"
+  - "How should AI agents be integrated with SLURM for interactive allocations and batch jobs to ensure proper resource usage and clean termination?"
+  - "What security, privacy, and data‑protection concerns must be considered when using AI agents, particularly regarding sensitive data and sending context to external model services?"
+  - "What are the recommended practices for restricting an AI agent’s access and maintaining human oversight when using it on a cluster?"
+  - "How should SSH keys, multifactor authentication, and automation nodes be managed when integrating an AI agent with cluster resources?"
+  - "What specific details should be included in a support ticket when reporting issues related to an AI agent’s operation on the cluster?"
+  - "What is the difference between “another user cannot read my files” and “my own agent can access files that my account can read”?"
+  - "How does an agent’s authorization mode determine what it can read or modify on the account?"
+  - "What security precautions should be taken regarding secrets, passwords, private keys, tokens, or MFA codes when using an agent that may send data to an external service?"
 
 status:
   downloaded: true
@@ -54,7 +54,7 @@ status:
 
 This page presents **general technical principles** for using AI agents on Alliance clusters. It does not constitute institutional endorsement of any particular product or provider.
 
-!!! important
+!!! warning "Important"
     To date, the Alliance has not issued a general recommendation for or against the use of AI agents on its clusters. The topic is still under review. Positions specific to a site or regional partner should be distinguished from Alliance-wide policies.
 
 ## Understanding where an AI agent runs
@@ -70,13 +70,13 @@ If the agent is launched on a login node, its process runs on that node. If it i
 
 ## Where should an AI agent run?
 
-| Location                            | Recommended use                                                                      | Notes                                                                                                                                                                                                     |
-| :---------------------------------- | :----------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local workstation or virtual machine | Often the simplest option for hosting the agent.                                     | The agent runs outside the cluster, and the user then connects to Alliance resources using the authorized SSH, MFA, and SLURM mechanisms.                                                                    |
-| Login node                          | Limit use to very lightweight operations.                                            | Prolonged use or computationally expensive agent activity is not appropriate on a login node.                                                                                                             |
-| Compute node within an interactive allocation | Suitable for development, small tests, validation, and interactive debugging. | Use remains subject to local policies and the network connectivity available from compute nodes.                                                                                                          |
-| SLURM batch job                     | Standard method for reproducible, long-running, or computationally expensive workloads. | The agent may help prepare or analyze the job, but computation is managed by SLURM.                                                                                                                       |
-| Automation node                     | Depends on the site.                                                                 | These nodes are intended for deterministic platforms fully controlled by the user; an AI agent does not meet this definition.                                                                             |
+| Location                                | Recommended use                                                               | Notes                                                                                                                                                                                                                          |
+| :-------------------------------------- | :---------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local workstation or virtual machine    | Often the simplest option for hosting the agent.                              | The agent runs outside the cluster, and the user then connects to Alliance resources using the authorized SSH, MFA, and SLURM mechanisms.                                                                                      |
+| Login node                              | Limit use to very lightweight operations.                                     | Prolonged use or computationally expensive agent activity is not appropriate on a login node.                                                                                                                                  |
+| Compute node within an interactive allocation | Suitable for development, small tests, validation, and interactive debugging. | Use remains subject to local policies and the network connectivity available from compute nodes.                                                                                                                               |
+| SLURM batch job                         | Standard method for reproducible, long-running, or computationally expensive workloads. | The agent may help prepare or analyze the job, but computation is managed by SLURM.                                                                                                                                            |
+| Automation node                         | Not recommended                                                               | These nodes are intended for deterministic platforms fully controlled by the user; an AI agent does not meet this definition. (see [Automation in the context of multifactor authentication](../../getting-started/automation_in_the_context_of_multifactor_authentication.md)) |
 
 ## Using AI agents with SLURM
 
@@ -128,7 +128,7 @@ An agent launched by another user does not automatically bypass filesystem permi
 
 The situation is different when a user launches an agent under their own account: the agent may then access resources that the account itself can read or modify, to the extent allowed by the agent's authorization mode.
 
-!!! important
+!!! tip "Important distinction"
     “another user cannot read my files” and “my own agent can access files that my account can read” are two different questions.
 
 ### Data sent to an external service

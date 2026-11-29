@@ -4,22 +4,91 @@ slug: "scinet_mcp_servers"
 lang: "base"
 
 source_wiki_title: "SciNet MCP servers"
-source_hash: "07ecd35701fe5462a68f88ffe3b68565"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:17:39.159339+00:00"
+source_hash: "c07fd95a6977d22acd50b35ba78236c8"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:50:51.146934+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  []
+  - "Slurm endpoints"
+  - "Mcp-Session-Id"
+  - "read-only"
+  - "self-scoped"
+  - "API token authentication"
+  - "SciNet MCP servers"
+  - "Claude Code integration"
+  - "list_directory"
+  - "Model Context Protocol"
+  - "endpoint"
+  - "lifetime"
+  - "remote custom connector"
+  - "token revocation"
+  - "initialize handshake"
+  - "environment variable"
+  - "401 Unauthorized"
+  - "Alliance account access"
+  - "list_active_jobs"
+  - "Alliance account"
+  - "403 Forbidden"
+  - "get_cluster_summary"
+  - "curl test"
+  - "non-staff callers"
+  - "tool call logged"
+  - "request headers"
+  - "token authentication"
+  - "SciNet MCP API token"
+  - "per-user tokens"
+  - "get_my_recent_jobs"
+  - "Authorization header"
+  - "endpoint-specific token"
+  - "claude mcp add"
+  - "allocation project (RAP)"
+  - "missing or expired token"
+  - "token security"
+  - "401"
+  - "audit"
+  - "list_partitions"
+  - "token"
+  - "Slurm entries"
+  - "Slurm"
+
+questions:
+  - "What types of data and services are available through the SciNet MCP servers, and which endpoints provide each type?"
+  - "Who is allowed to access the SciNet MCP servers, and what specific entitlements are required for each endpoint?"
+  - "How can a user obtain and correctly use an API token to authenticate requests to the SciNet MCP servers?"
+  - "What steps must you follow to sign in with your Alliance account and obtain a token for a Slurm service?"
+  - "What are the default and maximum allowed lifetimes for the token, and how can you set a custom duration?"
+  - "How should the token be stored after it is displayed, and which actions must be avoided to keep it secure?"
+  - "How does the endpoint‑specific nature of SciNet MCP API tokens affect their usage across different services, and what must you do if you need access to another endpoint?"
+  - "What are the recommended steps to securely mint, store, and configure a token for use with Claude Code, including how to avoid exposing the token in shell history or configuration files?"
+  - "How can you test whether a minted token and its Authorization header are correctly set up and functional, using tools such as curl or Claude Code’s built‑in commands?"
+  - "What is the purpose and limitation of Claude Desktop's remote custom connector for sending request headers?"
+  - "How does the per‑user authentication method differ from the shared credential approach described for the remote custom connector?"
+  - "What steps are recommended for testing the endpoint’s accessibility using curl without a client library?"
+  - "What is the role of the `Mcp-Session-Id` returned by the `initialize` method in subsequent MCP API requests?"
+  - "Which tool should be used to obtain live queue information instead of `get_my_queue` or `queue_outlook`?"
+  - "How can you confirm that an authentication token is valid when making calls to the MCP endpoint?"
+  - "What authentication and permission levels are required to use the various tool categories (e.g., /jobs, /docs, /files) and which tools are restricted to staff or require user consent?"
+  - "How does pagination work for tools that can return large result sets, and which response fields indicate that data has been truncated or provide the next offset?"
+  - "What security best practices should be followed when handling API tokens, and how can a token be revoked if it is suspected to be compromised?"
+  - "What permissions do non‑staff callers have for querying records, and how do they differ from staff members?"
+  - "Which Slurm tools are mentioned, and what specific information does each tool return?"
+  - "In what formats can the `list_nodes` command provide its output for node information?"
+  - "What details are included in the audit logs for each tool call?"
+  - "What steps should be taken if a token is suspected to have been leaked?"
+  - "What are the typical reasons for receiving a 401 Unauthorized error and how can they be resolved?"
+  - "How do I correctly add an Authorization header (e.g., using --header with a minted token) to prevent 401 Unauthorized errors?"
+  - "What should I check and adjust if I receive a 403 Forbidden response even though I am authenticated?"
+  - "How can I resolve an ambiguous_jobid error when the same numeric job ID exists on multiple clusters?"
 
 status:
   downloaded: true
   converted: true
   tagged: true
-  keywords_generated: false
-  ragflow_synced: false
+  keywords_generated: true
+  ragflow_synced: true
   qa_generated: false
 ---
 
@@ -42,7 +111,7 @@ A token identifies you. It does not grant access. Requests for data you are not 
 All endpoints use streamable HTTP over HTTPS. Use the route exactly as shown; these servers serve MCP at the route itself, so do not append `/mcp`.
 
 | Endpoint | Service ID | Data | Access |
-| :------- | :--------- | :--- | :----- |
+| :----------------------------------------- | :----------------- | :----------------------------------------------------------- | :---------------------------- |
 | `https://mcp.scinet.utoronto.ca/jobs` | `jobs` | Job history, accounting, efficiency, queue and wait estimates | Alliance account |
 | `https://mcp.scinet.utoronto.ca/status` | `status` | Allocations, usage, shares, quotas, cluster status, login-node load | Alliance account |
 | `https://mcp.scinet.utoronto.ca/ccdb` | `ccdb` | CCDB allocations and resource allocation projects | Alliance account |
@@ -68,8 +137,7 @@ To mint a token:
 4.  Choose a lifetime and, optionally, a name. The default is 30 days; the maximum is 365 days.
 5.  Copy the token when it is shown. It is not shown again.
 
-!!! warning
-    Store the token in an environment variable or a secret store. Do not commit it, paste it into a prompt, or include it in a support ticket.
+Store the token in an environment variable or a secret store. Do not commit it, paste it into a prompt, or include it in a support ticket.
 
 Each token works on one endpoint. A token minted for `/jobs` does not work on `/status`.
 
@@ -189,7 +257,7 @@ Tool names are case-sensitive. The tables list the user-facing tools. Staff-only
 ### Jobs (`/jobs`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :-------------------------- | :---------------------------------------------------------------------------------------------------- |
 | `get_my_recent_jobs` | Your recent accounting rows, newest first, with paging. |
 | `get_job_details` | One of your jobs, with the recorded command, environment, and script when available. |
 | `get_my_job_utilization` | CPU and GPU utilization for your jobs, in time buckets. |
@@ -206,7 +274,7 @@ Tool names are case-sensitive. The tables list the user-facing tools. Staff-only
 ### Status (`/status`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :----------------------- | :------------------------------------------------------ |
 | `get_user_allocations` | The allocation names you belong to, by cluster. |
 | `get_allocation_usage` | An account's cores and percentage used, by cluster. |
 | `get_allocation_sshare` | An account's per-user share fractions, by cluster. |
@@ -219,7 +287,7 @@ Tool names are case-sensitive. The tables list the user-facing tools. Staff-only
 ### CCDB (`/ccdb`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :----------------------------------------------------- | :------------------------------------------------------ |
 | `get_CCDB_allocations_from_username` | Your allocation projects, RAP identifiers, and profile fields. |
 | `get_CCDB_resource_allocation_project_details_from_RAP` | Details for one resource allocation project (RAP). |
 
@@ -228,7 +296,7 @@ Non-staff callers can query only their own record. Staff can query other users.
 ### Slurm (`/slurm/trillium`, `/slurm/trillium-gpu`, `/slurm/balam`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :-------------------------- | :--------------------------------------------------- |
 | `get_cluster_summary` | Partitions, node counts, and a queue snapshot. |
 | `list_partitions` | Partitions, time limits, and GRES. |
 | `list_nodes` | A per-partition node rollup, or paged node rows. |
@@ -246,7 +314,7 @@ Without a `user` filter, `list_active_jobs` requires staff access; otherwise it 
 ### Documentation (`/docs`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :------------------------------ | :--------------------------------------------- |
 | `search_alliance_docs` | Search Alliance and SciNet documentation. |
 | `list_alliance_docs_categories` | List documentation categories. |
 | `get_alliance_page_by_title` | Find a page and return its metadata. |
@@ -259,7 +327,7 @@ All six accept a `site` argument for the Alliance or SciNet wiki.
 ### Files (`/files`)
 
 | Tool | Returns |
-| :--- | :------ |
+| :------------------------ | :---------------------------------------------- |
 | `read_file` | Read one file. |
 | `read_multiple_files` | Read several files in one call. |
 | `list_directory` | List a directory. |
@@ -282,13 +350,12 @@ Paths are restricted to your home, scratch, and project roots. Reads are capped 
 
 ## Security
 
-!!! warning
-    Treat a token as a password.
+Treat a token as a password.
 
-    *   Never put a token in a prompt, a support ticket, a screenshot, a URL, shell history, or a committed file.
-    *   Use an environment variable, a secret store, or a client configuration file that only you can read.
-    *   Mint one token per server, and revoke tokens you no longer use.
-    *   If a token appears in a prompt or a public place, revoke it and mint a new one.
+*   Never put a token in a prompt, a support ticket, a screenshot, a URL, shell history, or a committed file.
+*   Use an environment variable, a secret store, or a client configuration file that only you can read.
+*   Mint one token per server, and revoke tokens you no longer use.
+*   If a token appears in a prompt or a public place, revoke it and mint a new one.
 
 Every tool call is logged for audit with the account, tool, target, outcome, and duration. Tool arguments such as paths and search terms may be logged. File contents are not.
 
@@ -297,7 +364,7 @@ If you suspect a token has leaked, revoke it at [token.scinet.utoronto.ca](https
 ## Troubleshooting
 
 | Symptom | Likely cause | What to try |
-| :------ | :----------- | :---------- |
+| :------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `401 Unauthorized` | Missing, expired, revoked, or wrong-server token; malformed header | Mint a token for this endpoint and send `Authorization: Bearer <token>`. |
 | Claude Code shows `Connected`, but every tool call fails with `401` | No `Authorization` header (for example, the server was added without `--header`) | Re-add the server with `--header` and a token for that endpoint. The handshake and tool listing are public, so a connection alone does not test the token. |
 | Claude Code shows `! Needs authentication` | No `Authorization` header; Claude Code is looking for a login flow | Remove and re-add the server with `--header` and a token for that endpoint. |

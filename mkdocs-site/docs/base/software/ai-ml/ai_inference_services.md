@@ -4,38 +4,37 @@ slug: "ai_inference_services"
 lang: "base"
 
 source_wiki_title: "AI inference services"
-source_hash: "810bae24a49055371f67eb20efe1305e"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:15:56.308784+00:00"
+source_hash: "bc5a5417f8b139a0716efce28ed265a4"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:49:45.900067+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "SciNet MCP servers"
   - "Brine"
-  - "CCDB account"
-  - "Vulcan access"
-  - "Alliance service status"
-  - "Aleph support"
-  - "Aleph"
-  - "SciNet Chatbot"
-  - "vLLM cluster allocation"
-  - "Brine access"
-  - "Brine status"
   - "vLLM"
+  - "SciNet Chatbot"
+  - "Alliance account"
+  - "Hosted inference on Vulcan"
+  - "cluster allocation"
+  - "support"
+  - "Aleph"
+  - "SciNet MCP servers"
+  - "OpenAI- and Anthropic-compatible APIs"
+  - "Read-only HPC tools"
   - "SciNet MCP API token"
 
 questions:
-  - "Which service should I choose if I want to call a hosted model directly from my own code?"
-  - "How do I access the SciNet Chatbot and what types of HPC information can it retrieve for me?"
-  - "What are the prerequisites and steps required to run a self‑hosted inference server using vLLM on an Alliance cluster?"
-  - "Where can users find the current status of the Alliance service and the Brine service?"
-  - "How should users contact support for the SciNet Chatbot, SciNet MCP servers, and vLLM technical issues?"
-  - "Which related pages are listed for additional information on AI, machine learning, and Alliance resources?"
-  - "What SciNet MCP API token is required for CP servers, and where can it be minted?"
-  - "How do the access requirements differ for Brine, Aleph, and vLLM services?"
-  - "What is the difference between an account and an entitlement, and how does it affect what data (e.g., Trillium job data) a service like the SciNet Chatbot can display?"
+  - "Which AI service should I choose for my specific use case (e.g., querying SciNet job information, integrating HPC tools, calling a hosted model, chatting without an API key, or running my own model)?"
+  - "What are the key differences between the hosted inference services Brine and Aleph in terms of provider, access method, capabilities, and service guarantees?"
+  - "How do the SciNet Chatbot and SciNet MCP servers differ in functionality, access requirements, and intended usage scenarios?"
+  - "What accounts, tokens, and allocations are required to access each of the services listed (SciNet Chatbot, SciNet MCP servers, Brine, Aleph, and vLLM)?"
+  - "How can users check the current status of these services and where should they direct support requests?"
+  - "Which related pages and resources are recommended for learning more about AI, machine learning, and the specific tools mentioned?"
+  - "What authentication methods are required to access the SciNet Chatbot and the SciNet MCP servers?"
+  - "Which APIs and interfaces does the hosted inference on Vulcan provide for OpenAI‑ and Anthropic‑compatible usage?"
+  - "How does vLLM’s self‑hosted, open‑source deployment differ from the other managed services listed?"
 
 status:
   downloaded: true
@@ -50,13 +49,13 @@ Alliance users have access to several AI services. They are not interchangeable.
 
 ## Which service do I need?
 
-| I want to...                                                               | Use                                     | Start here                                              |
-| :------------------------------------------------------------------------- | :-------------------------------------- | :------------------------------------------------------ |
-| Ask questions about my SciNet jobs, quotas, storage, software, or documentation in a browser | [SciNet Chatbot](scinet_chatbot.md)     | [chatbot.scinet.utoronto.ca](https://chatbot.scinet.utoronto.ca) |
-| Connect my own agent or MCP-capable client to HPC tools                    | [SciNet MCP servers](scinet_mcp_servers.md) | [mcp.scinet.utoronto.ca](https://mcp.scinet.utoronto.ca) |
-| Call a hosted model from my own code                                       | Brine or Aleph                          | [Nibi](../../clusters/nibi.md) section 5.9, or [Aleph](aleph.md)       |
-| Chat with a hosted model in a browser without an API key                   | [Aleph OpenWebUI](https://llm.vulcan.alliancecan.ca) | [Aleph](aleph.md)                                       |
-| Run my own model on a cluster                                              | vLLM                                    | [VLLM](vllm.md)                                         |
+| I want to...                                                               | Use                       | Start here                                   |
+| :------------------------------------------------------------------------- | :------------------------ | :------------------------------------------- |
+| Ask questions about my SciNet jobs, quotas, storage, software, or documentation in a browser | [SciNet Chatbot](scinet_chatbot.md) | [chatbot.scinet.utoronto.ca](https://chatbot.scinet.utoronto.ca) |
+| Connect my own agent or MCP-capable client to HPC tools                   | [SciNet MCP servers](scinet_mcp_servers.md) | [mcp.scinet.utoronto.ca](https://mcp.scinet.utoronto.ca) |
+| Call a hosted model from my own code                                      | Brine or Aleph            | [Nibi](../../clusters/nibi.md) section 5.9, or [Aleph](aleph.md) |
+| Chat with a hosted model in a browser without an API key                  | [Aleph OpenWebUI](https://llm.vulcan.alliancecan.ca) | [Aleph](aleph.md)                                  |
+| Run my own model on a cluster                                             | vLLM                      | [VLLM](vllm.md)                                    |
 
 ## Hosted inference
 
@@ -66,7 +65,8 @@ Hosted inference services run a model for you and expose an API. You do not inst
 
 Brine is SHARCNET's AI-as-a-Service platform, hosted in the Nibi data centre. It provides an always-on, OpenAI-compatible API for hosted models that support chat, tool calling, and audio transcription. Access is by request. See [Nibi](../../clusters/nibi.md) section 5.9, "Brine: AI-as-a-Service platform".
 
-Brine processes data on hardware in Canada. It is still a shared service: do not send it sensitive data. The Nibi page lists the categories to avoid.
+!!! warning
+    Brine processes data on hardware in Canada. It is still a shared service: do not send it sensitive data. The Nibi page lists the categories to avoid.
 
 ### Aleph
 
@@ -92,13 +92,13 @@ vLLM is an open-source inference server that you can install and run in a job on
 
 ## Comparison
 
-| Service                                     | Provider              | What it provides                           | Interface                                       | Access                                      |
-| :------------------------------------------ | :-------------------- | :----------------------------------------- | :---------------------------------------------- | :------------------------------------------ |
-| Brine                                       | SHARCNET              | Hosted inference on Nibi                   | OpenAI-compatible API                           | Request access; see [Nibi](../../clusters/nibi.md) section 5.9 |
-| [Aleph](https://inference.vulcan.alliancecan.ca/) | University of Alberta | Hosted inference on Vulcan                 | OpenAI- and Anthropic-compatible APIs; web chat | Vulcan access; key generated on first login |
-| [SciNet Chatbot](scinet_chatbot.md)         | SciNet                | HPC support assistant with read-only tools | Web browser                                     | Alliance account                            |
-| [SciNet MCP servers](scinet_mcp_servers.md) | SciNet                | Read-only HPC tools for MCP clients        | MCP over HTTPS                                  | Alliance account and a minted token         |
-| vLLM                                        | Open source, run by you | Self-hosted inference                      | OpenAI-compatible API                           | Cluster allocation and a job                |
+| Service                         | Provider                | What it provides                           | Interface                                | Access                                     |
+| :------------------------------ | :---------------------- | :----------------------------------------- | :--------------------------------------- | :----------------------------------------- |
+| Brine                           | SHARCNET                | Hosted inference on Nibi                   | OpenAI-compatible API                    | Request access; see [Nibi](../../clusters/nibi.md) section 5.9 |
+| [Aleph](https://inference.vulcan.alliancecan.ca/) | University of Alberta   | Hosted inference on Vulcan                 | OpenAI- and Anthropic-compatible APIs; web chat | Vulcan access; key generated on first login |
+| [SciNet Chatbot](scinet_chatbot.md) | SciNet                  | HPC support assistant with read-only tools | Web browser                              | Alliance account                           |
+| [SciNet MCP servers](scinet_mcp_servers.md) | SciNet                  | Read-only HPC tools for MCP clients        | MCP over HTTPS                           | Alliance account and a minted token        |
+| vLLM                            | Open source, run by you | Self-hosted inference                      | OpenAI-compatible API                    | Cluster allocation and a job               |
 
 ## Accounts and access
 
@@ -114,7 +114,8 @@ An account is not the same as an entitlement. Each service enforces the access r
 *   SciNet Chatbot and SciNet MCP servers: `support@scinet.utoronto.ca`
 *   vLLM: [Technical support](../../support/technical_support.md)
 
-Do not include passwords, API tokens, or other credentials in a support request.
+!!! warning
+    Do not include passwords, API tokens, or other credentials in a support request.
 
 ## Related pages
 

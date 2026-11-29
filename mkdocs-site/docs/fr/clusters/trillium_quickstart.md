@@ -4,9 +4,9 @@ slug: "trillium_quickstart"
 lang: "fr"
 
 source_wiki_title: "Trillium Quickstart/fr"
-source_hash: "1bbd8cb7f051b83d70156e140ada4fb0"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:11:30.195559+00:00"
+source_hash: "309166e34ad4aa986e1178d8b2dbc8ab"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:48:00.911744+00:00"
 
 tags:
   []
@@ -179,7 +179,7 @@ status:
   converted: true
   tagged: false
   keywords_generated: true
-  ragflow_synced: true
+  ragflow_synced: false
   qa_generated: false
 ---
 
@@ -187,31 +187,33 @@ status:
 
 La grappe Trillium est conçue pour prendre en charge des tâches massivement parallèles. Construite par Lenovo Canada, elle est hébergée par SciNet à l'Université de Toronto. Ses trois composantes principales sont :
 
-1.  Sous-grappe de CPU
+1.  **Sous-grappe de CPU**
     *   235 008 cœurs dans 1 224 nœuds de calcul CPU
-    *   Chaque nœud de calcul CPU a 192 cœurs provenant de deux processeurs AMD EPYC 9655 de 96 cœurs chacun (Zen 5, ou Turin) cadencés à 2,6GHz (fréquence de base).
-    *   Chaque nœud de calcul CPU a 755GiB / 810GB de mémoire disponible.
-    *   Les nœuds ont une connexion InfiniBand NDR non bloquante (1:1) à 400Gb/s.
+    *   Chaque nœud de calcul CPU a 192 cœurs provenant de deux processeurs AMD EPYC 9655 de 96 cœurs chacun (Zen 5, ou Turin) cadencés à 2,6 GHz (fréquence de base).
+    *   Chaque nœud de calcul CPU a 755 Go / 810 Go de mémoire disponible.
+    *   Les nœuds ont une connexion InfiniBand NDR non bloquante (1:1) à 400 Gb/s.
     *   Cette sous-grappe est conçue pour les tâches massivement parallèles.
-2.  Sous-grappe de GPU
+
+2.  **Sous-grappe de GPU**
     *   252 GPU fournis par 63 nœuds de calcul GPU.
-    *   Chaque nœud de calcul GPU est équipé de 4 GPU NVIDIA H100 (SXM) avec 80GB de VRAM dédiée.
-    *   Chaque nœud de calcul GPU a 96 cœurs provenant d'un processeur AMD EPYC 9654 à 96 cœurs (Zen 4, ou Genoa) cadencé à 2,4GHz (fréquence de base).
-    *   Les nœuds ont une connexion InfiniBand NDR non bloquante (1:1) de 800Gb/s, soit 200Gb/s par GPU.
+    *   Chaque nœud de calcul GPU est équipé de 4 GPU NVIDIA H100 (SXM) avec 80 Go de VRAM dédiée.
+    *   Chaque nœud de calcul GPU a 96 cœurs provenant d'un processeur AMD EPYC 9654 à 96 cœurs (Zen 4, ou Genoa) cadencé à 2,4 GHz (fréquence de base).
+    *   Les nœuds ont une connexion InfiniBand NDR non bloquante (1:1) de 800 Gb/s, soit 200 Gb/s par GPU.
     *   Dispose d'un nœud de connexion dédié (trig-login01) avec 4 GPU NVIDIA H100 (SXM).
     *   Cette sous-grappe est optimisée pour l'IA, l'apprentissage machine et les charges de travail scientifiques accélérées.
-3.  Système de stockage
-    *   Stockage NVMe VAST unifié de 29PB pour toutes les charges de travail
+
+3.  **Système de stockage**
+    *   Stockage NVMe VAST unifié de 29 Po pour toutes les charges de travail
     *   Utilise uniquement de la mémoire flash pour des performances constantes
     *   Accessible en tant que système de fichiers parallèle partagé standard
 
 ## Avant de commencer
 
-Vous devez posséder un compte [CCDB](https://ccdb.alliancecan.ca) actif auprès de l'Alliance de recherche numérique du Canada. Vous pourrez ensuite demander l'accès à Trillium en sélectionnant ''Ressources-->Accès aux systèmes-->onglet HPC''. Cliquez sur ''Trillium'' et sur ''Je demande l'accès''. Il faut environ une heure pour que votre compte soit créé et que vous puissiez utiliser Trillium.
+Vous devez posséder un compte [CCDB](https://ccdb.alliancecan.ca) actif auprès de l'Alliance de recherche numérique du Canada. Vous pourrez ensuite demander l'accès à Trillium en sélectionnant *Ressources-->Accès aux systèmes-->onglet HPC*. Cliquez sur *Trillium* et sur *Je demande l'accès*. Il faut environ une heure pour que votre compte soit créé et que vous puissiez utiliser Trillium.
 
-Prenez bien connaissance de la présente page. La page [Foire aux questions](../getting-started/frequently_asked_questions.md) est aussi une ressource utile. Si vous avez besoin d'aide ou si vous avez des questions, n'hésitez pas à nous écrire à [trillium@tech.alliancecan.ca](mailto:trillium@tech.alliancecan.ca).
+Prenez bien connaissance de la présente page. La page Foire aux questions est aussi une ressource utile. Si vous avez besoin d'aide ou si vous avez des questions, n'hésitez pas à nous écrire à [trillium@tech.alliancecan.ca](mailto:trillium@tech.alliancecan.ca).
 
-Si vous avez une question qui n'est pas abordée ici, le [SciNet Chatbot](https://chatbot.scinet.utoronto.ca) peut consulter vos tâches, quotas et espace de stockage, et chercher dans la documentation. Il est en lecture seule; consultez SciNet Chatbot pour plus de détails.
+Vous pouvez aussi consulter l'agent conversationnel SciNet Chatbot qui peut faire des recherches dans vos informations et dans les wikis de documentation de SciNet et de l'Alliance. SciNet Chatbot est offert en lecture seule. Pour vous connecter, cliquez sur [SciNet Chatbot](https://chatbot.scinet.utoronto.ca).
 
 ## Se connecter
 
@@ -220,33 +222,34 @@ Il y a deux moyens de se connecter à Trillium :
 *   Via un navigateur avec Open OnDemand. Cette méthode est recommandée si vous ne connaissez pas bien Linux ou la ligne de commande. Voir [Trillium : Guide de démarrage Open OnDemand](../interactive/trillium_open_ondemand_quickstart.md).
 *   Via un terminal avec ssh, comme décrit ci-dessous.
 
-Comme pour tous les systèmes de SciNet et de l'Alliance, l'accès s'effectue via [SSH](../getting-started/ssh.md). De plus, pour Trillium en particulier, l'authentification est uniquement autorisée via des clés SSH téléversées dans [CCDB](https://ccdb.alliancecan.ca). Pour savoir comment générer votre paire de clés SSH, téléverser et utiliser vos clés SSH, voir [Clés SSH](../getting-started/ssh_keys.md).
+Comme pour tous les systèmes de SciNet et de l'Alliance, l'accès s'effectue via SSH. De plus, pour Trillium en particulier, l'authentification est uniquement autorisée via des clés SSH téléversées dans [CCDB](https://ccdb.alliancecan.ca). Pour savoir comment générer votre paire de clés SSH, téléverser et utiliser vos clés SSH, voir Clés SSH.
 
-Trillium utilise Rocky Linux 9.6, un système d'exploitation de type Linux. Vous devez connaître l'interpréteur Linux pour travailler sur Trillium. Si ce n'est pas le cas, nous vous conseillons de lire [Introduction à Linux](../getting-started/linux_introduction.md), de vous inscrire à une [formation sur l'interpréteur Linux](https://explora.alliancecan.ca/events?include_expired=true&keywords=Shell) ou de suivre un [tutoriel de formation autonome](../support/self-paced_courses.md).
+Trillium utilise Rocky Linux 9.6, un système d'exploitation de type Linux. Vous devez connaître l'interpréteur Linux pour travailler sur Trillium. Si ce n'est pas le cas, nous vous conseillons de lire Introduction à Linux, de vous inscrire à une [formation sur l'interpréteur Linux](https://explora.alliancecan.ca/events?include_expired=true&keywords=Shell) ou de suivre un tutoriel de formation autonome.
 
-Vous pouvez utiliser [SSH](../getting-started/ssh.md) en ouvrant une fenêtre de terminal (par exemple, en vous [connectant avec PuTTY](../getting-started/connecting_with_putty.md) sous Windows, ou avec [MobaXTerm](../getting-started/connecting_with_mobaxterm.md)), puis en vous connectant via SSH aux nœuds de connexion Trillium avec vos identifiants CCDB.
+Vous pouvez utiliser SSH en ouvrant une fenêtre de terminal (par exemple, en vous connectant avec PuTTY sous Windows, ou avec MobaXTerm), puis en vous connectant via SSH aux nœuds de connexion Trillium avec vos identifiants CCDB.
 
 *   Pour vous connecter à l'un des nœuds de connexion de la sous-grappe de CPU, utilisez la commande
 
-```bash
-ssh -i /PATH/TO/SSH_PRIVATE_KEY  MYALLIANCEUSERNAME@trillium.scinet.utoronto.ca
-```
+    ```bash
+    ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium.scinet.utoronto.ca
+    ```
 
 *   Pour vous connecter à l'un des nœuds de connexion de la sous-grappe de GPU, utilisez la commande
 
-```bash
-ssh -i /PATH/TO/SSH_PRIVATE_KEY  MYALLIANCEUSERNAME@trillium-gpu.scinet.utoronto.ca
-```
+    ```bash
+    ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium-gpu.scinet.utoronto.ca
+    ```
 
 où `/PATH/TO/SSH_PRIVATE_KEY` est le chemin de votre clé SSH privée et `MYALLIANCEUSERNAME` est votre nom d'utilisateur CCDB.
 
-!!! note "Remarques"
-    *   À votre première connexion, assurez-vous que vous êtes bien sur Trillium en vérifiant si [l'empreinte de la clé hôte du nœud de connexion](../getting-started/ssh_security_improvements.md) correspond.
-    *   Les nœuds de connexion de Trillium vous permettent de développer, de modifier, de compiler, de préparer et de soumettre des tâches.
-    *   Les nœuds de connexion CPU et GPU ne font pas partie des nœuds de calcul, mais ils ont la même architecture, le même système d'exploitation et la même pile logicielle que les nœuds de calcul CPU et GPU.
-    *   Vous pouvez vous connecter via SSH d'un nœud de connexion à un autre en utilisant leurs noms d'hôte internes `tri-login01, ..., tri-login06` et `trig-login01` (ce dernier étant le nœud de connexion GPU).
-    *   L'option `-Y` active la redirection X11, ce qui permet aux programmes graphiques sur Trillium d'ouvrir des fenêtres sur votre ordinateur local.
-    *   Pour exécuter des tâches sur les nœuds de calcul, vous devez soumettre une tâche en lot.
+**Remarques**
+
+*   À votre première connexion, assurez-vous que vous êtes bien sur Trillium en vérifiant si l'empreinte de la clé hôte du nœud de connexion correspond.
+*   Les nœuds de connexion de Trillium vous permettent de développer, de modifier, de compiler, de préparer et de soumettre des tâches.
+*   Les nœuds de connexion CPU et GPU ne font pas partie des nœuds de calcul, mais ils ont la même architecture, le même système d'exploitation et la même pile logicielle que les nœuds de calcul CPU et GPU.
+*   Vous pouvez vous connecter via SSH d'un nœud de connexion à un autre en utilisant leurs noms d'hôte internes `tri-login01, ..., tri-login06` et `trig-login01` (ce dernier étant le nœud de connexion GPU).
+*   L'option `-Y` active la redirection X11, ce qui permet aux programmes graphiques sur Trillium d'ouvrir des fenêtres sur votre ordinateur local.
+*   Pour exécuter des tâches sur les nœuds de calcul, vous devez soumettre une tâche en lot.
 
 **Sur les nœuds de connexion, vous ne pouvez pas**
 
@@ -256,6 +259,7 @@ où `/PATH/TO/SSH_PRIVATE_KEY` est le chemin de votre clé SSH privée et `MYALL
 *   exécuter des tâches intensives, comme des opérations avec plusieurs I/O ou des simulations.
 
 Si vous ne parvenez pas à vous connecter,
+
 *   vérifiez d'abord [l'état du système](https://status.alliancecan.ca),
 *   assurez-vous que votre compte [CCDB](https://ccdb.alliancecan.ca) est actif,
 *   assurez-vous que votre clé publique a été téléversée (au format openssh) dans CCDB
@@ -279,20 +283,19 @@ trisetup
 
 Le contenu de `$HOME/links/projects` sera automatiquement mis à jour lorsque vous quitterez ou joindrez des projets.
 
-Sur [HPSS](../storage-and-data/using_nearline_storage.md) (le système /nearline qui sera attaché à Trillium), une variable d'environnement appelée `$ARCHIVE` pointera vers l'emplacement de votre répertoire de niveau supérieur, le cas échéant.
+Sur HPSS (le système /nearline qui sera attaché à Trillium), une variable d'environnement appelée `$ARCHIVE` pointera vers l'emplacement de votre répertoire de niveau supérieur, le cas échéant.
 
 Le tableau ci-dessous indique l'espace disponible et les politiques pour chaque emplacement.
 
-| emplacement | quota | délai d'expiration | sauvegarde | sur les nœuds de connexion | sur les nœuds de calcul |
-| :---------- | :---- | :----------------- | :--------- | :----------------------- | :--------------------- |
-| $HOME       | 100GB par utilisateur | aucun | oui | oui | lecture seule |
-| $SCRATCH    | 25TB par utilisateur<sup>\*</sup> | à déterminer<sup>\*</sup> | non | oui | oui |
-| $PROJECT    | déterminé par l'allocation via le concours 1 To pour groupe par défaut<sup>(2)</sup> | aucun | oui | oui | lecture seule |
-| $ARCHIVE    | déterminé par l'allocation via le concours<sup>(2)</sup> | aucun | double copie | non | non |
+| Emplacement | Quota                                              | Délai d'expiration | Sauvegarde   | Sur les nœuds de connexion | Sur les nœuds de calcul |
+| :---------- | :------------------------------------------------- | :----------------- | :----------- | :----------------------- | :--------------------- |
+| `$HOME`     | 100 Go par utilisateur                             | aucun              | oui          | oui                      | lecture seule          |
+| `$SCRATCH`  | 25 To par utilisateur^*^                          | à déterminer^*^    | non          | oui                      | oui                    |
+| `$PROJECT`  | déterminé par l'allocation via le concours<br>1 To pour groupe par défaut^(2)^ | aucun              | oui          | oui                      | lecture seule          |
+| `$ARCHIVE`  | déterminé par l'allocation via le concours^(2)^ | aucun              | double copie | non                      | non                    |
 
-<small><sup>(1)</sup>Les politiques pour SCRATCH ne sont pas définitives.</small>
-
-<small><sup>(2)</sup>Le concours pour l'allocation de ressources ne permet pas d'augmenter les quotas pour project ($PROJECT) et nearline ($ARCHIVE) sur Trillium.</small>
+[^1]: Les politiques pour SCRATCH ne sont pas définitives.
+[^2]: Le concours pour l'allocation de ressources ne permet pas d'augmenter les quotas pour project (``$PROJECT``) et nearline (``$ARCHIVE``) sur Trillium.
 
 ## Logiciels
 
@@ -300,37 +303,45 @@ Trillium utilise des [modules d'environnement](../programming/utiliser_des_modul
 
 Commandes fréquemment utilisées :
 
-*   `module load <module-name>`, charge la version par défaut d'un paquet logiciel
-*   `module load <nom-module>/<version-module>`, charge une version spécifique
-*   `module purge`, retire tous les modules actuellement chargés
-*   `module avail`, liste les modules disponibles pouvant être chargés
-*   `module list`, affiche les modules actuellement chargés
-*   `module spider` ou `module spider <nom-module>`, recherche des modules et leurs versions
+*   `` `module load <module-name>` ``, charge la version par défaut d'un paquet logiciel
+*   `` `module load <nom-module>/<version-module>` ``, charge une version spécifique
+*   `` `module purge` ``, retire tous les modules actuellement chargés
+*   `` `module avail` ``, liste les modules disponibles pouvant être chargés
+*   `` `module list` ``, affiche les modules actuellement chargés
+*   `` `module spider` `` ou `` `module spider <nom-module>` ``, recherche des modules et leurs versions
 
 Abréviations utiles :
 
-*   `ml`, équivaut à `module list`
-*   `ml <module-name>`, équivaut à `module load <module-name>`
+*   `` `ml` ``, équivaut à `` `module list` ``
+*   `` `ml <module-name>` ``, équivaut à `` `module load <module-name>` ``
 
 Au moment où vous vous connectez, seuls les modules `CCconfig`, `gentoo/2023` et `mii` sont chargés, offrant les fonctionnalités de base du système d'exploitation. Pour obtenir un ensemble standard de compilateurs et de bibliothèques, comme sur nos autres grappes de calcul, chargez `StdEnv/2023`.
 
 ## Conseils pour le chargement de logiciels
 
-Une bonne gestion de votre environnement logiciel est essentielle pour éviter les conflits et garantir la reproductibilité. Voici quelques bonnes pratiques :
+!!! tip "Bonnes pratiques"
+    Une bonne gestion de votre environnement logiciel est essentielle pour éviter les conflits et garantir la reproductibilité. Voici quelques bonnes pratiques :
 
-*   Évitez de charger des modules dans votre fichier `.bashrc`, car cela peut entraîner des comportements inattendus, notamment dans les environnements non interactifs comme les tâches en lot ou les interpréteurs distants.
-*   Chargez plutôt les modules manuellement, à partir d'un script distinct ou à l'aide de collections de modules. Cette approche offre un meilleur contrôle et contribue à préserver la propreté des environnements.
-*   Chargez les modules requis dans votre script de tâche, ce qui garantit que votre tâche s'exécute dans l'environnement logiciel attendu, quels que soient les paramètres de votre interpréteur interactif.
-*   Soyez explicite quant aux versions des modules. Des noms courts comme `gcc` chargeront le module par défaut (par exemple `gcc/12.3`) qui pourrait éventuellement changer. Spécifiez les versions complètes (par exemple `gcc/13.3`) pour une reproductibilité à long terme.
-*   Résolvez les dépendances avec `module spider`. Certains modules dépendent d'autres modules. Utilisez `module spider <module-name>` pour savoir lesquels sont requis et comment les charger dans le bon ordre. Pour en savoir plus, voir [Sous-commande spider](../programming/utiliser_des_modules.md).
+    *   Évitez de charger des modules dans votre fichier `.bashrc`, car cela peut entraîner des comportements inattendus, notamment dans les environnements non interactifs comme les tâches en lot ou les interpréteurs distants.
+
+    *   Chargez plutôt les modules manuellement, à partir d'un script distinct ou à l'aide de collections de modules. Cette approche offre un meilleur contrôle et contribue à préserver la propreté des environnements.
+
+    *   Chargez les modules requis dans votre script de tâche, ce qui garantit que votre tâche s'exécute dans l'environnement logiciel attendu, quels que soient les paramètres de votre interpréteur interactif.
+
+    *   Soyez explicite quant aux versions des modules. Des noms courts comme `gcc` chargeront le module par défaut (par exemple `gcc/12.3`) qui pourrait éventuellement changer. Spécifiez les versions complètes (par exemple `gcc/13.3`) pour une reproductibilité à long terme.
+
+    *   Résolvez les dépendances avec `module spider`. Certains modules dépendent d'autres modules. Utilisez `module spider <module-name>` pour savoir lesquels sont requis et comment les charger dans le bon ordre. Pour en savoir plus, voir [Sous-commande spider](../programming/utiliser_des_modules.md#sous-commande-spider).
 
 ## Applications commerciales
 
 Certains aspects sont à considérer si vous voulez utiliser des logiciels commerciaux sur Trillium.
 
-*   Vous pouvez utiliser des logiciels commerciaux sur Trillium si vous possédez une licence valide. Si le logiciel nécessite un serveur de licences, vous pouvez vous y connecter en toute sécurité via [un tunnel SSH](../getting-started/ssh_tunnelling.md).
+*   Vous pouvez utiliser des logiciels commerciaux sur Trillium si vous possédez une licence valide. Si le logiciel nécessite un serveur de licences, vous pouvez vous y connecter en toute sécurité via un tunnel SSH.
+
 *   Nous ne fournissons pas de licence spécifique à chaque utilisateur. En raison du nombre et de la diversité de nos utilisateurs, nous ne pouvons pas offrir des licences pour des paquets individuels ou spécialisés.
+
 *   Certains outils du commerce très utiles sont disponibles, tels que des compilateurs (Intel), bibliothèques mathématiques (MKL) et débogueurs (DDT).
+
 *   Nous pouvons vous aider. Si vous possédez une licence valide et avez besoin d'aide pour installer un logiciel, n'hésitez pas à nous contacter.
 
 ## Tests et débogage
@@ -339,39 +350,43 @@ Avant de soumettre votre tâche, il est important de tester votre code pour vous
 
 *   **Les tests légers** peuvent être exécutés directement sur les nœuds de connexion. En règle générale, ils doivent :
     *   s'exécuter en quelques minutes
-    *   utiliser au plus 1 à 2GB de mémoire
+    *   utiliser au plus 1 à 2 Go de mémoire
     *   utiliser entre 1 et 4 CPU
     *   utiliser au plus 1 GPU
-*   Vous pouvez également exécuter le débogueur parallèle [ARM DDT](../software/arm_software.md) sur les nœuds de connexion après l'avoir chargé avec `module load ddt-cpu` ou `module load ddt-gpu`.
+
+*   Vous pouvez également exécuter le débogueur parallèle ARM DDT sur les nœuds de connexion après l'avoir chargé avec `module load ddt-cpu` ou `module load ddt-gpu`.
+
 *   Pour les tests dépassant les limites du nœud de connexion ou nécessitant des ressources dédiées, demandez une tâche de débogage interactive à l'aide de la commande `debugjob` sur un nœud de connexion.
 
-```bash
-debugjob
-```
+    ```bash
+    debugjob
+    ```
 
-Exécutée depuis un nœud de connexion CPU, cette commande vous permet d'utiliser un interpréteur interactif dans une session de calcul CPU pendant une heure. La commande `debugjob` exécutée depuis un nœud de connexion GPU ouvre une session interactive avec un GPU sur un nœud de calcul GPU (partagé) pendant deux heures. Le tableau suivant montre quelques variantes de cette commande permettant de demander davantage de ressources pour une session interactive. Notez que plus vous demandez de ressources, plus le temps d'exécution alloué est court, ce qui permet de garantir que la session interactive démarre presque toujours immédiatement.
+    Exécutée depuis un nœud de connexion CPU, cette commande vous permet d'utiliser un interpréteur interactif dans une session de calcul CPU pendant une heure. La commande `debugjob` exécutée depuis un nœud de connexion GPU ouvre une session interactive avec un GPU sur un nœud de calcul GPU (partagé) pendant deux heures. Le tableau suivant montre quelques variantes de cette commande permettant de demander davantage de ressources pour une session interactive. Notez que plus vous demandez de ressources, plus le temps d'exécution alloué est court, ce qui permet de garantir que la session interactive démarre presque toujours immédiatement.
 
-| Commande | Sous-grappe | Nombre de cœurs | Nombre de cœurs CPU | Nombre de GPU | Mémoire | Temps d'exécution maximum |
-| :------- | :---------- | :-------------- | :------------------ | :------------ | :------ | :------------------------ |
-| debugjob | CPU         | 1               | 192                 | 0             | 755GiB  | 60 minutes                |
-| debugjob 2 | CPU       | 2               | 384                 | 0             | 2x755GiB | 30 minutes               |
-| debugjob<br />debugjob -g 1 | GPU | 1/4 | 24 | 1 | 188GiB | 120 minutes |
-| debugjob 1<br />debugjob -g 4 | GPU | 1 | 96 | 4 | 755GiB | 30 minutes |
-| debugjob 2<br />debugjob -g 8 | GPU | 2 | 192 | 8 | 2x755GiB | 15 minutes |
+    | Commande                     | Sous-grappe | Nombre de cœurs | Nombre de cœurs CPU | Nombre de GPU | Mémoire    | Temps d'exécution maximum |
+    | :--------------------------- | :---------- | :-------------- | :------------------ | :------------ | :--------- | :------------------------ |
+    | `debugjob`                   | CPU         | 1               | 192                 | 0             | 755 Go     | 60 minutes                |
+    | `debugjob 2`                 | CPU         | 2               | 384                 | 0             | 2x755 Go   | 30 minutes                |
+    | `debugjob`<br>`debugjob -g 1` | GPU         | 1/4             | 24                  | 1             | 188 Go     | 120 minutes               |
+    | `debugjob 1`<br>`debugjob -g 4` | GPU         | 1               | 96                  | 4             | 755 Go     | 30 minutes                |
+    | `debugjob 2`<br>`debugjob -g 8` | GPU         | 2               | 192                 | 8             | 2x755 Go   | 15 minutes                |
 
-L'environnement de l'interpréteur pour une tâche de débogage est similaire à celui que vous obtenez lorsque vous venez de vous connecter : seuls les modules standards sont chargés, aucun accès Internet, aucun accès en écriture aux systèmes de fichiers /home et /projet, et aucune soumission de tâche. Sachez que si vous souhaitez que la session hérite des modules chargés avant d'exécuter la commande de débogage, vous pouvez ajouter `--export=ALL` comme première option à debugjob.
+    !!! note
+        L'environnement de l'interpréteur pour une tâche de débogage est similaire à celui que vous obtenez lorsque vous venez de vous connecter : seuls les modules standards sont chargés, aucun accès Internet, aucun accès en écriture aux systèmes de fichiers /home et /projet, et aucune soumission de tâche. Sachez que si vous souhaitez que la session hérite des modules chargés avant d'exécuter la commande de débogage, vous pouvez ajouter `--export=ALL` comme première option à debugjob.
 
 *   Si votre tâche de test nécessite plus de temps que ce qui est autorisé par debugjob, vous pouvez demander une session interactive depuis la file d'attente standard avec `salloc`. Pour les tâches de test CPU, la commande serait
 
-```bash
-salloc --export=NONE --nodes=N --time=M:00:00 [--ngpus-per-node=G] [--x11]
-```
+    ```bash
+    salloc --export=NONE --nodes=N --time=M:00:00 [--ngpus-per-node=G] [--x11]
+    ```
 
-où
-*   `N` est le nombre de nœuds
-*   `M` est le nombre d'heures d'exécution de la tâche
-*   `G` est le nombre de GPU par nœud (le cas échéant)
-*   `--x11` est requis uniquement pour les applications graphiques (par exemple [ARM DDT](../software/arm_software.md)).
+    où
+
+    *   `N` est le nombre de nœuds
+    *   `M` est le nombre d'heures d'exécution de la tâche
+    *   `G` est le nombre de GPU par nœud (le cas échéant)
+    *   `--x11` est requis uniquement pour les applications graphiques (par exemple ARM DDT).
 
 !!! note "Remarque"
     Les tâches soumises avec `salloc` peuvent prendre plus de temps à démarrer qu'avec debugjob et sont comptabilisées dans votre allocation.
@@ -380,7 +395,7 @@ où
 
 Une fois que votre code ou votre flux de travail est compilé et testé sur les nœuds de connexion de Trillium et que son bon fonctionnement est confirmé, vous pouvez soumettre des tâches sur la grappe. Ces tâches s'exécuteront sur les nœuds de calcul de Trillium et leur exécution sera gérée par l'ordonnanceur.
 
-Trillium utilise SLURM comme ordonnanceur de tâches. Pour plus d'information sur l'interaction avec l'ordonnanceur, voyez [la page Slurm](../running-jobs/running_jobs.md).
+Trillium utilise SLURM comme ordonnanceur de tâches. Pour plus d'information sur l'interaction avec l'ordonnanceur, voyez la page Slurm.
 
 Pour soumettre une tâche, utilisez la commande `sbatch` sur un nœud de connexion.
 
@@ -392,13 +407,14 @@ Les tâches avec CPU doivent être soumises depuis les nœuds de connexion CPU, 
 
 La commande `sbatch` place votre tâche dans la file d'attente. Le script doit contenir des lignes commençant par `#SBATCH` spécifiant les ressources nécessaires (les options les plus courantes sont présentées ci-dessous). L'ordonnanceur exécutera ce script sur les nœuds de calcul lorsque votre tâche aura passé au début de la file d'attente et que les ressources seront disponibles.
 
-La priorité d'une tâche dans la file d'attente dépend des ressources demandées, du temps déjà passé dans la file d'attente, de l'utilisation récente, ainsi que du compte SLURM avec lequel la tâche a été soumise. Les comptes SLURM correspondent aux [RAP (Resource Allocation Project)](../getting-started/frequently_asked_questions_about_the_ccdb.md#rap-resource-allocation-project) :
+La priorité d'une tâche dans la file d'attente dépend des ressources demandées, du temps déjà passé dans la file d'attente, de l'utilisation récente, ainsi que du compte SLURM avec lequel la tâche a été soumise. Les comptes SLURM correspondent aux RAP (Resource Allocation Project) :
+
 *   Chaque chercheuse principale ou chercheur principal dispose d'au moins un RAP, le RAP par défaut du service d'accès rapide. Les membres parrainés ont accès au compte SLURM correspondant dont le nom commence par `def-`.
 *   Une chercheuse principale ou un chercheur principal disposant d'une allocation via concours dispose d'un RAP supplémentaire, auquel des utilisateurs peuvent être ajoutés. Le nom des comptes SLURM correspondants commence généralement par `rrg-` ou `rpp-`. Notez que les RAC sont liés à un système; par exemple, un RAC pour Nibi ne peut pas être utilisé sur Trillium.
 
 ## Restrictions particulières à Trillium
 
-Trillium étant conçue pour les tâches massivement parallèles, elle présente certaines différences par rapport aux grappes à usage général ([Fir](../software/fir.md), [Nibi](nibi.md), [Narval](narval.md), [Rorqual](rorqual.md)), que nous allons maintenant aborder.
+Trillium étant conçue pour les tâches massivement parallèles, elle présente certaines différences par rapport aux grappes à usage général (Fir, Nibi, [Narval](narval.md), [Rorqual](rorqual.md)), que nous allons maintenant aborder.
 
 ### Les données de sortie doivent être écrites dans /scratch
 
@@ -416,57 +432,57 @@ Les tâches ne peuvent pas être soumises depuis les nœuds de calcul (ni depuis
 
 ### Ordonnancement pour nœud entier ou GPU entier
 
-Il n'est pas possible de demander un nombre particulier de cœurs sur Trillium. Sur la sous-grappe de CPU, toutes les tâches doivent utiliser des nœuds entiers. Ceci signifie que la taille minimale d'une tâche CPU est de 192 cœurs, que vous devez utiliser efficacement. Si vous exécutez des tâches séquentielles ou à faible nombre de cœurs, vous devez tout de même utiliser les 192 cœurs du nœud en regroupant plusieurs tâches indépendantes dans un seul script. Pour des exemples, consultez [GNU Parallel](../running-jobs/gnu_parallel.md) et [cette section de la page META-Farm (fonctions avancées)](../running-jobs/meta-farm__advanced_features_and_troubleshooting.md#mode-whole-node).
+Il n'est pas possible de demander un nombre particulier de cœurs sur Trillium. Sur la sous-grappe de CPU, toutes les tâches doivent utiliser des nœuds entiers. Ceci signifie que la taille minimale d'une tâche CPU est de 192 cœurs, que vous devez utiliser efficacement. Si vous exécutez des tâches séquentielles ou à faible nombre de cœurs, vous devez tout de même utiliser les 192 cœurs du nœud en regroupant plusieurs tâches indépendantes dans un seul script. Pour des exemples, consultez GNU Parallel et cette section de la page META-Farm (fonctions avancées).
 
 Si votre tâche sous-utilise les cœurs, notre équipe peut vous aider à optimiser votre flux de travail, ou vous pouvez [nous contacter](mailto:trillium@tech.alliancecan.ca) pour obtenir de l'aide.
 
-Sur la sous-grappe de GPU, chaque nœud contient 4 GPU. L'ordonnanceur vous permet de demander soit un nombre entier de nœuds, soit un seul GPU. Ce dernier équivaut à un quart de nœud, avec 24 cœurs et environ 188 GiB de RAM. Il est important d'utiliser le GPU efficacement. Trillium ne prend pas en charge MIG comme sur les autres grappes (MIG permet de planifier une fraction de GPU), mais vous pouvez utiliser [HyperQ / MPS](../software/hyper-q___mps.md) dans vos tâches.
+Sur la sous-grappe de GPU, chaque nœud contient 4 GPU. L'ordonnanceur vous permet de demander soit un nombre entier de nœuds, soit un seul GPU. Ce dernier équivaut à un quart de nœud, avec 24 cœurs et environ 188 Go de RAM. Il est important d'utiliser le GPU efficacement. Trillium ne prend pas en charge MIG comme sur les autres grappes (MIG permet de planifier une fraction de GPU), mais vous pouvez utiliser HyperQ / MPS dans vos tâches.
 
 ### Quantité de mémoire allouée
 
-N'indiquez pas la quantité de mémoire requise. Les tâches CPU reçoivent toujours `N × 768GB` de RAM, où `N` est le nombre de nœuds et 768GB est la quantité de mémoire pour chaque nœud. Les tâches sur un nœud GPU entier obtiennent la même quantité de mémoire alors que celles sur un GPU unique obtiennent 1/4 de la mémoire, soit 188GiB.
+N'indiquez pas la quantité de mémoire requise. Les tâches CPU reçoivent toujours `N × 768 Go` de RAM, où `N` est le nombre de nœuds et 768 Go est la quantité de mémoire pour chaque nœud. Les tâches sur un nœud GPU entier obtiennent la même quantité de mémoire alors que celles sur un GPU unique obtiennent 1/4 de la mémoire, soit 188 Go.
 
 ## Options fréquemment utilisées dans les scripts de tâches
 
 Les options suivantes sont fréquemment utilisées :
 
-| option | short option | résultat | remarques |
-| :------------- | :--------- | :------------------------------------------- | :------------------------------------------------------------------------------------------------- |
-| `--nodes` | `-N` | nombre de nœuds | il est recommandé de toujours inclure cette option |
-| `--ntasks-per-node` | | nombre de tâches à lancer par srun/mpirun, par nœud | préférez cette option à `--ntasks` |
-| `--ntasks` | `-n` | nombre de tâches à lancer par srun/mpirun | |
-| `--cpus-per-task` | `-c` | nombre de cœurs par tâche | habituellement pour les fils (OpenMP) |
-| `--time` | `-t` | durée de la tâche | |
-| `--job-name` | `-J` | nom de la tâche | |
-| `--output` | `-o` | fichier de sortie | peut être répété (par exemple avec %j pour l'identifiant de la tâche) |
-| `--mail-type` | | quand envoyer un courriel (par exemple BEGIN, END, FAIL, ALL) | |
-| `--gpus-per-node` | | nombre de GPU à utiliser sur chaque nœud | les valeurs pour la sous-grappe de GPU sont 1 et 4 |
-| `--partition` | `-p` | partition à laquelle soumettre la tâche | (voir les partitions disponibles ci-dessous) |
-| `--account` | `-A` | compte slurm à utiliser | dans plusieurs cas, ceci est automatique sur Trillium |
-| `--mem` | | quantité de mémoire | ne s'applique pas (vous obtenez toute la mémoire) |
+| Option                  | Option courte | Résultat                                           | Remarques                                                                   |
+| :---------------------- | :------------ | :------------------------------------------------- | :-------------------------------------------------------------------------- |
+| `--nodes`               | `-N`          | nombre de nœuds                                    | il est recommandé de toujours inclure cette option                          |
+| `--ntasks-per-node`     |               | nombre de tâches à lancer par srun/mpirun, par nœud | préférez cette option à `--ntasks`                                          |
+| `--ntasks`              | `-n`          | nombre de tâches à lancer par srun/mpirun          |                                                                             |
+| `--cpus-per-task`       | `-c`          | nombre de cœurs par tâche                          | habituellement pour les fils (OpenMP)                                       |
+| `--time`                | `-t`          | durée de la tâche                                  |                                                                             |
+| `--job-name`            | `-J`          | nom de la tâche                                    |                                                                             |
+| `--output`              | `-o`          | fichier de sortie                                  | peut être répété (par exemple avec %j pour l'identifiant de la tâche)       |
+| `--mail-type`           |               | quand envoyer un courriel (par exemple BEGIN, END, FAIL, ALL) |                                                                             |
+| `--gpus-per-node`       |               | nombre de GPU à utiliser sur chaque nœud           | les valeurs pour la sous-grappe de GPU sont 1 et 4                          |
+| `--partition`           | `-p`          | partition à laquelle soumettre la tâche            | (voir les partitions disponibles ci-dessous)                                |
+| `--account`             | `-A`          | compte slurm à utiliser                            | dans plusieurs cas, ceci est automatique sur Trillium                       |
+| `--mem`                 |               | quantité de mémoire                                | ne s'applique pas (vous obtenez toute la mémoire)                           |
 
 Ces options doivent être dans des lignes de commentaire distinctes en haut du script de tâche (mais après `#!/bin/bash`), préfixées par `#SBATCH`. Elles peuvent également être utilisées comme options de ligne de commande pour salloc. Vous trouverez ci-dessous quelques exemples de scripts de tâches.
 
-Pour plus d'information, voyez [Exécuter des tâches](../running-jobs/running_jobs.md) et [la documentation sur SLURM](https://slurm.schedmd.com/sbatch.html).
+Pour plus d'information, voyez Exécuter des tâches et [la documentation sur SLURM](https://slurm.schedmd.com/sbatch.html).
 
 ## Soumettre des tâches sur la sous-grappe de CPU
 
 ### Partitions et limites
 
-La taille et la durée de vos tâches, leur nombre d'exécutions et leur nombre de mises en file d'attente sont limités. L'appartenance ou non d'un utilisateur à un groupe disposant d'une allocation via concours (pour un groupe de recherche ou pour une plateforme ou un portail) est importante. La partition d'exécution de la tâche est également importante. Dans le langage de l'ordonnanceur Slurm, le terme ''partition'' est utilisé pour décrire les cas d'utilisation. Vous spécifiez la partition avec le paramètre `-p` de `sbatch` ou `salloc`, mais si vous n'en spécifiez pas, votre tâche s'exécutera dans la partition `compute`, ce qui est le cas le plus courant.
+La taille et la durée de vos tâches, leur nombre d'exécutions et leur nombre de mises en file d'attente sont limités. L'appartenance ou non d'un utilisateur à un groupe disposant d'une allocation via concours (pour un groupe de recherche ou pour une plateforme ou un portail) est importante. La partition d'exécution de la tâche est également importante. Dans le langage de l'ordonnanceur Slurm, le terme *partition* est utilisé pour décrire les cas d'utilisation. Vous spécifiez la partition avec le paramètre `-p` de `sbatch` ou `salloc`, mais si vous n'en spécifiez pas, votre tâche s'exécutera dans la partition `compute`, ce qui est le cas le plus courant.
 
-| Utilisation | Partition | Limite pour les tâches en cours | Limite pour les tâches soumises et en cours | Plus petite taille des tâches | Plus grande taille des tâches | Plus court temps d'exécution | Plus long temps d'exécution |
-| :---------- | :-------- | :------------------------------ | :------------------------------------------- | :---------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- | :------------------------- | :----------------------- |
-| tâches de calcul | compute | 150 | 500 | 1 nœud (192 cœurs) | par défaut, 10 nœuds (1920 cœurs) <br> avec une allocation, 128 nœuds (24576 cœurs)<sup>\*</sup> | 15 minutes | 24 heures |
-| tests ou débogage | debug | 1 | 1 | 1 nœud (192 cœurs) | 2 nœuds (384 cœurs) | s.o. | 1 heure |
+| Utilisation       | Partition | Limite pour les tâches en cours | Limite pour les tâches soumises et en cours | Plus petite taille des tâches | Plus grande taille des tâches                                                     | Plus court temps d'exécution | Plus long temps d'exécution |
+| :---------------- | :-------- | :------------------------------ | :------------------------------------------ | :---------------------------- | :-------------------------------------------------------------------------------- | :--------------------------- | :-------------------------- |
+| tâches de calcul  | `compute` | 150                             | 500                                         | 1 nœud (192 cœurs)            | par défaut, 10 nœuds (1920 cœurs)<br>avec une allocation, 128 nœuds (24576 cœurs)^*^ | 15 minutes                   | 24 heures                   |
+| tests ou débogage | `debug`   | 1                               | 1                                           | 1 nœud (192 cœurs)            | 2 nœuds (384 cœurs)                                                               | S.O.                         | 1 heure                     |
 
-<small><sup>*</sup> Maximum recommandé; si vous avez des tâches plus exigeantes, contactez-nous.</small>
+[^3]: Maximum recommandé; si vous avez des tâches plus exigeantes, contactez-nous.
 
 Même si vous respectez ces limites, vos tâches devront passer par la file d'attente. Le temps d'attente dépend de nombreux facteurs, tels que la taille de l'allocation pour votre groupe, la quantité de ressources utilisées récemment, le nombre de nœuds et le temps d’exécution demandés, ainsi que le nombre total de tâches en attente.
 
 ### Exemple d'une tâche MPI
 
-```bash
+```bash title="mpi_job.sh"
 #!/bin/bash
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=192
@@ -499,12 +515,14 @@ sbatch mpi_job.sh
 *   Une fois ces nœuds alloués, Slurm exécute le script qui effectue les opérations suivantes :
     *   accéder au répertoire de soumission,
     *   charger les modules,
-    *   précharger une bibliothèque optimisant MPI-IO pour le système de fichiers VAST; si vous utilisez IntelMPI au lieu d'OpenMPI, utilisez plutôt `source /scinet/vast/etc/vastpreload-intelmpi.bash`. **Pour que le préchargement de la bibliothèque VAST fonctionne, il faut utiliser `mpirun` plutôt que `srun`**;
+    *   précharger une bibliothèque optimisant MPI-IO pour le système de fichiers VAST; si vous utilisez IntelMPI au lieu d'OpenMPI, utilisez plutôt `source /scinet/vast/etc/vastpreload-intelmpi.bash`.
+        !!! warning "Important"
+            Pour que le préchargement de la bibliothèque VAST fonctionne, il faut utiliser `mpirun` plutôt que `srun`.
     *   exécuter l'application `mpi_example` (l'ordonnanceur indiquera à `mpirun` ou `srun` le nombre de processus à exécuter).
 
 ### Exemple d'une tâche OpenMP
 
-```bash
+```bash title="openmp_job.sh"
 #!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -534,7 +552,7 @@ sbatch openmp_job.sh
 *   La première ligne indique qu'il s'agit d'un script bash.
 *   Les lignes commençant par `#SBATCH` sont des directives pour l'ordonnanceur.
 *   `sbatch` lit ces lignes comme étant une requête de tâche qu'elle nomme `openmp_job`.
-*   Ici, l'ordonnanceur recherche un nœud avec192 CPU pour exécuter une tâche pendant une heure.
+*   Ici, l'ordonnanceur recherche un nœud avec 192 CPU pour exécuter une tâche pendant une heure.
 *   Une fois le nœud alloué, Slurm exécute le script qui effectue les opérations suivantes :
     *   changer le répertoire de soumission,
     *   charger les modules,
@@ -543,7 +561,7 @@ sbatch openmp_job.sh
 
 ### Exemple d'une tâche hybride MPI/OpenMP
 
-```bash
+```bash title="hybrid_job.sh"
 #!/bin/bash
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=48
@@ -584,8 +602,10 @@ sbatch hybrid_job.sh
 *   Une fois les nœuds alloués, Slurm exécute le script qui effectue les opérations suivantes :
     *   changer le répertoire de soumission,
     *   charger les modules,
-    *   précharger une bibliothèque optimisant MPI-IO pour le système de fichiers VAST; si vous utilisez IntelMPI au lieu d'OpenMPI, utilisez plutôt `source /scinet/vast/etc/vastpreload-intelmpi.bash`. **Pour que le préchargement de la bibliothèque VAST fonctionne, il faut utiliser `mpirun` plutôt que `srun`**;
-    *   exécuter l'application `hybrid_example`; même si l'ordonnanceur indique à `mpirun` combien de processus il faut exécuter, il faut quand même distribuer également les processus et les fils sur l'ensemble des cœurs, ce qui est fait par l’option --map-by. Si vous utilisez plus de 8 fils par processus (tâche ou rang MPI) mais au plus 24, changez ''l3cache'' pour ''numa''. Si vous utilisez plus de 24 fils par processus, changez pour ''socket''.
+    *   précharger une bibliothèque optimisant MPI-IO pour le système de fichiers VAST; si vous utilisez IntelMPI au lieu d'OpenMPI, utilisez plutôt `source /scinet/vast/etc/vastpreload-intelmpi.bash`.
+        !!! warning "Important"
+            Pour que le préchargement de la bibliothèque VAST fonctionne, il faut utiliser `mpirun` plutôt que `srun`.
+    *   exécuter l'application `hybrid_example`; même si l'ordonnanceur indique à `mpirun` combien de processus il faut exécuter, il faut quand même distribuer également les processus et les fils sur l'ensemble des cœurs, ce qui est fait par l’option `--map-by`. Si vous utilisez plus de 8 fils par processus (tâche ou rang MPI) mais au plus 24, changez *l3cache* pour *numa*. Si vous utilisez plus de 24 fils par processus, changez pour *socket*.
 
 ## Soumettre des tâches sur la sous-grappe de GPU
 
@@ -598,48 +618,48 @@ Sur Trillium, vous ne pouvez demander qu'un seul GPU ou un multiple de quatre GP
 *   Pour une tâche avec un seul GPU, utilisez `--gpus-per-node=1`.
 *   Pour une tâche avec un nœud GPU entier, utilisez `--gpus-per-node=4`.
 
-| Utilisation | Partition | Limite pour les tâches en cours | Limite pour les soumises et les tâches en cours | Plus petite taille des tâches | Plus grande taille des tâches | Plus court temps d'exécution | Plus long temps d'exécution |
-| :---------- | :-------- | :------------------------------ | :--------------------------------------------- | :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------ | :------------------------- | :--------------------------------------------------------------------------------- |
-| calcul avec GPU | calcul [^1] | 150 | 500 | 1/4 nœud (24 cœurs / 1GPU) | par défaut, 5 nœuds (480 cœurs /20 GPU) <br> avec une allocation: 25 nœuds (2400 cœurs /100 GPU) | 15 minutes | 24 heures |
-| test avec GPU | débogage | 1 | 1 | 1/4 nœud (24 cœurs / 1 GPU) | 2 nœuds (192 cœurs / 8 GPU) | s.o. | 2 heures (1 GPU) - 30 minutes (8 GPU) |
+| Utilisation       | Partition | Limite pour les tâches en cours | Limite pour les soumises et les tâches en cours | Plus petite taille des tâches | Plus grande taille des tâches                                                      | Plus court temps d'exécution | Plus long temps d'exécution                     |
+| :---------------- | :-------- | :------------------------------ | :---------------------------------------------- | :---------------------------- | :--------------------------------------------------------------------------------- | :--------------------------- | :---------------------------------------------- |
+| calcul avec GPU   | calcul[^4]| 150                             | 500                                             | 1/4 nœud (24 cœurs / 1 GPU)   | par défaut, 5 nœuds (480 cœurs / 20 GPU)<br>avec une allocation: 25 nœuds (2400 cœurs / 100 GPU) | 15 minutes                   | 24 heures                                       |
+| test avec GPU     | débogage  | 1                               | 1                                               | 1/4 nœud (24 cœurs / 1 GPU)   | 2 nœuds (192 cœurs / 8 GPU)                                                        | S.O.                         | 2 heures (1 GPU) - 30 minutes (8 GPU)           |
 
-[^1]: Ne spécifiez pas explicitement cette partition; l'ordonnanceur doit pouvoir déterminer la partition qui est appropriée pour votre tâche.
+[^4]: Ne spécifiez pas explicitement cette partition; l'ordonnanceur doit pouvoir déterminer la partition qui est appropriée pour votre tâche.
 
 Même si vous respectez ces limites, vos tâches devront passer par la file d'attente. Le temps d'attente dépend de nombreux facteurs, tels que la taille de ressources pour votre groupe, la quantité de l'allocation utilisée récemment, le nombre de nœuds et le temps d'exécution demandés, ainsi que le nombre total des tâches en attente.
 
 ### Exemple d'une tâche avec un seul GPU
 
-```bash
+```bash title="single_gpu_job.sh"
 #!/bin/bash
-#SBATCH --job-name=single_gpu_job         # Job name
-#SBATCH --output=single_gpu_job_%j.out    # Output file (%j = job ID)
-#SBATCH --nodes=1                         # Request 1 node
-#SBATCH --gpus-per-node=1                 # Request 1 GPU
-#SBATCH --time=00:30:00                   # Max runtime (30 minutes)
+#SBATCH --job-name=single_gpu_job         # Nom de la tâche
+#SBATCH --output=single_gpu_job_%j.out    # Fichier de sortie (%j = ID de tâche)
+#SBATCH --nodes=1                         # Demande 1 nœud
+#SBATCH --gpus-per-node=1                 # Demande 1 GPU
+#SBATCH --time=00:30:00                   # Temps d'exécution max (30 minutes)
 
-# Load modules
+# Charger les modules
 module load StdEnv/2023
 module load cuda/12.6
 module load python/3.11.5
 
-# Activate Python environment (if applicable)
+# Activer l'environnement Python (si applicable)
 source ~/myenv/bin/activate
 
-# Check GPU allocation
+# Vérifier l'allocation de GPU
 nvidia-smi
 
-# Run your workload
+# Exécuter votre charge de travail
 python my_script.py
 ```
 
 ### Exemple : Tâche avec un nœud entier (4 GPU)
 
-```bash
+```bash title="whole_node_gpu_job.sh"
 #!/bin/bash
-#SBATCH --job-name=whole_node_gpu_job
-#SBATCH --output=whole_node_gpu_job_%j.out
-#SBATCH --nodes=1
-#SBATCH --gpus-per-node=4
+#SBATCH --job-name=whole_node_gpu_job # Nom de la tâche
+#SBATCH --output=whole_node_gpu_job_%j.out # Fichier de sortie
+#SBATCH --nodes=1 # Demande 1 nœud
+#SBATCH --gpus-per-node=4 # Demande 4 GPU par nœud
 #SBATCH --ntasks-per-node=4
 #SBATCH --time=02:00:00
 
@@ -647,7 +667,7 @@ module load StdEnv/2023
 module load cuda/12.6
 module load python/3.11.5
 
-# Activate Python environment (if applicable)
+# Activer l'environnement Python (si applicable)
 source ~/myenv/bin/activate
 
 srun python my_distributed_script.py
@@ -655,12 +675,12 @@ srun python my_distributed_script.py
 
 ### Exemple d'une tâche avec plusieurs nœuds GPU
 
-```bash
+```bash title="multi_node_gpu_job.sh"
 #!/bin/bash
-#SBATCH --job-name=multi_node_gpu_job
-#SBATCH --output=multi_node_gpu_job_%j.out
-#SBATCH --nodes=2                        # Request 2 full nodes
-#SBATCH --gpus-per-node=4                # 4 GPUs per node (full node)
+#SBATCH --job-name=multi_node_gpu_job # Nom de la tâche
+#SBATCH --output=multi_node_gpu_job_%j.out # Fichier de sortie
+#SBATCH --nodes=2                        # Demande 2 nœuds complets
+#SBATCH --gpus-per-node=4                # 4 GPU par nœud (nœud complet)
 #SBATCH --ntasks-per-node=4
 #SBATCH --time=04:00:00
 
@@ -668,43 +688,50 @@ module load StdEnv/2023
 module load cuda/12.6
 module load openmpi/4.1.5
 
-# Check all GPUs allocated
+# Vérifier tous les GPU alloués
 srun nvidia-smi
 
-# Activate Python environment (if applicable)
+# Activer l'environnement Python (if applicable)
 source ~/myenv/bin/activate
 
-# Example: run a distributed training job with 8 GPUs (2 nodes × 4 GPUs)
+# Exemple : exécuter une tâche d'entraînement distribué avec 8 GPU (2 nœuds × 4 GPU)
 srun python train_distributed.py
 ```
 
 ### Meilleures pratiques pour les tâches avec GPU
 
-*   N'utilisez pas `--mem`; la mémoire est fixe par GPU (192GB) ou par nœud (768GB).
-*   Indiquez toujours le nombre de nœuds et `--gpus-per-node=4` pour les tâches sur un nœud entier ou sur plusieurs nœuds.
-*   Chargez uniquement les modules nécessaires (voir [Utiliser des modules](../programming/utiliser_des_modules.md)).
-*   Pour une meilleure reproductibilité, soyez explicite quant aux versions des logiciels (par exemple, `cuda/12.6` plutôt que simplement `cuda`).
-*   Testez sur un seul GPU avant de passer à plusieurs GPU ou nœuds.
-*   Surveillez l'utilisation avec `nvidia-smi` pour vous assurer que les GPU sont pleinement utilisés.
+!!! tip "Meilleures pratiques"
+    *   N'utilisez pas `--mem`; la mémoire est fixe par GPU (192 Go) ou par nœud (768 Go).
+    *   Indiquez toujours le nombre de nœuds et `--gpus-per-node=4` pour les tâches sur un nœud entier ou sur plusieurs nœuds.
+    *   Chargez uniquement les modules nécessaires ([voir Utiliser des modules](../programming/utiliser_des_modules.md)).
+    *   Pour une meilleure reproductibilité, soyez explicite quant aux versions des logiciels (par exemple, `cuda/12.6` plutôt que simplement `cuda`).
+    *   Testez sur un seul GPU avant de passer à plusieurs GPU ou nœuds.
+    *   Surveillez l'utilisation avec `nvidia-smi` pour vous assurer que les GPU sont pleinement utilisés.
 
 ## Suivi
 
-## Suivi de la file
+### Suivi de la file
 
 Une fois votre tâche soumise à la file d'attente, vous pouvez surveiller son état et ses performances à l'aide des commandes SLURM suivantes :
 
 *   `squeue` montre toutes les tâches dans la file; pour voir uniquement vos propres tâches, utilisez `squeue -u $USER`.
+
 *   `squeue -j JOBID` montre l'état courant d'une tâche en particulier; pour les détails sur une tâche, incluant les nœuds alloués, les ressources et les indicateurs pour la tâche, utilisez `scontrol show job JOBID`.
+
 *   `squeue --start -j JOBID` donne une estimation du moment où une tâche en attente devrait démarrer. Notez que cette estimation est souvent inexacte et peut varier en fonction de la charge du système et des priorités.
+
 *   `scancel JOBID` annule une tâche déjà soumise
+
 *   `jobperf JOBID` produit un instantané en temps réel de l'utilisation du CPU et de la mémoire pendant que la tâche est exécutée.
+
 *   Pendant que la tâche est en cours d'exécution, vous pouvez suivre l'utilisation de la mémoire et des CPU avec des commandes comme `top` ou `free`. Pour la liste des noms des nœuds, utilisez
     `squeue -j JOBID` ou `scontrol show job JOBID`.
+
 *   `sacct` affiche des informations sur vos tâches passées, notamment l'heure de début, l'heure d'exécution, l'utilisation du nœud et l'état de sortie.
 
-Pour plus d'information sur le suivi des tâches, voir [la page sur Slurm](../running-jobs/running_jobs.md).
+Pour plus d'information sur le suivi des tâches, voir la page sur Slurm.
 
-## Suivi des tâches en cours et des tâches passées
+### Suivi des tâches en cours et des tâches passées
 
 Une fois que votre tâche est terminée, elle est retirée de la file; ainsi les commandes relatives à la file (par exemple `squeue` et `sacct`) ne trouveront plus la tâche.
 
@@ -712,17 +739,17 @@ Vos tâches passées et leur utilisation des ressources peuvent être consultée
 
 ## Commandes fréquemment utilisées
 
-| Commande | Description |
-| :-------------------- | :---------------------------------------------------------------- |
-| `sbatch <script>` | soumet un script pour une tâche en lot |
-| `squeue [-u $USER]` | montre les tâches dans la file (toutes les tâches ou uniquement les vôtres) |
-| `scancel <JOBID>` | annule une tâche |
-| `sacct` | montre les données de *comptabilité* des tâches récemment exécutées |
-| `module load <module>` | charge un module logiciel |
-| `module list` | liste les modules chargés |
-| `module avail` | liste les modules disponibles |
-| `module spider <module>` | recherche les modules et leurs dépendances |
-| `debugjob [N]` | demande une courte tâche de débogage (sur N nombre de nœuds) |
-| `diskusage_report` | vérifie les quotas de stockage |
-| `jobperf <JOBID>` | fait le suivi d'un CPU et de la mémoire utilisée pour une tâche en cours |
-| `nvidia-smi` | vérifie l'état d'un GPU (sur un nœud GPU) |
+| Commande                 | Description                                                               |
+| :----------------------- | :------------------------------------------------------------------------ |
+| `sbatch <script>`        | soumet un script pour une tâche en lot                                    |
+| `squeue [-u $USER]`      | montre les tâches dans la file (toutes les tâches ou uniquement les vôtres) |
+| `scancel <JOBID>`        | annule une tâche                                                          |
+| `sacct`                  | montre les données de *comptabilité* des tâches récemment exécutées      |
+| `module load <module>`   | charge un module logiciel                                                 |
+| `module list`            | liste les modules chargés                                                 |
+| `module avail`           | liste les modules disponibles                                             |
+| `module spider <module>` | recherche les modules et leurs dépendances                                |
+| `debugjob [N]`           | demande une courte tâche de débogage (sur N nombre de nœuds)              |
+| `diskusage_report`       | vérifie les quotas de stockage                                            |
+| `jobperf <JOBID>`        | fait le suivi d'un CPU et de la mémoire utilisée pour une tâche en cours  |
+| `nvidia-smi`             | vérifie l'état d'un GPU (sur un nœud GPU)                                 |

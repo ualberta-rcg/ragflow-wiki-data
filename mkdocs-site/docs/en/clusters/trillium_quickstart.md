@@ -4,145 +4,141 @@ slug: "trillium_quickstart"
 lang: "en"
 
 source_wiki_title: "Trillium Quickstart/en"
-source_hash: "b0c2436c3c64cbcbe57ea504b165b1f7"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:10:35.362693+00:00"
+source_hash: "6a80465adabfa72d2599124385a74a52"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:46:50.439837+00:00"
 
 tags:
   []
 
 keywords:
-  - "SLURM directives"
-  - "ssh"
-  - "SLURM scheduler"
+  - "SBATCH options"
+  - "hybrid MPI/OpenMP job"
+  - "squeue"
   - "scheduler"
-  - "memory usage"
-  - "NVIDIA H100"
-  - "$PROJECT"
-  - "private SSH key"
-  - "submission script"
+  - "GPU Subcluster"
+  - "scontrol show job"
+  - "gpus-per-node"
   - "environment variables"
-  - "node usage"
-  - "debugjob"
-  - "CPU"
-  - "scratch file system"
-  - "RPP"
-  - "Walltime limit"
-  - "compute partition"
-  - "squeue -j JOBID"
-  - "module load"
-  - "OpenMP threads"
-  - "jobperf"
-  - "RRG"
-  - "no job submission from compute nodes"
-  - "scheduler account"
+  - "RAC allocation"
+  - "#SBATCH directives"
+  - "CPU subcluster"
+  - "mpirun --map-by"
+  - "allocation"
+  - "software packages"
   - "GPU subcluster"
   - "SLURM partitions"
-  - "$SCRATCH"
-  - "sbatch command"
-  - "MPI job example"
-  - "SBATCH options"
-  - "Trillium"
-  - "OpenMP job example"
-  - "salloc"
-  - "RAC allocation"
-  - "gpus-per-node"
-  - "multi-node GPU job"
-  - "nodes"
-  - "hybrid MPI/OpenMP job"
-  - "high‑performance storage ($HOME"
-  - "SBATCH directives"
-  - "GPU"
-  - "allocation"
-  - "module spider"
-  - "default location"
-  - "node allocation"
-  - "module version management"
-  - "SLURM output files"
-  - "Memory"
-  - "module system"
-  - "login node"
-  - "GPU Subcluster"
-  - "software package versions"
-  - "OMP_NUM_THREADS"
-  - "mpirun --map-by"
-  - "commercial software license"
-  - "$ARCHIVE)"
-  - "Open OnDemand"
-  - "SLURM"
-  - "CPU Subcluster"
-  - "sbatch"
-  - "--account option"
-  - "compute partition limits"
-  - "CPU subcluster"
-  - "squeue"
-  - "GPU cluster"
-  - "module purge"
-  - "ssh into node"
-  - "login node ssh host key fingerprint"
-  - "GPU jobs"
-  - "X11 forwarding"
-  - "batch job submission"
-  - "memory requests ignored"
-  - "GPU subcluster partitions"
-  - "cores"
-  - "sacct"
+  - "job size and duration limits"
+  - "OpenMP threads"
+  - "partition"
   - "nvidia-smi"
+  - "nodes (cores/GPU)"
+  - "SSH host key fingerprint"
+  - "job submission"
+  - "GPU cluster"
+  - "commercial software license"
+  - "salloc"
+  - "NVIDIA H100"
+  - "GPU"
+  - "SLURM"
+  - "scratch file system"
+  - "Trillium"
+  - "ssh -i"
+  - "module load"
+  - "jobperf"
+  - "CPU cores"
+  - "OpenMP job"
+  - "squeue -j JOBID"
+  - "nodes"
+  - "debugjob"
+  - "compute partition"
   - "environment modules"
+  - "sacct"
+  - "memory usage"
   - "whole node scheduling"
+  - "walltime limit"
+  - "interactive session"
+  - "sbatch"
+  - "SLURM output location"
+  - "GPU subcluster partitions"
+  - "different versions"
+  - "ssh into node"
+  - "SBATCH directives"
+  - "CPU Subcluster"
+  - "memory requests ignored"
+  - "node with 192 CPUs"
+  - "GPU jobs"
+  - "high-performance storage"
+  - "software environment reproducibility"
+  - "home and project read‑only"
+  - "400 Gb/s InfiniBand"
+  - "SLURM scheduler"
+  - "MPI job"
+  - "scratch directory"
+  - "module spider"
+  - "multi-node GPU job"
+  - "OMP_NUM_THREADS"
+  - "login node"
+  - "module purge"
+  - "compute nodes"
+  - "-p parameter"
+  - "openmp_example"
+  - "batch job submission"
+  - "private SSH key"
+  - "login nodes"
 
 questions:
-  - "What are the main hardware components and specifications of the Trillium CPU and GPU subclusters?"
-  - "How does a user obtain access to Trillium, including the required account and SSH‑key setup?"
-  - "What are the two ways to log into Trillium, and what commands are used for SSH access to the CPU and GPU login nodes?"
-  - "What restrictions apply to running jobs or processes on Trillium login nodes?"
-  - "How are the $HOME, $SCRATCH, $PROJECT, and $ARCHIVE storage areas structured, and what are their respective quotas and access policies?"
-  - "Which commands are used to load, unload, and manage software packages with Trillium’s environment modules system?"
-  - "How do you SSH into the login node of the CPU subcluster using your private key?"
-  - "What command should be used to access the login node of the GPU cluster?"
-  - "What do the placeholders `/PATH/TO/SSH_PRIVATE_KEY` and `MYALLIANCEUSERNAME` represent in these SSH commands?"
-  - "What is the purpose of the modules system in managing compilers, libraries, and other software packages?"
+  - "What are the key hardware specifications of Trillium’s CPU and GPU subclusters, including core counts, memory, and interconnect speeds?"
+  - "How does a user obtain an active CCDB account and request access to Trillium, and what is the typical timeline for account creation?"
+  - "What are the supported login methods for Trillium, and how must users authenticate when connecting via SSH?"
+  - "What restrictions are placed on running jobs directly on Trillium login nodes?"
+  - "How are the various storage locations ($HOME, $SCRATCH, $PROJECT, $ARCHIVE) organized, and what are their quotas and access policies?"
+  - "How does the environment modules system manage software on Trillium, and which commands are used to load or unload modules?"
+  - "What command should you use to SSH into the login node of the CPU subcluster?"
+  - "What command should you use to SSH into the login node of the GPU cluster?"
+  - "Which parts of the SSH command need to be replaced with your own private key path and Alliance username?"
+  - "What is the purpose of the modules system in managing software packages?"
   - "How can you load a specific version of a software package using the module command?"
   - "Which command is used to unload all currently loaded modules?"
   - "How can you list available modules and search for specific module versions using the module commands?"
   - "What best practices are recommended for loading modules to avoid conflicts and ensure reproducibility?"
-  - "How do you request an interactive debugging session with `debugjob`, and what resource limits apply to the different debugjob options?"
-  - "What are the walltime limits for the different debugjob commands listed in the table?"
-  - "How does the amount of requested resources (nodes, CPU cores, GPUs, memory) influence the allowed walltime for a job?"
-  - "Which subcluster and resource configuration offers the longest walltime for a GPU‑based debugjob?"
-  - "What limitations does the environment of a `debugjob` session impose on module loading, internet access, and file system write permissions?"
-  - "How can you request an interactive session longer than the `debugjob` limit, and what options must be included for CPU or GPU jobs and graphical applications?"
-  - "When submitting jobs with `sbatch` on Trillium, what are the essential requirements regarding the scratch file system, job script options, and specifying the correct SLURM account?"
-  - "Where are SLURM output files written by default, and how can you change this location?"
-  - "Under which allocation will jobs run if you do not explicitly specify an account?"
-  - "How should users with multiple allocations specify the account to ensure their jobs run under the desired allocation?"
-  - "Why are jobs prohibited from being submitted from compute or datamover nodes on Trillium?"
-  - "How must CPU jobs be configured regarding node usage and core allocation on the Trillium CPU subcluster?"
-  - "What happens to memory requests in job scripts on Trillium, and how is memory allocated for CPU and GPU jobs?"
-  - "What are the job limits (running, submitted, node size, and walltime) for the compute and debug partitions?"
-  - "How should an MPI job be prepared and submitted on VAST, and why must `mpirun` be used instead of `srun` for the preload library?"
-  - "What SLURM directives and environment settings are required to run an OpenMP job correctly on a single node?"
-  - "How does belonging to a group with a RAC allocation (e.g., an RRG or RPP) influence the limits on job count and queue size?"
-  - "What is the purpose of a “partition” in SLURM, and how does it affect where a job runs?"
-  - "What default partition is used if the -p parameter is omitted when submitting a job with sbatch or salloc?"
-  - "How does SLURM allocate a single node with 192 CPUs for an OpenMP job that runs up to 192 threads for 1 hour?"
-  - "What actions does the job script perform after the node is allocated (e.g., changing directory, loading modules, setting variables, executing the application)?"
-  - "How is the OMP_NUM_THREADS environment variable determined based on the CPU resources assigned by SLURM?"
-  - "How does the example SLURM script set up a hybrid MPI/OpenMP job, including the role of the `#SBATCH` directives, environment variables, and the `mpirun --map-by` options?"
-  - "What restrictions does the Trillium GPU subcluster impose on GPU requests, and how should users specify single‑GPU versus whole‑node GPU allocations?"
-  - "What are the defined limits for job size, wall‑time, and the number of running or queued jobs in the GPU compute and testing partitions, and how do RAC allocations modify these limits?"
-  - "What SLURM directives are needed to request a single GPU, a whole node with multiple GPUs, and a multi‑node GPU allocation?"
-  - "Which best‑practice guidelines should be followed when creating and running GPU jobs (e.g., memory flags, module loading, version specification, testing, monitoring)?"
-  - "What SLURM commands can be used to monitor a job’s queue status, runtime performance, and resource usage, and how are they applied?"
-  - "What is the default allocation of nodes, cores, and GPUs for a regular job as shown in the table?"
-  - "How do the maximum runtime limits differ between standard GPU jobs and debugging GPU jobs?"
-  - "Why must users allow the scheduler to select the appropriate partition for their job, and how is this reflected in the configuration?"
-  - "How can you monitor CPU and memory usage of a running job on its allocated node(s)?"
-  - "Which commands can you use to determine the node names assigned to a specific job?"
+  - "How do you request an interactive debugging session with the `debugjob` command, and what resource limits apply to the different `debugjob` options?"
+  - "What walltime limits are set for the different `debugjob` commands listed in the table?"
+  - "How many GPUs and how much memory are allocated when using the `debugjob -g 1` command?"
+  - "Why does the system reduce the allowed walltime as more resources (nodes, CPUs, or GPUs) are requested?"
+  - "How do you correctly use the `debugjob` command to request GPU resources, and why is `debugjob 1 -g 4` considered invalid?"
+  - "What are the required steps and SLURM options for submitting a job with `sbatch` on Trillium, including the role of RAP accounts in job priority?"
+  - "What restrictions does Trillium impose on file system access during job execution, and how should you configure your job script and submission directory to comply?"
+  - "Why must applications write data to the $SCRATCH directory rather than $HOME or $PROJECT on compute nodes?"
+  - "What happens to SLURM job output files if the job is submitted from a directory that is not $SCRATCH?"
+  - "How are the $HOME and $PROJECT directories configured on compute nodes in terms of write permissions?"
+  - "How do users specify the scheduler account for their jobs on Trillium, and why is it especially important for those with multiple allocations?"
+  - "What are the rules and best‑practice recommendations for requesting CPU cores, whole nodes, and GPUs on the Trillium CPU and GPU subclusters?"
+  - "Which SBATCH directives are essential to include in a Trillium job script, and how does the scheduler treat memory‑related options?"
+  - "What are the job limits (running/submitted jobs, node counts, and walltime) for the “compute” partition?"
+  - "How must an MPI job script be written for VAST, including module loading, the preload library, and the requirement to use mpirun instead of srun?"
+  - "In an OpenMP job script, how are resources requested and how is the number of OpenMP threads set using SLURM variables?"
+  - "What limits are placed on the size, duration, and quantity of jobs you can run or queue?"
+  - "How does belonging to a group with a RAC allocation (such as an RRG or RPP) impact job submission and resource access?"
+  - "What role do SLURM partitions play in job execution, and which partition is used by default if none is specified?"
+  - "What resources does SLURM request for this OpenMP job (node count, CPU count, task count, and time limit)?"
+  - "Which actions does the submission script perform after the node is allocated?"
+  - "How does the script set the value of OMP_NUM_THREADS based on SLURM’s allocation?"
+  - "How does the example SLURM script set up a hybrid MPI/OpenMP job, including node, task, thread counts and the use of `mpirun` options?"
+  - "What are the specific GPU allocation rules on the GPU subcluster (allowed GPU counts per node, restrictions on MIG, and the role of NVIDIA MPS)?"
+  - "Which modules, environment variables, and preload scripts must be loaded before running the `hybrid_example` application, and how should the script be submitted?"
+  - "How do you specify resources such as nodes, GPUs per node, and walltime in a SLURM job script for single‑GPU, whole‑node, and multi‑node GPU jobs?"
+  - "What are the recommended best practices for submitting GPU jobs, including module loading, memory specifications, and testing procedures?"
+  - "Which SLURM commands can you use to monitor the status, performance, and resource usage of your jobs after they are submitted?"
+  - "What are the default resource allocations (nodes, cores, and GPUs) for a standard job?"
+  - "How do the time limits differ between regular GPU jobs and testing/debug GPU jobs?"
+  - "Why must you allow the scheduler to select the appropriate partition for your job?"
+  - "How can you monitor the CPU and memory usage of a running job on its allocated node(s)?"
+  - "Which commands can you use to identify the node names assigned to a specific job?"
   - "What information does the `sacct` command provide about completed jobs?"
-  - "How can you inspect the resource usage and performance data of past jobs after they have finished?"
+  - "How can you view resource usage and performance data for completed jobs using the my.SciNet portal?"
   - "Which command allows you to monitor CPU and memory usage of a running job in real time?"
-  - "Where can you find detailed documentation and a quick reference list for common SLURM commands?"
+  - "What does the `debugjob` command do, and how do you specify the number of nodes for a short debug job?"
 
 status:
   downloaded: true
@@ -153,7 +149,7 @@ status:
   qa_generated: false
 ---
 
-## Overview
+# Overview
 
 Trillium is a large parallel cluster built by Lenovo Canada and hosted by SciNet at the University of Toronto. It consists of three main components:
 
@@ -163,29 +159,27 @@ Trillium is a large parallel cluster built by Lenovo Canada and hosted by SciNet
     *   Each CPU compute node has 755 GiB / 810 GB of available memory
     *   The nodes are connected by a non-blocking (1:1) 400 Gb/s InfiniBand NDR interconnect
     *   This subcluster is designed for large-scale parallel workloads
-
 2.  GPU Subcluster
     *   252 GPUs provided by 63 GPU compute nodes.
     *   Each GPU compute node has 4 NVIDIA H100 (SXM) GPUs with 80 GB of dedicated VRAM
     *   Each GPU compute node also has 96 cores from one 96-core AMD EPYC 9654 CPUs ("Zen 4" a.k.a. "Genoa") at 2.4 GHz (base frequency)
     *   The nodes are connected by a non-blocking (1:1) 800 Gb/s InfiniBand NDR interconnect, i.e. 200 Gb/s per GPU
-    *   Has a dedicated login node (`trig-login01`) with 4 NVIDIA H100 (SXM) GPUs.
+    *   Has a dedicated login node (trig-login01) with 4 four NVIDIA H100 (SXM) GPUs.
     *   This subcluster is optimized for AI/ML and accelerated science workloads
-
 3.  Storage System
     *   Unified 29 PB VAST NVMe storage for all workloads
     *   All flash-based for consistent performance
     *   Accessible as a standard shared parallel file system.
 
-## Getting started on Trillium
+# Getting started on Trillium
 
 You need an active [CCDB](https://ccdb.alliancecan.ca) account from the [Digital Research Alliance of Canada](https://alliancecan.ca/en). With that, you can then request access to Trillium on the [Access Systems](https://ccdb.alliancecan.ca/me/access_systems) page on the [CCDB](https://ccdb.alliancecan.ca) site. After clicking the "I request access" button, it usually takes about an hour for your account to be actually created and available on Trillium.
 
 Please read this present document carefully. The [Frequently Asked Questions](../getting-started/frequently_asked_questions.md) is also a useful resource. If at any time you require assistance, or if something is unclear, please do not hesitate to [contact us](mailto:trillium@tech.alliancecan.ca).
 
-If you have a question that is not answered here, the [SciNet Chatbot](https://chatbot.scinet.utoronto.ca) can look up your own jobs, quotas, and storage and search the documentation. It is read-only; see SciNet Chatbot for details.
+If you have a question that is not answered here, the [SciNet Chatbot](https://chatbot.scinet.utoronto.ca) can look up your own jobs, quotas, and storage and search the documentation. It is read-only; see [SciNet Chatbot](../software/ai-ml/scinet_chatbot.md) for details.
 
-### Logging in
+## Logging in
 
 There are two ways to access Trillium:
 
@@ -201,26 +195,27 @@ You can use [SSH](../getting-started/ssh.md) by opening a terminal window (e.g. 
 *   Use this command to log into one of the login nodes of the CPU subcluster:
 
     ```bash
-    $ ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium.scinet.utoronto.ca
+    ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium.scinet.utoronto.ca
     ```
 
 *   To log into the login node for the GPU cluster, use this command
 
     ```bash
-    $ ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium-gpu.scinet.utoronto.ca
+    ssh -i /PATH/TO/SSH_PRIVATE_KEY MYALLIANCEUSERNAME@trillium-gpu.scinet.utoronto.ca
     ```
 
 Here, `/PATH/TO/SSH_PRIVATE_KEY` is the path to your private SSH key and `MYALLIANCEUSERNAME` is your username on the CCDB.
 
-!!! note "Note"
-    *   The first time you login, you should make sure you are actually accessing Trillium by checking if the [login node ssh host key fingerprint](../getting-started/ssh_security_improvements.md) matches.
+!!! note
+    *   The first time you login, you should make sure you are actually accessing Trillium by checking if the [login node SSH host key fingerprint](../getting-started/ssh_security_improvements.md) matches.
     *   The Trillium login nodes are where you develop, edit, compile, prepare and submit jobs.
     *   The CPU login nodes and the GPU login node are not part of the compute nodes but they have the same architecture, operating system, and software stack as the CPU and GPU compute nodes, respectively.
     *   You can ssh from one login node to another using their internal hostnames `tri-login01, ..., tri-login06` and `trig-login01` (the latter is the GPU login node).
     *   If you add the option `-Y` you enable X11 forwarding, which allows graphical programs on Trillium to open windows on your local computer.
     *   To run on compute nodes, you must submit a batch job.
 
-!!! warning "Warning: On the login nodes, you may not:"
+!!! warning
+    **On the login nodes, you may not:**
     *   Run large memory jobs
     *   Run parallel training or highly multi-threaded processes
     *   Run long computations (keep them under a few minutes)
@@ -228,7 +223,7 @@ Here, `/PATH/TO/SSH_PRIVATE_KEY` is the path to your private SSH key and `MYALLI
 
 If you cannot log in, be sure to first check the [System Status](https://status.alliancecan.ca), ensure your [CCDB](https://ccdb.alliancecan.ca) account is active and that your public key was uploaded (in openssh format) to CCDB, and check that you had requested access on the [Access Systems](https://ccdb.alliancecan.ca/me/access_systems) page.
 
-### Storage
+## Storage
 
 Trillium features a unified high-performance storage system based on the VAST platform. It serves the following directories:
 
@@ -236,12 +231,12 @@ Trillium features a unified high-performance storage system based on the VAST pl
 *   `scratch file system` – High-speed, temporary personal storage for job data.
 *   `project file system` – Shared storage for project teams and collaborations.
 
-For your convenience, the location of the top level of your home and scratch directories on these file systems are available in the environment variables `$HOME` and `$SCRATCH`, while the variable `$PROJECT` points at your directory on `/project`.
+For your convenience, the location of the top level of your home and scratch directories on these file systems are available in the environment variables `$HOME` and `$SCRATCH`, while the variable `$PROJECT` points at your directory on /project.
 
 You may be part of several projects. In that case, `$PROJECT` points at your last project in alphabetical order (often, that is the one associated with an allocation). But you can find all the top level directories of projects that you have access to in `$HOME/links/projects`, next to a link `$HOME/links/scratch` which points to `$SCRATCH`. If you do not see the directory `$HOME/links` in your account, you can get it by running the command
 
 ```bash
-$ trisetup
+trisetup
 ```
 
 The content of the `$HOME/links/projects` will automatically update when you leave or join projects.
@@ -250,37 +245,38 @@ On [HPSS](../storage-and-data/using_nearline_storage.md), the nearline system to
 
 The table below summarizes the available space and policies for each location:
 
-| location  | quota                                      | expiration time | backed up | on login nodes | on compute nodes |
-| :-------- | :----------------------------------------- | :-------------- | :-------- | :------------- | :--------------- |
-| `$HOME`   | 100 GB per user                            | none            | yes       | yes            | read-only        |
-| `$SCRATCH`| 25 TB per user [^1]                       | TBD             | no        | yes            | yes              |
-| `$PROJECT`| determined by RAC allocation <br> 1 TB per default group [^2] | none            | yes       | yes            | read-only        |
-| `$ARCHIVE`| determined by RAC allocation [^2]         | none            | dual-copy | no             | no               |
+| location  | quota                                    | expiration time | backed up   | on login nodes | on compute nodes |
+| :-------- | :--------------------------------------- | :-------------- | :---------- | :------------- | :--------------- |
+| `$HOME`   | 100 GB per user                          | none            | yes         | yes            | read-only        |
+| `$SCRATCH`| 25 TB per user^(1)                       | TBD^*           | no          | yes            | yes              |
+| `$PROJECT`| determined by RAC allocation<br/>1 TB per default group^(2) | none            | yes         | yes            | read-only        |
+| `$ARCHIVE`| determined by RAC allocation^(2)         | none            | dual-copy   | no             | no               |
 
-[^1]: The SCRATCH policies are still subject to revision.
-[^2]: There is no RAC mechanism to increase project (`$PROJECT`) and nearline (`$ARCHIVE`) quotas on Trillium.
+<small>^(1)The SCRATCH policies are still subject to revision.</small>
 
-### Software
+<small>^(2)There is no RAC mechanism to increase project (`$PROJECT`) and nearline (`$ARCHIVE`) quotas on Trillium.</small>
+
+## Software
 
 Trillium uses the [environment modules](../programming/modules.md) system to manage compilers, libraries, and other software packages. Modules dynamically modify your environment (e.g., `PATH`, `LD_LIBRARY_PATH`) so you can access different versions of software without conflicts.
 
 Commonly used module commands:
 
-*   `module load <module-name>` – Load the default version of a software package.
-*   `module load <module-name>/<module-version>` – Load a specific version.
-*   `module purge` – Unload all currently loaded modules.
-*   `module avail` – List available modules that can be loaded.
-*   `module list` – Show currently loaded modules.
-*   `module spider` or `module spider <module-name>` – Search for modules and their versions.
+*   `` `module load <module-name>` `` – Load the default version of a software package.
+*   `` `module load <module-name>/<module-version>` `` – Load a specific version.
+*   `` `module purge` `` – Unload all currently loaded modules.
+*   `` `module avail` `` – List available modules that can be loaded.
+*   `` `module list` `` – Show currently loaded modules.
+*   `` `module spider` `` or `` `module spider <module-name>` `` – Search for modules and their versions.
 
 Handy abbreviations are available:
 
-*   `ml` – Equivalent to `module list`.
-*   `ml <module-name>` – Equivalent to `module load <module-name>`.
+*   `` `ml` `` – Equivalent to `` `module list` ``.
+*   `` `ml <module-name>` `` – Equivalent to `` `module load <module-name>` ``.
 
 When you have just logged in, only the `CCconfig`, `gentoo/2023` and `mii` modules are loaded, which provide basic OS-level functionality. To get a standard set of compilers and libraries like on the other compute clusters in the Alliance, you load the `StdEnv/2023`.
 
-### Tips for loading software
+## Tips for loading software
 
 Properly managing your software environment is key to avoiding conflicts and ensuring reproducibility. Here are some best practices:
 
@@ -292,9 +288,9 @@ Properly managing your software environment is key to avoiding conflicts and ens
 
 *   Be explicit about module versions. Short names like `gcc` will load the system default (e.g., `gcc/12.3`), which may change in the future. Specify full versions (e.g., `gcc/13.3`) for long-term reproducibility.
 
-*   Resolve dependencies with `module spider`. Some modules depend on others. Use `module spider <module-name>` to discover which modules are required and how to load them in the correct order. For more, see [Sub-command spider](../programming/utiliser_des_modules.md#sub-command-spider).
+*   Resolve dependencies with `module spider`. Some modules depend on others. Use `module spider <module-name>` to discover which modules are required and how to load them in the correct order. For more, see [Sub-command spider](../programming/utiliser_des_modules.md#sub-command_spider).
 
-### Using commercial software
+## Using commercial software
 
 You may be able to use commercial software on Trillium, but there are a few important considerations:
 
@@ -304,9 +300,9 @@ You may be able to use commercial software on Trillium, but there are a few impo
 
 *   Some widely useful commercial tools are available system-wide, such as compilers (Intel), math libraries (MKL), debuggers (DDT).
 
-*   We're here to help. If you have a valid license and need help installing commercial software, feel free to [contact us](mailto:trillium@tech.alliancecan.ca), we'll assist where possible.
+*   We're here to help. If you have a valid license and need help installing commercial software, feel free to contact us, we'll assist where possible.
 
-## Testing and debugging
+# Testing and debugging
 
 Before submitting your job to the cluster, it's important to test your code to ensure correctness and determine the resources it requires.
 
@@ -316,42 +312,44 @@ Before submitting your job to the cluster, it's important to test your code to e
     *   Use only 1–4 CPU cores
     *   Use at most 1 GPU
 
-*   You can also run the parallel [ARM DDT](../software/arm_software.md) debugger on the login nodes after loading it with `module load ddt-cpu` or `module load ddt-gpu`.
+*   You can also run the parallel [ARM DDT](../software/arm_software.md) debugger on the login nodes after loading it with `module load ddt-cpu` or `module load ddt-gpu`
 
 *   For tests that exceed login node limits or require dedicated resources, request an interactive debug job using the `debugjob` command on a login node:
 
     ```bash
-    $ debugjob
+    debugjob
     ```
 
-    When run from a CPU login node, this command gives you an interactive shell on a CPU compute session for 1-hour. When running the `debugjob` command from the GPU login node, you get an interactive session with 1 GPU on a (shared) GPU compute node for two hours. A few variations of this command that you can use to request more resources for an interactive session, are given in the next table. Note that the more resources you request, the shorter the allowed walltime is (this helps makes sure that interactive session almost always start right away).
+    When run from a CPU login node, this command gives you an interactive shell on a CPU compute session for 1-hour. When running the `debugjob` command from the GPU login node, you get an interactive session with 1 GPU on a (shared) GPU compute node for one hour. A few variations of this command that you can use to request more resources for an interactive session, are given in the next table. Note that the more resources you request, the shorter the allowed walltime is (this helps make sure that interactive session almost always start right away).
 
-    | Command                   | Subcluster | Number of nodes | Number of CPU cores | Number of GPUs | Memory   | Walltime limit |
-    | :------------------------ | :--------- | :-------------- | :------------------ | :------------- | :------- | :------------- |
-    | `debugjob`                | CPU        | 1               | 192                 | 0              | 755GiB   | 60 minutes     |
-    | `debugjob 2`              | CPU        | 2               | 384                 | 0              | 2x755GiB | 30 minutes     |
-    | `debugjob` <br> `debugjob -g 1` | GPU        | 1/4             | 24                  | 1              | 188GiB   | 120 minutes    |
-    | `debugjob 1` <br> `debugjob -g 4`| GPU        | 1               | 96                  | 4              | 755GiB   | 30 minutes     |
-    | `debugjob 2` <br> `debugjob -g 8`| GPU        | 2               | 192                 | 8              | 2x755GiB | 15 minutes     |
+| Command                                   | Subcluster | Number of nodes | Number of CPU cores | Number of GPUs | Memory   | Walltime limit |
+| :---------------------------------------- | :--------- | :-------------- | :------------------ | :------------- | :------- | :------------- |
+| `debugjob`                                | CPU        | 1               | 192                 | 0              | 755GiB   | 60 minutes     |
+| `debugjob 2`                              | CPU        | 2               | 384                 | 0              | 2x755GiB | 30 minutes     |
+| `debugjob -g 1`<br/>*(same as `debugjob`)*| GPU        | 1/4             | 24                  | 1              | 188GiB   | 60 minutes     |
+| `debugjob -g 4`<br/>*(same as `debugjob 1`)* | GPU        | 1               | 96                  | 4              | 755GiB   | 30 minutes     |
+| `debugjob -g 8`<br/>*(same as `debugjob 2`)* | GPU        | 2               | 192                 | 8              | 2x755GiB | 15 minutes     |
 
-    The shell environment in a `debugjob` will be similar to the environment you get when you have just logged in: only standard modules loaded, no internet access, no write access to the home and project file systems, and no job submissions. By the way, if you want the session to inherit the modules that you had loaded before issuing the `debugjob` command, you can add " `--export=ALL`" as the first option to `debugjob`.
+    Note that `debugjob 1 -g 4` as a single command is **not** valid: `-g` is only consumed by the wrapper when it is the first argument, and `salloc`'s short GPU option is `-G`, not `-g`. Either alternative alone works.
+
+    The shell environment in a debugjob will be similar to the environment you get when you have just logged in: only standard modules loaded, no internet access, no write access to the home and project file systems, and no job submissions. By the way, if you want the session to inherit the modules that you had loaded before issuing the `debugjob` command, you can add "`--export=ALL`" as the first option to debugjob.
 
 *   If your test job requires more time than allowed by `debugjob`, you can request an interactive session from the regular queue using `salloc`. For CPU test jobs, the command would be as follows:
 
     ```bash
-    $ salloc --export=NONE --nodes=N --time=M:00:00 [--ngpus-per-node=G] [--x11]
+    salloc --export=NONE --nodes=N --time=M:00:00 [--ngpus-per-node=G] [--x11]
     ```
 
     where
-    *   `N` is the number of nodes
-    *   `M` is the number of hours the job should run
-    *   `G` is the number of GPUs per node (when applicable).
+    *   *N* is the number of nodes
+    *   *M* is the number of hours the job should run
+    *   *G* is the number of GPUs per node (when applicable).
     *   `--x11` is required for graphical applications (e.g., when using [ARM DDT](../software/arm_software.md)), but otherwise optional.
 
-    !!! note "Note"
-        Jobs submitted with `salloc` may take longer to start than with `debugjob` and count towards your allocation.
+!!! note
+    Jobs submitted with `salloc` may take longer to start than with debugjob and count towards your allocation.
 
-## Submitting jobs to the scheduler
+# Submitting jobs to the scheduler
 
 Once you have compiled and tested your code or workflow on the Trillium login nodes and confirmed that it behaves correctly, you are ready to submit jobs to the cluster. These jobs will run on Trillium's compute nodes, and their execution is managed by the scheduler.
 
@@ -360,86 +358,86 @@ Trillium uses SLURM as its job scheduler. More advanced details of how to intera
 To submit a job, use the `sbatch` command on a login node:
 
 ```bash
-$ sbatch jobscript.sh
+sbatch jobscript.sh
 ```
 
 CPU compute jobs need to be submitted from the CPU login nodes, while GPU compute nodes must be submitted from the GPU login node. In both cases, the command is the same, but the options inside the jobscript will have to be different (see below).
 
 The `sbatch` command places your job into the queue. The job script should contain lines starting with `#SBATCH` that specify the resources that this script will need (the most common options will be given below). SLURM will begin execution of this script on compute nodes when your job is at the top of the priority queue and these resources are available.
 
-The priority of a job in the queue depends on requested resources, time spent in the queue, recent past usage, as well as on the SLURM account under which the job was submitted. SLURM accounts correspond to [Resource Allocation Projects](../getting-started/frequently_asked_questions_about_the_ccdb.md#resource-allocation-projects-rap), or RAPs:
+The priority of a job in the queue depends on requested resources, time spent in the queue, recent past usage, as well as on the SLURM account under which the job was submitted. SLURM accounts correspond to [Resource Allocation Projects](../getting-started/frequently_asked_questions_about_the_ccdb.md#resource_allocation_projects_rap), or RAPs:
 *   Each PI has at least one RAP, the RAS or default RAP. Users sponsored by that PI have access to the corresponding SLURM account, whose name starts with `def-`.
 *   PIs that have a RAC allocation have an additional RAC RAP, to which they can add users. The names of corresponding SLURM accounts typically start with `rrg-` or `rpp-`. Note that RACs are bound to a system, e.g. a RAC for Nibi cannot be used on Trillium.
 
-### Trillium specific restrictions
+## Trillium specific restrictions
 
 Because Trillium is designed as a system for large parallel jobs, there are some differences with the General Purpose clusters [Fir](../software/fir.md), [Nibi](nibi.md), [Narval](narval.md), and [Rorqual](rorqual.md), which we will now discuss.
 
-#### Job output must be written to the scratch file system
+### Job output must be written to the scratch file system
 
 The scratch file system is a fast parallel file system that you should use for writing out data during jobs. This is enforced by having the home and project directories only available for reading on the compute nodes.
 
 In addition to making sure your application writes to scratch, in most cases, you should also submit your jobs from your `$SCRATCH` directory (i.e. not `$HOME` or `$PROJECT`). The default location for the output files of SLURM are in the directory from which you submit, so if that is not in scratch, the output files would not be written.
 
-#### Default scheduler account
+### Default scheduler account
 
 Jobs will run under your group's RAC allocation, or if one is not available, under a RAS allocation. You can control this explicitly by specifying the account with the `--account=ACCOUNT_NAME` option in your job script or submission command. For users with multiple allocations, specifying the account name is highly recommended.
 
-#### No job submission from jobs
+### No job submission from jobs
 
 Jobs cannot be submitted from compute nodes (nor datamover nodes). This prevents accidentally spawning many jobs, overloading the scheduler, and overloading the backup process.
 
-#### Whole node or whole GPU scheduling
+### Whole node or whole GPU scheduling
 
-It is not possible to request a certain number of core on Trillium. On the CPU subcluster, all jobs must use full nodes. That means the minimum size of a CPU job has 192 cores are its disposal which you must use effectively. If you are running serial or low-core-count jobs you must still use all 192 cores on the node by bundling multiple independent tasks in one job script. For examples, see [GNU Parallel](../running-jobs/gnu_parallel.md) and [this section of the META-Farm advanced page](../running-jobs/meta-farm__advanced_features_and_troubleshooting.md#whole-node-mode).
+It is not possible to request a certain number of core on Trillium. On the CPU subcluster, all jobs must use full nodes. That means the minimum size of a CPU job has 192 cores at its disposal which you must use effectively. If you are running serial or low-core-count jobs you must still use all 192 cores on the node by bundling multiple independent tasks in one job script. For examples, see [GNU Parallel](../running-jobs/gnu_parallel.md) and [this section of the META-Farm advanced page](../running-jobs/meta-farm__advanced_features_and_troubleshooting.md#whole_node_mode).
 
 If your job underutilizes the cores, our support team may reach out to assist you in optimizing your workflow, or you can [contact us](mailto:trillium@tech.alliancecan.ca) to get assistance.
 
 On the GPU subcluster, each node contains 4 GPUs. The scheduler allows you to request either a whole number of nodes, or a single GPU. The latter amounts to a quarter node, with 24 cores and about 188GiB of RAM. It is important to use the GPU efficiently. Trillium does not support MIG as on the other clusters (MIG allows you to schedule a fraction of a GPU), but you can use [Hyper-Q / MPS](../software/hyper-q___mps.md) within your jobs.
 
-#### Memory requests are ignored
+### Memory requests are ignored
 
-Memory requests are ignored. Your CPU jobs always receive `N × 768GB` of RAM, where `N` is the number of nodes and 768GB is the amount of memory on each node. Your GPU full-node jobs get the same amount of memory, while single-GPU jobs get 1/4 of the memory, i.e., 188GiB.
+Memory requests are ignored. Your CPU jobs always receive `N × 768 GB` of RAM, where `N` is the number of nodes and 768 GB is the amount of memory on each node. Your GPU full-node jobs get the same amount of memory, while single-GPU jobs get 1/4 of the memory, i.e., 188 GiB.
 
-### Common options for job script
+## Common options for job script
 
 The following options are commonly used:
 
-| option               | short option | meaning                                    | notes                                                                  |
-| :------------------- | :----------- | :----------------------------------------- | :--------------------------------------------------------------------- |
-| `--nodes`            | `-N`         | number of nodes                            | Recommended to always include this                                     |
-| `--ntasks-per-node`  |              | number of tasks for srun/mpirun to launch per node | Prefer this over `--ntasks`                                            |
-| `--ntasks`           | `-n`         | number of tasks for srun/mpirun to launch |                                                                        |
-| `--cpus-per-task`    | `-c`         | number of cores per task;                  | Typically for (OpenMP) threads                                         |
-| `--time`             | `-t`         | duration of the job                        |                                                                        |
-| `--job-name`         | `-J`         | specify a name for the job                 |                                                                        |
-| `--output`           | `-o`         | file to redirect standard output to        | Can be a pattern using e.g. `%j` for the jobid.                        |
-| `--mail-type`        |              | when to send email (e.g. BEGIN, END, FAIL, ALL) |                                                                        |
-| `--gpus-per-node`    |              | number of gpus to use on each node         | Either 1 or 4 is allowed on the GPU subcluster                         |
-| `--partition`        | `-p`         | partition to submit to                     | See below for available partitions                                     |
-| `--account`          | `-A`         | slurm account to use                       | For many users, this is automatic on Trillium                          |
-| `--mem`              |              | amount of memory requested                 | Ignored on Trillium, you get all the memory                            |
+| option           | short option | meaning                                    | notes                                                        |
+| :--------------- | :----------- | :----------------------------------------- | :----------------------------------------------------------- |
+| `--nodes`        | `-N`         | number of nodes                            | Recommended to always include this                           |
+| `--ntasks-per-node` |              | number of tasks for `srun`/`mpirun` to launch per node | Prefer this over `--ntasks`                                  |
+| `--ntasks`       | `-n`         | number of tasks for `srun`/`mpirun` to launch |                                                              |
+| `--cpus-per-task`| `-c`         | number of cores per task;                  | Typically for (OpenMP) threads                               |
+| `--time`         | `-t`         | duration of the job                        |                                                              |
+| `--job-name`     | `-J`         | specify a name for the job                 |                                                              |
+| `--output`       | `-o`         | file to redirect standard output to        | Can be a pattern using e.g. %j for the jobid.                |
+| `--mail-type`    |              | when to send email (e.g. BEGIN, END, FAIL, ALL) |                                                              |
+| `--gpus-per-node`|              | number of gpus to use on each node         | Either 1 or 4 is allowed on the GPU subcluster               |
+| `--partition`    | `-p`         | partition to submit to                     | See below for available partitions                           |
+| `--account`      | `-A`         | slurm account to use                       | For many users, this is automatic on Trillium                |
+| `--mem`          |              | amount of memory requested                 | Ignored on Trillium, you get all the memory                  |
 
 These options should be put in separate comment lines at the top of the job script (but after `#!/bin/bash`), prefixed with `#SBATCH`. They can also be used as command line options for `salloc`. Some examples of job scripts are given below.
 
-More options and details can be found on the [Slurm page](../running-jobs/running_jobs.md) and in the [SLURM documentation](https://slurm.schedmd.com/sbatch.html).
+More options and details can be found on the [Running jobs](../running-jobs/running_jobs.md) page and in the [SLURM documentation](https://slurm.schedmd.com/sbatch.html).
 
-### Submitting jobs on the CPU subcluster
+## Submitting jobs on the CPU subcluster
 
-#### Partitions and limits
+### Partitions and limits
 
 There are limits to the size and duration of your jobs, the number of jobs you can run, and the number of jobs you can have queued. It matters whether a user is part of a group with a RAC allocation (e.g. an RRG or RPP) or not. It also matters in which "partition" the job runs. "Partitions" are SLURM-speak for use cases. You specify the partition with the `-p` parameter to `sbatch` or `salloc`, but if you do not specify one, your job will run in the `compute` partition, which is the most common case.
 
-| Usage                    | Partition | Limit on Running jobs | Limit on Submitted jobs (incl. running) | Min. size of jobs       | Max. size of jobs                                                              | Min. walltime | Max. walltime |
-| :----------------------- | :-------- | :-------------------- | :-------------------------------------- | :---------------------- | :----------------------------------------------------------------------------- | :------------ | :------------ |
-| Compute jobs             | `compute` | 150                   | 500                                     | 1 node (192 cores)      | default: 10 nodes (1920 cores) <br> with allocation: 128 nodes (24576 cores) [^3]| 15 minutes    | 24 hours      |
-| Testing or troubleshooting | `debug`   | 1                     | 1                                       | 1 node (192 cores)      | 2 nodes (384 cores)                                                            | N/A           | 1 hour        |
+| Usage                      | Partition | Limit on Running jobs | Limit on Submitted jobs (incl. running) | Min. size of jobs       | Max. size of jobs                                     | Min. walltime | Max. walltime |
+| :------------------------- | :-------- | :-------------------- | :-------------------------------------- | :---------------------- | :---------------------------------------------------- | :------------ | :------------ |
+| Compute jobs               | `compute`   | 150                   | 500                                     | 1 node (192 cores)      | default: 10 nodes (1920 cores)<br/>with allocation: 128 nodes (24576 cores)\* | 15 minutes    | 24 hours      |
+| Testing or troubleshooting | `debug`     | 1                     | 1                                       | 1 node (192 cores)      | 2 nodes (384 cores)                                   | N/A           | 1 hour        |
 
-[^3]: This is a safe-guard; if your rrg involves running larger jobs, let us know.
+<small>\* This is a safe-guard, if your rrg involves running larger jobs, let us know.</small>
 
 Even if you respect these limits, your jobs will still have to wait in the queue. The waiting time depends on many factors such as your group's allocation amount, how much allocation has been used in the recent past, the number of requested nodes and walltime, and how many other jobs are waiting in the queue.
 
-#### Example: MPI job
+### Example: MPI job
 
 ```bash
 #!/bin/bash
@@ -464,22 +462,20 @@ mpirun ./mpi_example
 Submit this script from a CPU login node while in your `$SCRATCH` directory with the command:
 
 ```bash
-$ sbatch mpi_job.sh
+sbatch mpi_job.sh
 ```
 
-*   First line indicates that this is a bash script.
+*   First line indicates that this is a Bash script.
 *   Lines starting with `#SBATCH` go to SLURM.
 *   `sbatch` reads these lines as a job request (which it gives the name `mpi_job`).
 *   In this case, SLURM looks for 2 nodes each running 192 tasks, for 1 hour.
 *   Once it finds such nodes, it runs the script, which does the following:
     *   Change to the submission directory;
     *   Loads modules;
-    *   Preloads a library tuning MPI-IO for the VAST file system; change this to source /scinet/vast/etc/vastpreload-intelmpi.bash if using IntelMPI instead of OpenMPI.
-    !!! note "Note"
-        `mpirun` must be used for the VAST preload library to take effect, it does not work with `srun`.
+    *   Preloads a library tuning MPI-IO for the VAST file system; change this to `source /scinet/vast/etc/vastpreload-intelmpi.bash` if using IntelMPI instead of OpenMPI. **Note: `mpirun` must be used for the VAST preload library to take effect, it does not work with `srun`.**
     *   Runs the `mpi_example` application (SLURM will inform `mpirun` or `srun` how many processes to run).
 
-#### Example: OpenMP job
+### Example: OpenMP job
 
 ```bash
 #!/bin/bash
@@ -505,7 +501,7 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 Submit this script from a CPU login node while in your `$SCRATCH` directory with the command:
 
 ```bash
-$ sbatch openmp_job.sh
+sbatch openmp_job.sh
 ```
 
 *   First line indicates that this is a Bash script.
@@ -518,7 +514,7 @@ $ sbatch openmp_job.sh
     *   Sets `OMP_NUM_THREADS` based on SLURM’s CPU allocation;
     *   Runs the `openmp_example` application.
 
-#### Example: hybrid MPI/OpenMP job
+### Example: hybrid MPI/OpenMP job
 
 ```bash
 #!/bin/bash
@@ -541,7 +537,7 @@ export OMP_PLACES=cores
 export OMP_PROC_BIND=true
 
 export CORES_PER_L3CACHE=8
-export RANKS_PER_L3CACHE=$(( $CORES_PER_L3CACHE / $OMP_NUM_THREADS ))  # this works up to 8 threads
+export RANKS_PER_L3CACHE=$(( $CORES_PER_L3CACHE / $OMP_NUM_THREADS ))  # this works up to 8 threads 
 
 source /scinet/vast/etc/vastpreload-openmpi.bash # important if doing MPI-IO
 
@@ -551,25 +547,23 @@ mpirun --bind-to core --map-by ppr:$RANKS_PER_L3CACHE:l3cache:pe=$OMP_NUM_THREAD
 Submit this script from a CPU login node while in your `$SCRATCH` directory with the command:
 
 ```bash
-$ sbatch hybrid_job.sh
+sbatch hybrid_job.sh
 ```
 
-*   First line indicates that this is a bash script.
+*   First line indicates that this is a Bash script.
 *   Lines starting with `#SBATCH` go to SLURM.
 *   `sbatch` reads these lines as a job request (which it gives the name `hybrid_job`).
 *   In this case, SLURM looks for 2 nodes each running 48 tasks, each with 4 threads for 1 hour.
 *   Once it finds such a node, it runs the script:
     *   Change to the submission directory;
     *   Loads modules;
-    *   Preloads a library tuning MPI-IO for the VAST file system; change this to source /scinet/vast/etc/vastpreload-intelmpi.bash if using IntelMPI instead of OpenMPI.
-    !!! note "Note"
-        `mpirun` must be used for the VAST preload library to take effect, it does not work with `srun`.
+    *   Preloads a library tuning MPI-IO for the VAST file system; change this to `source /scinet/vast/etc/vastpreload-intelmpi.bash` if using IntelMPI instead of OpenMPI. **Note: `mpirun` must be used for the VAST preload library to take effect, it does not work with `srun`.**
     *   Runs the `hybrid_example` application. While SLURM will inform `mpirun` how many processes to run, it needs help to spread the processes and threads evenly over the cores. The `--map-by` option solves this.
-        (for more than 8 and at most 24 threads per process, change `l3cache` to `numa` and for more than 24, change it to `socket`).
+        (for more than 8 and at most 24 threads per process, change 'l3cache' to 'numa' and for more than 24, change it to 'socket').
 
-### Submitting jobs for the GPU subcluster
+## Submitting jobs for the GPU subcluster
 
-#### Partitions and limits
+### Partitions and limits
 
 As with the CPU subcluster, on the GPU subcluster, there are limits to the size and duration of your jobs, the number of jobs you can run, and the number of jobs you can have queued, and whether a user is part of a group with a RAC allocation or not. There are more partitions for this subcluster than for the CPU subcluster to support scheduling by GPU instead of by node (each node has 4 GPUs).
 
@@ -578,16 +572,16 @@ On Trillium, you are only allowed to request exactly 1 GPU or a multiple of 4 GP
 *   For single-GPU jobs, use `--gpus-per-node=1`.
 *   For whole-node GPU job, use `--gpus-per-node=4`.
 
-| Usage          | Partition | Limit on Running jobs | Limit on Submitted jobs (incl. running) | Min. size of jobs         | Max. size of jobs                                                               | Min. walltime | Max. walltime                   |
-| :------------- | :-------- | :-------------------- | :-------------------------------------- | :------------------------ | :------------------------------------------------------------------------------ | :------------ | :------------------------------ |
-| GPU compute jobs | `compute`[^4]| 150                   | 500                                     | 1/4 node (24 cores / 1GPU) | default: 5 nodes (480 cores/20 GPUs) <br> with allocation: 25 nodes (2400 cores/100 GPUs) | 15 minutes    | 24 hours                        |
-| Testing GPU jobs | `debug`   | 1                     | 1                                       | 1/4 node (24 cores / 1 GPU) | 2 nodes (192 cores/ 8 GPUs)                                                     | N/A           | 2 hours (1 GPU) - 30 minutes (8 GPUs) |
+| Usage              | Partition | Limit on Running jobs | Limit on Submitted jobs (incl. running) | Min. size of jobs            | Max. size of jobs                                       | Min. walltime | Max. walltime                  |
+| :----------------- | :-------- | :-------------------- | :-------------------------------------- | :--------------------------- | :------------------------------------------------------ | :------------ | :----------------------------- |
+| GPU compute jobs   | compute [^1] | 150                   | 500                                     | 1/4 node (24 cores / 1GPU)   | default: 5 nodes (480 cores/20 GPUs)<br/>with allocation: 25 nodes (2400 cores/100 GPUs) | 15 minutes    | 24 hours                       |
+| Testing GPU jobs   | debug     | 1                     | 1                                       | 1/4 node (24 cores / 1 GPU)  | 2 nodes (192 cores/ 8 GPUs)                             | N/A           | 2 hours (1 GPU) - 30 minutes (8 GPUs) |
 
-[^4]: Do not specify this partition explicitly; you must allow the scheduler to select the appropriate partition for your job.
+[^1]: Do not specify this partition explicitly; you must allow the scheduler to select the appropriate partition for your job.
 
 Even if you respect these limits, your jobs will still have to wait in the queue. The waiting time depends on many factors such as your group's allocation amount, how much allocation has been used in the recent past, the number of requested nodes and walltime, and how many other jobs are waiting in the queue.
 
-#### Example: Single-GPU Job
+### Example: Single-GPU Job
 
 ```bash
 #!/bin/bash
@@ -612,7 +606,7 @@ nvidia-smi
 python my_script.py
 ```
 
-#### Example: Whole-Node (4 GPUs) Job
+### Example: Whole-Node (4 GPUs) Job
 
 ```bash
 #!/bin/bash
@@ -633,7 +627,7 @@ source ~/myenv/bin/activate
 srun python my_distributed_script.py
 ```
 
-#### Example: Multi-Node GPU Job
+### Example: Multi-Node GPU Job
 
 ```bash
 #!/bin/bash
@@ -658,19 +652,18 @@ source ~/myenv/bin/activate
 srun python train_distributed.py
 ```
 
-#### Best Practices for GPU Jobs
+### Best Practices for GPU Jobs
 
-!!! tip "Best Practices for GPU Jobs"
-    *   Do not use `--mem` — memory is fixed per GPU (192 GB) or per node (768 GB).
-    *   Always specify node count, and `--gpus-per-node=4` for whole-node or multi-node jobs.
-    *   Load only the modules you need — see [Using modules](../programming/modules.md).
-    *   Be explicit with software versions for reproducibility (e.g., `cuda/12.6` rather than just `cuda`).
-    *   Test on a single GPU before scaling to multiple GPUs or nodes.
-    *   Monitor usage with `nvidia-smi` to ensure GPUs are fully utilized.
+*   Do not use `--mem` — memory is fixed per GPU (192 GB) or per node (768 GB).
+*   Always specify node count, and `--gpus-per-node=4` for whole-node or multi-node jobs.
+*   Load only the modules you need — see [Using modules](../programming/modules.md).
+*   Be explicit with software versions for reproducibility (e.g., `cuda/12.6` rather than just `cuda`).
+*   Test on a single GPU before scaling to multiple GPUs or nodes.
+*   Monitor usage with `nvidia-smi` to ensure GPUs are fully utilized.
 
-## Monitoring
+# Monitoring
 
-### Monitoring the queue
+## Monitoring the queue
 
 Once your job is submitted to the queue, you can monitor its status and performance using the following SLURM commands:
 
@@ -679,18 +672,18 @@ Once your job is submitted to the queue, you can monitor its status and performa
 *   `squeue --start -j JOBID` gives a rough estimate of when a pending job is expected to start. Note that this estimate is often inaccurate and can change depending on system load and priorities.
 *   `scancel JOBID` cancels a job you submitted.
 *   `jobperf JOBID` gives a live snapshot of the CPU and memory usage of your job while it is running.
-*   While your job is running, you can ssh into the node or nodes it has been allocated and run commands such as `top` or `free` to inspect memory and CPU use directly. The node names are listed by `squeue -j JOBID` or `scontrol show job JOBID`.
+*   While your job is running, you can `ssh` into the node or nodes it has been allocated and run commands such as `top` or `free` to inspect memory and CPU use directly. The node names are listed by `squeue -j JOBID` or `scontrol show job JOBID`.
 *   `sacct` shows information about your past jobs, including start time, run time, node usage, and exit status.
 
 More details on monitoring jobs can be found on the [Slurm page](../running-jobs/running_jobs.md).
 
-### Monitoring running and past jobs
+## Monitoring running and past jobs
 
 Note that after your job has finished, it will be removed from the queue, so SLURM commands that query the queue like `squeue` and `sacct` will not find your job anymore.
 
 Your past jobs and their resource usage can be inspected through the [my.SciNet](https://my.scinet.utoronto.ca) portal. This portal saves information about all jobs, including performance data collected every two minutes while the job was running.
 
-## Quick Reference for Common Commands
+# Quick Reference for Common Commands
 
 | Command                     | Description                                            |
 | :-------------------------- | :----------------------------------------------------- |

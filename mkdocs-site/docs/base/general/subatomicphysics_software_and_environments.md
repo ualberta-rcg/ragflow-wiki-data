@@ -4,36 +4,36 @@ slug: "subatomicphysics_software_and_environments"
 lang: "base"
 
 source_wiki_title: "SubatomicPhysics/Software and Environments"
-source_hash: "5e3595c2d7667bcd8e3db0cb0dcac4f2"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:18:33.402582+00:00"
+source_hash: "a5f80362a08592df1208aed24d87a81d"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:51:22.570291+00:00"
 
 tags:
   - subatomicphysics
 
 keywords:
-  - "LCG view"
   - "ATLAS Containers"
-  - "DUCC"
-  - "SIF/Singularity images"
   - "Lmod modules"
-  - "SLURM batch scripts"
-  - "Apptainer"
   - "StdEnv"
+  - "Slurm batch scripts"
+  - "DUCC"
+  - "CVMFS"
+  - "Python wheels"
+  - "Apptainer"
+  - "SIF/Singularity images"
   - "container images"
   - "WLCG Unpacked Repository"
-  - "CVMFS"
 
 questions:
-  - "How can users avoid library conflicts when running HEP frameworks within the standard Alliance software environment?"
-  - "What are the recommended ways to load pre‑installed modules, Python wheels, and access CVMFS repositories on Alliance clusters?"
-  - "Why is using Apptainer containers advised for complex workflows, and how should an LCG view be sourced to match the target operating system?"
-  - "Where are ATLAS container images located and what are the two types of images they provide?"
-  - "What are the two ways to invoke an ATLAS container—directly from CVMFS or by pulling a .sif image to a project or $SLURM_TMPDIR directory?"
-  - "Which additional features, such as filesystem binding, GPU passthrough, and Apptainer usage in Slurm batch scripts, are covered in the related guide?"
-  - "What command is used to execute containers on the Rorqual system?"
-  - "Which CVMFS repository provides ready‑to‑use container images for HEP workflows, and how are the images organized within it?"
-  - "How does DUCC (Docker Unpacked CVMFS) facilitate the automatic publishing of container images into the WLCG Unpacked Repository?"
+  - "How can users avoid library conflicts when using HEP frameworks on Alliance clusters?"
+  - "What steps are required to set up an LCG view for lightweight analysis or compilation on Alliance compute nodes?"
+  - "What is the recommended approach for running complex subatomic‑physics workflows that need specific OS libraries, and where can ready‑to‑use Apptainer container images be found?"
+  - "Where are ATLAS container images located and what formats (packed SIF vs. unpacked filesystem) are available?"
+  - "How can you execute an interactive shell inside an unpacked EL9 container using CVMFS and Apptainer?"
+  - "Where can you find detailed instructions for binding filesystems, GPU passthrough, and running Apptainer within Slurm batch scripts?"
+  - "What command is used to execute containers in this environment?"
+  - "Which CVMFS repository supplies ready‑to‑use container images for HEP workflows, and what is its directory path?"
+  - "How does DUCC (Docker Unpacked CVMFS) publish container images from registries into the unpacked structure for Apptainer?"
 
 status:
   downloaded: true
@@ -43,6 +43,10 @@ status:
   ragflow_synced: true
   qa_generated: false
 ---
+
+# Software and Environments
+
+[Subatomic Physics](../software/chemistry/subatomicphysics.md)
 
 ## Overview
 
@@ -67,14 +71,15 @@ Many subatomic physics collaborations distribute software releases, compilers, a
 *   `/cvmfs/belle.cern.ch`
 *   `/cvmfs/unpacked.cern.ch` (Unpacked container images)
 *   `/cvmfs/oasis.opensciencegrid.org`
+*   `/cvmfs/singularity.opensciencegrid.org`
 
 ### Setting up an LCG View
 
 For lightweight analysis or compilation using the CERN LCG software stack (which includes ROOT, Geant4, Python, and compilers), you can source an LCG view directly from `sft.cern.ch`. To avoid conflicts with the default Alliance environment, run inside a clean container matching the target OS (e.g., AlmaLinux 9 / EL9):
 
 ```bash
-# Example: Sourcing a modern LCG release for Enterprise Linux 9 (el9)
-source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-el9-gcc13-opt/setup.sh
+# Use this to see the releases available and for prompts on what to set up
+.  /cvmfs/sft.cern.ch/lcg/views/setupViews.sh
 ```
 
 !!! note
@@ -82,7 +87,7 @@ source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-el9-gcc13-opt/setup.sh
 
 ### Requesting Additional CVMFS Repositories
 
-If your collaboration requires a CVMFS repository (from CERN, OSG, or an experiment stratum-1) that is not currently mounted on a specific cluster, please submit a support ticket with `[SPNT]` in the subject line and provide the repository name and configuration details.
+If your collaboration requires a CVMFS repository (from CERN, OSG, or an experiment stratum-1) that is not currently mounted on a specific cluster, please [submit a ticket by email](../support/technical_support.md) with `[SPNT]` in the subject line and provide the repository name and configuration details.
 
 ## Running in Containers (Apptainer)
 

@@ -4,63 +4,67 @@ slug: "nextflow"
 lang: "fr"
 
 source_wiki_title: "Nextflow/fr"
-source_hash: "cda509f26684124034d4a73821f03b1c"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:00:16.651692+00:00"
+source_hash: "89a3156d09bb3f74afe91e944877ebfc"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:39:08.160864+00:00"
 
 tags:
   - software
 
 keywords:
-  - "nextflow run"
-  - "pipeline"
-  - "nf-core-rnaseq_3.21.0"
-  - "Nextflow"
-  - "ordonnanceur Slurm"
-  - "Apptainer"
-  - "grappe"
-  - "variable d'environnement NXF_OPTS"
-  - "compte Slurm"
-  - "chemins --input --output"
-  - "~/.nextflow/config"
-  - "script de tâche"
-  - "nextflow.config"
-  - "pipeline rnaseq"
-  - "pipelines nf-core"
-  - "fichiers de séquences"
-  - "chemin de la cache Apptainer"
-  - "nf-core"
-  - "NXF_SINGULARITY_CACHEDIR"
-  - "grappe Alliance Canada"
-  - "module purge"
-  - "feuille d'échantillons"
-  - "nœud de connexion"
-  - "configuration SLURM"
+  - "feuilles rnaseq"
+  - "fichier de configuration"
+  - "OutOfMemoryError"
   - "pipeline NFCORE_PL"
-  - "erreur OutOfMemoryError"
+  - "grappes"
+  - "nextflow.config"
+  - "vos propres données"
+  - "installer nf-core"
+  - "nœud de connexion"
+  - "Nextflow"
+  - "nf-core-rnaseq_3.21.0/3_21_0"
+  - "variable d'environnement SLURM_ACCOUNT"
+  - "nextflow run"
+  - "Apptainer"
+  - "sample sheet"
+  - "rnaseq"
+  - "SLURM_ACCOUNT"
+  - "nf-core"
+  - "script de tâche"
+  - "nextflow"
+  - "répertoire ~/scratch/nf-test"
+  - "fichiers de séquences"
+  - "module purge"
+  - "pipeline rnaseq"
+  - "documentation"
+  - "$NXF_SINGULARITY_CACHEDIR"
+  - "CACHEDIR"
+  - "numéro de version X_X_X"
+  - "NXF_SINGULARITY_CACHEDIR"
+  - "SIGBUS"
 
 questions:
-  - "Quels sont les étapes à suivre pour préparer et placer le fichier de configuration Nextflow dans ~/.nextflow/config et configurer les variables d’environnement nécessaires ?"
-  - "Comment installer le logiciel nf‑core sur un nœud de connexion et télécharger les pipelines (par ex. nf‑core/rnaseq) ainsi que leurs images de conteneur ?"
-  - "Quelles sont les recommandations et limitations spécifiques à l’exécution de pipelines nf‑core sur le cluster Trillium comparé aux autres grappes (Fir, Narval, Nibi, Rorqual) ?"
-  - "Pourquoi faut‑il télécharger les pipelines nf‑core sur un nœud de connexion plutôt que directement sur les nœuds de calcul ?"
-  - "Quelle commande doit‑on exécuter sur le nœud de connexion pour installer nf‑core ?"
-  - "À quoi sert l’instruction « module purge » dans le processus d’installation de nf‑core ?"
-  - "Quels modules faut‑il charger avant d’installer nf‑core et quelles erreurs cela évite‑t‑il ?"
-  - "Comment définir et utiliser la variable $NXF_SINGULARITY_CACHEDIR pour stocker les images de conteneur, et pourquoi le répertoire doit‑il être situé dans /project plutôt que dans $HOME ?"
-  - "Quelle commande doit‑on exécuter pour télécharger le pipeline rnaseq et ses images de conteneur, et quelle réponse fournir à l’invite « Include the nf‑core's default institutional configuration files into the download? » ?"
-  - "Quels fichiers de séquences doivent être téléchargés et dans quel répertoire les placer pour l’exemple rnaseq ?"
-  - "Comment doit être formaté le fichier `samplesheet.csv` et quelles colonnes sont requises pour chaque échantillon ?"
-  - "Quels éléments du script de tâche Slurm doivent être personnalisés (pipeline, version, cache Apptainer, compte, chemins d’entrée et de sortie) pour lancer le pipeline nf‑core correctement ?"
-  - "Pourquoi le nom du répertoire « nf-core-rnaseq_3.21.0/3_21_0 » doit‑il être inclus lors de l’appel de « nextflow run » dans le script de la tâche ?"
-  - "Quels fichiers de configuration Nextflow sont pris en compte au lancement du pipeline et où se trouvent‑ils ?"
-  - "Comment le fichier « nextflow.config » présent dans le répertoire de travail influence‑t‑il l’exécution du flux ?"
-  - "Quels sont les paramètres SLURM et les modules à charger dans le script `nextflow_test.sh` avant de le soumettre avec `sbatch` ?"
-  - "Comment surveiller l’avancement du pipeline Nextflow et vérifier les tâches dans la file d’attente Slurm ?"
-  - "Quels sont les problèmes connus liés à la mémoire Java et aux erreurs SIGBUS, et quelles variables d’environnement permettent de les contourner ?"
-  - "Quelles sont les variables à adapter dans le script de tâche pour spécifier le pipeline et ses versions (NFCORE_PL, PL_VERSION, FD_VERSION) ?"
-  - "Comment définir le répertoire de cache Apptainer dans le script en utilisant la variable NXF_SINGULARITY_CACHEDIR ?"
-  - "De quelle manière le compte Slurm (SLURM_ACCOUNT) ainsi que les chemins d’entrée et de sortie (--input, --output) doivent‑ils être renseignés dans le script ?"
+  - "Comment préparer et placer le fichier de configuration Nextflow spécifique aux clusters de l’Alliance Canada ?"
+  - "Quelle est la marche à suivre pour installer nf‑core sur un nœud de connexion avant d’exécuter les pipelines ?"
+  - "Pourquoi les pipelines nf‑core génériques ne doivent pas être exécutés sur le cluster Trillium, sauf s’ils sont spécifiquement conçus pour celui‑ci ?"
+  - "Pourquoi est‑il nécessaire de télécharger les pipelines nf‑core sur un nœud de connexion plutôt que sur les nœuds de calcul ?"
+  - "Quelle commande doit‑on exécuter sur le nœud de connexion pour installer nf‑core selon l’étape 2 ?"
+  - "Quel rôle joue la commande « module purge » dans le processus d’installation de nf‑core ?"
+  - "Quels modules faut‑il charger avant d’installer nf‑core et quelle est l’importance du module rust dans ce processus ?"
+  - "Comment définir et utiliser le répertoire $NXF_SINGULARITY_CACHEDIR pour stocker les images de conteneur, et pourquoi ne doit‑il pas être placé dans le répertoire personnel $HOME ?"
+  - "Quelle commande doit‑on exécuter pour télécharger le pipeline rnaseq et ses images de conteneur, et quelles variables d’environnement (par ex. NFCORE_PL, PL_VERSION, NXF_SYNTAX_PARSER) doivent être configurées au préalable ?"
+  - "Quels fichiers de configuration Nextflow sont pris en compte au lancement du pipeline et où sont‑ils situés ?"
+  - "Comment télécharger les fichiers de séquences et créer la feuille d’échantillons requise pour le pipeline rnaseq ?"
+  - "Quel contenu doit comporter le script de tâche à adapter pour exécuter le pipeline sur le système Fir, notamment les variables du pipeline et de sa version ?"
+  - "Dans quel répertoire les fichiers de pipelines sont‑ils placés selon le texte ?"
+  - "Comment le nom du répertoire intègre‑t‑il le numéro de version du pipeline ?"
+  - "Pourquoi le nom complet du répertoire (ex. `nf-core-rnaseq_3.21.0/3_21_0`) doit‑il être indiqué lors de l’appel à `nextflow run` ?"
+  - "Quels variables d'environnement doivent être définies dans le script pour spécifier le répertoire de cache Apptainer et le compte Slurm ?"
+  - "Comment soumettre le script nextflow_test.sh à Slurm et suivre l’avancement du pipeline ?"
+  - "Quels problèmes connus (erreur « unable to create native thread » et SIGBUS) sont signalés et quelles solutions sont recommandées ?"
+  - "Où pouvez‑vous trouver la documentation détaillée de l’exemple et des feuilles <code>rnaseq</code> ?"
+  - "Quelle est la fonction de l’étape 5 intitulée « Créer un script de tâche » dans le processus décrit ?"
+  - "Quels éléments doivent être adaptés dans le script fourni pour Fir afin d’utiliser le pipeline (<code>NFCORE_PL</code>) et ses versions (<code>PL_VERSION, FD_VERSION</code>) ?"
 
 status:
   downloaded: true
@@ -71,7 +75,7 @@ status:
   qa_generated: false
 ---
 
-Nextflow est un logiciel permettant d'exécuter des flux de travail scientifiques reproductibles. Le terme *Nextflow* est utilisé pour décrire à la fois le langage spécifique à un domaine (LSD) dans lequel les pipelines sont écrits et le logiciel utilisé pour interpréter ces flux de travail.
+[Nextflow](https://www.nextflow.io) est un logiciel permettant d'exécuter des flux de travail scientifiques reproductibles. Le terme *Nextflow* est utilisé pour décrire à la fois le langage spécifique au domaine (DSL) dans lequel les pipelines sont écrits et le logiciel utilisé pour interpréter ces flux de travail.
 
 ## Utilisation
 Chargez le module Nextflow avec `module load nextflow`.
@@ -88,7 +92,7 @@ Dans notre exemple, nous utilisons le pipeline `nf-core/rnaseq` en 5 étapes.
 
 ### Étape 1, Préparer le fichier de configuration
 
-Vous pouvez obtenir de [nf-core](https://github.com/nf-core/configs/blob/master/conf/alliance_canada.config) un fichier de configuration pour nos grappes et le placer dans `~/.nextflow/config` comme suit :
+Vous pouvez obtenir de [nf-core](https://github.com/nf-core/configs/blob/master/conf/alliance_canada.config) un fichier de configuration pour nos grappes et le placer dans `~/.nextflow/config` comme suit :
 
 ```bash
 curl -o ~/.nextflow/config https://raw.githubusercontent.com/nf-core/configs/refs/heads/master/conf/alliance_canada.config
@@ -102,27 +106,31 @@ export SLURM_ACCOUNT=def-pname
 
 Cette configuration contient des profils pour Fir, Narval, Nibi, Rorqual et Trillium. La configuration particulière à la grappe se fait automatiquement par la variable d'environnement `$CC_CLUSTER`. Ceci fait en sorte qu'il n'y a pas plus de 100 tâches dans la file d'attente Slurm et que 60 tâches maximum sont soumises par minute. Le fichier de configuration contient des informations spécifiques à la grappe qui sont nécessaires à Nextflow, par exemple que les machines Rorqual disposent de 192 cœurs et de 750GB de RAM, avec une durée maximale d'une semaine (168 heures).
 
-!!! warning "Attention"
-    Il n'est pas recommandé d'exécuter des pipelines nf-core ou tout autre pipeline Nextflow générique sur Trillium. Ceux-ci devraient être exécutés sur [Trillium](../clusters/trillium.md) uniquement s’ils ont été conçus spécifiquement pour Trillium.
+!!! warning
+    Il n'est pas recommandé d’exécuter des pipelines nf-core ou tout autre pipeline Nextflow générique sur Trillium. Ceux-ci devraient être exécutés sur [Trillium](../clusters/trillium.md) uniquement s’ils ont été conçus spécifiquement pour Trillium.
 
-La configuration est liée au système sur lequel se fait l'exécution, mais elle est également liée au pipeline lui-même. Dans cet exemple rnaseq, `cpu = 1` est la valeur par défaut, mais certaines étapes du pipeline peuvent en utiliser plus. Cela peut devenir assez compliqué et les étiquettes dans le fichier `nf-core-rnaseq_3.21.0/3_21_0/conf/base.config` sont utilisées par le pipeline à l'interne pour identifier une étape avec une configuration autre que celle par défaut. Nous n'abordons pas ce sujet ici, mais sachez qu'en modifiant ces étiquettes, vous pourriez observer des différences importantes dans le temps de mise en file d'attente et le temps d'exécution du pipeline.
+La configuration est liée au système sur lequel se fait l'exécution, mais elle est également liée au pipeline lui-même. Dans cet exemple `rnaseq`, `cpu = 1` est la valeur par défaut, mais certaines étapes du pipeline peuvent en utiliser plus. Cela peut devenir assez compliqué et les étiquettes dans le fichier `nf-core-rnaseq_3.21.0/3_21_0/conf/base.config` sont utilisées par le pipeline à l'interne pour identifier une étape avec une configuration autre que celle par défaut. Nous n'abordons pas ce sujet ici, mais sachez qu'en modifiant ces étiquettes, vous pourriez observer des différences importantes dans le temps de mise en file d'attente et le temps d'exécution du pipeline.
 
 ### Étape 2, Installer nf-core
 
 Pour utiliser les pipelines nf-core sur une de nos grappes, il est nécessaire de les télécharger sur un nœud de connexion, car certaines grappes ne permettent pas l'accès à Internet à partir des nœuds de calcul.
+
 Exécutez la commande suivante **sur un nœud de connexion** pour installer `nf-core`.
 
 === "StdEnv/2023"
+
     ```bash
-    module purge
+    module purge 
     module load python/3.11
-    module load rust         # New nf-core installations will error out if rust hasn't been loaded
-    module load postgresql   # Python modules which list psycopg2 as a dependency may crash without postgresql here.
+    module load rust         # Les nouvelles installations de nf-core échoueront si rust n'a pas été chargé
+    module load postgresql   # Les modules Python qui listent psycopg2 comme dépendance peuvent planter sans postgresql ici.
     python -m venv nf-core-env
     source nf-core-env/bin/activate
     python -m pip install nf_core==2.13
     ```
+
 === "StdEnv/2026"
+
     ```bash
     module load StdEnv/2026
     module load python/3.15.2
@@ -161,7 +169,7 @@ Stockez-les plutôt dans `/project`.
 Partagez ce dossier avec les membres de votre groupe qui utiliseront Nextflow avec Apptainer, afin de réduire la duplication et utiliser moins d'espace.
 De plus, vous pouvez ajouter la commande `export` à votre `~/.bashrc` pour plus de commodité.
 
-Pour télécharger le pipeline `rnaseq` et les images du conteneur, lancez :
+Pour télécharger le pipeline `rnaseq` et les images du conteneur, lancez :
 
 ```bash
 cd ~/scratch
@@ -169,10 +177,16 @@ mkdir -p nf-test && cd nf-test
 nf-core download --container-cache-utilisation amend --container-system singularity --compress none -l docker.io -r ${PL_VERSION}  -p 6  ${NFCORE_PL}
 ```
 
-À la question ''Include the nf-core's default institutional configuration files into the download? (Y/n)'', répondez Y.
+Si vous rencontrez une erreur telle que `manifest is not defined` lors de l'utilisation de Nextflow 26.04 ou d'une version ultérieure, essayez d'activer l'analyseur syntaxique hérité avant d'exécuter la commande de téléchargement :
 
-!!! important "Important"
-    Ceci télécharge deux composantes de **`rnaseq`** :
+```bash
+export NXF_SYNTAX_PARSER=v1
+```
+
+À la question *Include the nf-core's default institutional configuration files into the download? (Y/n)*, répondez Y.
+
+!!! important
+    Ceci télécharge deux composantes de `rnaseq` :
 
     1.  Les fichiers des images du conteneur vont dans `$NXF_SINGULARITY_CACHEDIR`.
     2.  Les fichiers de pipelines vont dans le répertoire `~/scratch/nf-test/nf-core-${NFCORE_PL}_${PL_VERSION}` avec le numéro de version `X_X_X`. Dans notre exemple, le pipeline est stocké dans `~/scratch/nf-test/nf-core-rnaseq_3.21.0/3_21_0`. Notez que le nom de répertoire `nf-core-rnaseq_3.21.0/3_21_0` doit être inclus quand `nextflow run` est appelé dans le script de la tâche (voir l'étape 5 ci-dessous).
@@ -182,8 +196,8 @@ Les pipelines nf-core ont tous une configuration par défaut, une configuration 
 
 ### Étape 4, Préparer les fichiers d'entrée
 
-Nextflow utilise en entrée des fichiers de séquences et une feuille d'échantillons (''sample sheet'').
-Pour télécharger les fichiers de séquences nécessaires à notre exemple `rnaseq`, exécutez :
+Nextflow utilise en entrée des fichiers de séquences et une feuille d'échantillons (*sample sheet*).
+Pour télécharger les fichiers de séquences nécessaires à notre exemple `rnaseq`, exécutez :
 
 ```bash
 cd ~/scratch/nf-test
@@ -220,8 +234,8 @@ Pour en savoir plus sur l'exemple et les feuilles `rnaseq`, voir [la documentati
 ### Étape 5. Créer un script de tâche
 
 Voici un exemple de script à utiliser sur Fir.
-Adaptez-le pour utiliser les éléments suivants :
-*   pipeline (`NFCORE_PL`) et version (`PL_VERSION, FD_VERSION`)
+Adaptez-le pour utiliser les éléments suivants :
+*   pipeline (`NFCORE_PL`) et version (`PL_VERSION`, `FD_VERSION`)
 *   chemin de la cache Apptainer (`NXF_SINGULARITY_CACHEDIR`)
 *   compte Slurm (`SLURM_ACCOUNT`)
 *   chemins pour `--input` et `--output`
@@ -253,21 +267,19 @@ Nextflow est maintenant démarré sur le nœud de calcul. Ceci achemine les tâc
 
 Vous pouvez suivre la progression du pipeline dans le fichier journal `nextflow_test.<job_ID>.out`. Vous pouvez également examiner les tâches dans la file d'attente Slurm avec `sq` ou `squeue -u $USER`.
 
-Pour plus d'information sur les configurations et les profils, voir :
+Pour plus d'information sur les configurations et les profils, voir :
 *   [Configuration](https://www.nextflow.io/docs/latest/config.html)
-*   [Configuration de pipeline](https://nf-co.re/docs/usage/getting_started/configuration#basic-configuration-profiles)
+*   [Configuration des pipelines](https://nf-co.re/docs/usage/getting_started/configuration#basic-configuration-profiles)
 
 ## Problèmes connus
 
 Notez que Nextflow est principalement écrit en Java, un langage qui consomme beaucoup de mémoire virtuelle. Sur certaines grappes, cela peut poser problème lors de l'exécution à partir d'un nœud de connexion.
 
-!!! warning "Avertissement"
-    Prenez garde si vous avez une configuration AWS dans votre répertoire `~/.aws`, car Nextflow pourrait signaler qu'il ne peut pas télécharger l'ensemble de données de test du pipeline avec votre identifiant par défaut.
+Prenez garde si vous avez une configuration AWS dans votre répertoire `~/.aws`, car Nextflow pourrait signaler qu'il ne peut pas télécharger l'ensemble de données de test du pipeline avec votre identifiant par défaut.
 
 ### Message *unable to create native thread*
 
-Nous avons constaté l'erreur suivante :
-
+Nous avons constaté l'erreur suivante :
 ```text
 java.lang.OutOfMemoryError: unable to create native thread: possibly out of memory or process/resource limits reached
 [error][gc,task] GC Failed to create worker thread
@@ -277,7 +289,7 @@ Il semble que l'erreur est résolue quand `nextflow` est exécuté avec `export 
 
 ### SIGBUS
 Des erreurs `SIGBUS` du processus principal de Nextflow ont été signalées.
-Nous soupçonnons que c'est à cause des problèmes Nextflow suivants :
+Nous soupçonnons que c'est à cause des problèmes Nextflow suivants :
 *   [https://github.com/nextflow-io/nextflow/issues/842](https://github.com/nextflow-io/nextflow/issues/842)
 *   [https://github.com/nextflow-io/nextflow/issues/2774](https://github.com/nextflow-io/nextflow/issues/2774)
 Le fait de définir la variable d'environnement `NXF_OPTS="-Dleveldb.mmap=false"` à l'exécution de `nextflow` semble résoudre le problème.

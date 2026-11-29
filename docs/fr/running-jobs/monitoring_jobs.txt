@@ -40,9 +40,8 @@ Il existe des façons de réduire ou même d'éliminer ce temps d'attente, mais 
 <span id="Completed_jobs"></span>
 = Tâches terminées = 
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-== Monitoring Single Job with <code>seff</code> ==
-</div>
+<span id="Monitoring_Single_Job_with_seff"></span>
+== Suivre une tâche avec <code>seff</code> ==
 
 Pour un sommaire de l'efficacité des CPU et de la mémoire, utilisez <code>seff</code>.
  $ seff 12345678
@@ -72,9 +71,8 @@ Le champ MaxRSS donne la quantité de mémoire utilisée par une tâche; il reto
 
 La commande [https://slurm.schedmd.com/sstat.html sstat] fournit des renseignements sur l'état d'une tâche en cours d'exécution et la commande  [https://slurm.schedmd.com/sacct.html sacct] est utilisée pour les tâches qui sont terminées.
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-== Monitoring Multiple Jobs with <code>reportseff</code> ==
-</div>
+<span id="Monitoring_Multiple_Jobs_with_reportseff"></span>
+== Suivi de plusieurs tâches avec <code>reportseff</code> ==
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 <code>[https://github.com/troycomi/reportseff reportseff]</code> is a Python wrapper around <code>sacct</code> that provides a tabular, color-coded summary of Slurm job efficiency. While <code>seff</code> is limited to inspecting a single job at a time, <code>reportseff</code> queries accounting records in a single batch call to evaluate CPU, memory, and walltime utilization across job arrays, directories of output logs, or entire user histories.
@@ -97,9 +95,7 @@ La commande [https://slurm.schedmd.com/sstat.html sstat] fournit des renseigneme
 <span id="Examples"></span>
 === Exemples ===
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-'''Check efficiency for all jobs in the current directory'''
-</div>
+'''Vérifier l'efficacité de toutes les tâches dans le répertoire courant'''
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 Calling <code>reportseff</code> inside a project directory containing Slurm output logs automatically parses the job IDs from the filenames:
@@ -114,9 +110,7 @@ $ reportseff
  39481021_3 OUT_OF_MEMORY   00:19:55    16.6%    88.4%   100.0%   
 </syntaxhighlight>
 
-<div lang="en" dir="ltr" class="mw-content-ltr">
-'''Query jobs over the last 3 days with extra memory columns'''
-</div>
+'''Interroger les tâches des trois derniers jours, avec des colonnes supplémentaires pour la mémoire'''
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 To audit all jobs run by your user over the past three days and append requested memory (<code>ReqMem</code>) and peak memory footprint (<code>MaxRSS</code>) to the default table:
@@ -130,7 +124,7 @@ $ reportseff -u $USER --since d=3 --format +ReqMem,MaxRSS
  39501004   COMPLETED    00:08:14     6.9%    12.5%     3.1%     32G      1.0G  
 </syntaxhighlight>
 
-= Surveillance d'une tâche en cours =
+= Suivre d'une tâche en cours =
 Il est possible de se connecter à un nœud sur lequel une tâche est en cours et d'y exécuter de nouveaux processus. Ceci est utile en particulier pour les opérations de dépannage ou pour suivre le déroulement d'une tâche.
 
 L'utilitaire [https://developer.nvidia.com/nvidia-system-management-interface <code>nvidia-smi</code>] est employé pour surveiller l'utilisation d'un GPU sur un nœud où une tâche est en cours d'exécution. L'exemple suivant exécute <code>watch</code> sur le nœud qui à son tour lance <code>nvidia-smi</code> toutes les 30 secondes et affiche le résultat au terminal.

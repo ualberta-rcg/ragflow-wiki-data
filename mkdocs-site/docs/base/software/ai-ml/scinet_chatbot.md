@@ -4,40 +4,40 @@ slug: "scinet_chatbot"
 lang: "base"
 
 source_wiki_title: "SciNet Chatbot"
-source_hash: "fa0db458597e8f341b5ee99fd6729ad8"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:17:03.585622+00:00"
+source_hash: "ecc9df2927fc51c2cc9660a520744e63"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:50:07.713222+00:00"
 
 tags:
   - ai-and-machine-learning
 
 keywords:
-  - "module catalogue"
-  - "support"
-  - "job history"
-  - "SciNet Chatbot"
-  - "chat history"
-  - "read-only"
+  - "prompts not sent to commercial API"
+  - "avoid passwords and API tokens"
+  - "permissions"
   - "Alliance account"
-  - "accounting snapshot"
-  - "Alliance cluster"
-  - "live queue"
-  - "port-controlled data"
-  - "allocation usage"
+  - "SciNet Chatbot"
+  - "job history and allocation usage"
+  - "external web-search query"
+  - "read‑only tools"
+  - "support email"
   - "sensitive data"
-  - "read-only tools"
-  - "audit log"
+  - "authentication failed"
+  - "Data handling"
+  - "tool calls logged"
+  - "SciNet-operated server"
+  - "read-only assistant"
 
 questions:
-  - "Who can access the SciNet Chatbot and what account entitlements are needed to view specific system data?"
-  - "What functionalities does the SciNet Chatbot provide, and which operations (e.g., job submission, file modification) are explicitly prohibited?"
-  - "How does the SciNet Chatbot manage user data, including inference processing, external searches, and audit logging, to ensure privacy and security?"
-  - "How can I get real‑time information about my jobs when accounting data may be delayed?"
-  - "What troubleshooting steps should I follow if I encounter sign‑in loops or authentication failures with the CCDB?"
-  - "How can I verify and correct answers that might be outdated or incorrect, especially regarding documentation or cluster allocations?"
-  - "What types of data are prohibited from being sent to a centrally hosted AI service according to the policy?"
-  - "How are tool calls logged for audit, and which details are intentionally omitted from those logs?"
-  - "What functional limitations are imposed on the assistant, specifically regarding job submission or modification?"
+  - "Who can use the SciNet Chatbot and what steps are required to sign in with an Alliance account?"
+  - "What information can the chatbot read for a user, and which actions (e.g., submitting jobs, modifying files) is it explicitly unable to perform?"
+  - "What precautions should users take when entering queries, especially regarding sensitive data and suggested commands?"
+  - "What kinds of data are prohibited from being sent to the centrally hosted AI service?"
+  - "How are tool calls recorded in the audit log, and which details (e.g., file contents) are omitted?"
+  - "What troubleshooting steps should you follow if you encounter sign‑in loops or authentication failures?"
+  - "Where does the inference for the AI assistant run, and are prompts sent to any commercial model API?"
+  - "Under what conditions will the assistant send a search query to an external web‑search provider, causing data to leave SciNet?"
+  - "What specific kinds of sensitive information are users instructed not to enter into the service?"
 
 status:
   downloaded: true
@@ -50,10 +50,8 @@ status:
 
 The **SciNet Chatbot** is a web-based AI assistant for questions about SciNet and Alliance high-performance computing resources. It combines a language model with read-only tools that look up information in SciNet and Alliance systems.
 
-Use it for questions that would otherwise need a search through documentation or a support ticket.
-
-!!! warning
-    Do not use it as a substitute for checking a job script, a result, or a licence condition.
+!!! caution
+    Use it for questions that would otherwise need a search through documentation or a support ticket. Do not use it as a substitute for checking a job script, a result, or a licence condition.
 
 ## Who can use it
 
@@ -73,7 +71,7 @@ Your chat history is stored with your account so you can return to it. Select **
 ## Example questions
 
 | Question | What the assistant checks |
-| :------- | :------------------------ |
+| :------- | :---------------------- |
 | Why is my job pending? | Your queued jobs, the live queue, and your allocation usage |
 | Why did my job fail? | Job accounting, exit code, efficiency, and live status |
 | What is my storage usage? | My.SciNet quota records |
@@ -85,8 +83,7 @@ Your chat history is stored with your account so you can return to it. Select **
 | Are my licence servers reachable? | Your `~/.licenses` files and a reachability probe |
 | What is my allocation name? | CCDB and allocation records |
 
-!!! tip
-    Be specific. Name the cluster and, when you have one, the job ID. "Why did job 123456 on Trillium fail?" gets a better answer than "Why did my job fail?"
+Be specific. Name the cluster and, when you have one, the job ID. "Why did job 123456 on Trillium fail?" gets a better answer than "Why did my job fail?"
 
 ## What it can and cannot do
 
@@ -109,30 +106,32 @@ It cannot:
 *   query the live module tree;
 *   guarantee that an answer is correct or current.
 
-!!! warning
+!!! warning "Check Suggested Commands"
     Commands it suggests are suggestions. Check them before you run them, especially commands that write to `/project` or `/scratch`, and anything with `rm` or `mv`.
 
 ## Permissions
 
 The assistant acts with your permissions. Its tools are scoped to your account, and a request for another user's data is refused. It cannot do anything you cannot do yourself.
 
-!!! warning
-    Read-only means the assistant cannot change state through its tools. It can still read files you can read, so do not ask it to open files you would not want an AI service to process.
+Read-only means the assistant cannot change state through its tools.
+
+!!! warning "Data Privacy with Read-Only Access"
+    The assistant can still read files you can read, so do not ask it to open files you would not want an AI service to process.
 
 ## Data handling
 
 Inference runs on a SciNet-operated server. Prompts are not sent to a commercial model API. If a question needs current information that the documentation does not cover, the assistant may send a search query to an external web-search provider; that query leaves SciNet.
 
-!!! warning
+!!! warning "Prohibited Data Input"
     Do not enter:
-
     *   passwords or multifactor authentication codes;
     *   SSH private keys or API tokens;
     *   personal, health, financial, or confidential third-party data;
     *   export-controlled data, or data governed by a community agreement;
     *   anything you are not authorized to send to a centrally hosted AI service.
 
-If you need to discuss sensitive data, contact support instead.
+!!! tip "Handling Sensitive Data"
+    If you need to discuss sensitive data, contact support instead.
 
 Tool calls are logged for audit. The logs record the tool, the account, the target, the outcome, and the duration. File contents are not written to the audit log. Chat history is stored with your account until you clear it.
 
@@ -163,7 +162,8 @@ Tool calls are logged for audit. The logs record the tool, the account, the targ
 *   Alliance service status: [status.alliancecan.ca](https://status.alliancecan.ca)
 *   SciNet documentation: [docs.scinet.utoronto.ca](https://docs.scinet.utoronto.ca)
 
-Include the approximate time, the cluster, and the question. Do not include passwords or tokens.
+!!! important "When Contacting Support"
+    Include the approximate time, the cluster, and the question. Do not include passwords or tokens.
 
 ## Related pages
 

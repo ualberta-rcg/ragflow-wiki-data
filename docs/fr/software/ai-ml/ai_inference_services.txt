@@ -1,0 +1,190 @@
+<languages />
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Alliance users have access to several AI services. They are not interchangeable. Some provide hosted inference, one is an assistant that uses tools on your behalf, some are tool servers for your own agent, and one is software you run yourself. This page explains the difference and links to the documentation for each service.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Which service do I need? ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+{| class="wikitable"
+! I want to...
+! Use
+! Start here
+|-
+| Ask questions about my SciNet jobs, quotas, storage, software, or documentation in a browser
+| [[SciNet Chatbot]]
+| [https://chatbot.scinet.utoronto.ca chatbot.scinet.utoronto.ca]
+|-
+| Connect my own agent or MCP-capable client to HPC tools
+| [[SciNet MCP servers]]
+| [https://mcp.scinet.utoronto.ca mcp.scinet.utoronto.ca]
+|-
+| Call a hosted model from my own code
+| Brine or Aleph
+| [[Nibi]] section 5.9, or [[Aleph]]
+|-
+| Chat with a hosted model in a browser without an API key
+| [https://llm.vulcan.alliancecan.ca Aleph OpenWebUI]
+| [[Aleph]]
+|-
+| Run my own model on a cluster
+| vLLM
+| [[VLLM]]
+|}
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Hosted inference ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Hosted inference services run a model for you and expose an API. You do not install or manage the model server.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+=== Brine ===
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Brine is SHARCNET's AI-as-a-Service platform, hosted in the Nibi data centre. It provides an always-on, OpenAI-compatible API for hosted models that support chat, tool calling, and audio transcription. Access is by request. See [[Nibi]] section 5.9, "Brine: AI-as-a-Service platform".
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Brine processes data on hardware in Canada. It is still a shared service: do not send it sensitive data. The Nibi page lists the categories to avoid.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+=== Aleph ===
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Aleph is the AI inference gateway on the Vulcan cluster at the University of Alberta. It provides OpenAI- and Anthropic-compatible endpoints and a browser chat interface. A personal key is generated automatically the first time you log in to Vulcan. Aleph is a proof of concept with no service-level agreement; capacity is shared. See [[Aleph]].
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Assistants and tool servers ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+These services do not provide a model endpoint for your application. The assistant uses a model to answer questions and calls tools on your behalf. The MCP servers expose the tools themselves.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+=== SciNet Chatbot ===
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+The [[SciNet Chatbot]] is a browser-based support assistant for SciNet and Alliance HPC questions. It can look up your own job history, queue position, allocation usage, storage quotas, CCDB records, and files, check licence server reachability, and search Alliance and SciNet documentation. It is read-only: it cannot submit or change jobs or files.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+=== SciNet MCP servers ===
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+The [[SciNet MCP servers]] expose the same HPC data to MCP-capable clients through read-only tools. Use them when you want your own agent or client to query Slurm, job accounting, CCDB, documentation, or your files. They are a tool-access layer, not an inference service: they do not host or serve a language model.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Self-hosted inference ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+=== vLLM ===
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+vLLM is an open-source inference server that you can install and run in a job on an Alliance cluster. You choose the model, run the server, and manage the endpoint. See [[VLLM]].
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Comparison ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+{| class="wikitable"
+! Service
+! Provider
+! What it provides
+! Interface
+! Access
+|-
+| Brine
+| SHARCNET
+| Hosted inference on Nibi
+| OpenAI-compatible API
+| Request access; see [[Nibi]] section 5.9
+|-
+| [https://inference.vulcan.alliancecan.ca/ Aleph]
+| University of Alberta
+| Hosted inference on Vulcan
+| OpenAI- and Anthropic-compatible APIs; web chat
+| Vulcan access; key generated on first login
+|-
+| [[SciNet Chatbot]]
+| SciNet
+| HPC support assistant with read-only tools
+| Web browser
+| Alliance account
+|-
+| [[SciNet MCP servers]]
+| SciNet
+| Read-only HPC tools for MCP clients
+| MCP over HTTPS
+| Alliance account and a minted token
+|-
+| vLLM
+| Open source, run by you
+| Self-hosted inference
+| OpenAI-compatible API
+| Cluster allocation and a job
+|}
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Accounts and access ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+The SciNet Chatbot requires an Alliance account. The SciNet MCP servers also require a SciNet MCP API token, minted in the [https://token.scinet.utoronto.ca token portal]. Brine access is by request. Aleph requires Vulcan access. vLLM requires a cluster allocation and a job.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+An account is not the same as an entitlement. Each service enforces the access rules of the resource it reads. For example, the SciNet Chatbot can show Trillium job data only if you have Trillium access. [[Apply for a CCDB account]] explains how to get an Alliance account.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Status and support ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+* Alliance service status: [https://status.alliancecan.ca status.alliancecan.ca]
+* Brine status: the link in [[Nibi]] section 5.9.3
+* Aleph support: see [[Aleph]]
+* SciNet Chatbot and SciNet MCP servers: <code>support@scinet.utoronto.ca</code>
+* vLLM: [[Technical support]]
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Do not include passwords, API tokens, or other credentials in a support request.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+== Related pages ==
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+* [[AI and Machine Learning]]
+* [[Using AI Agents]]
+* [[Getting started with Claude on Alliance clusters]]
+* [[Large Language Models (LLMs)]]
+* [[Trillium]]
+* [[Nibi]]
+* [[Aleph]]
+* [[VLLM]]
+</div>
+
+[[Category:AI and Machine Learning]]

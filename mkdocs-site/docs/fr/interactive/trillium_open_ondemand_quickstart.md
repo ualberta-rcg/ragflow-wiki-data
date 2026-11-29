@@ -4,9 +4,9 @@ slug: "trillium_open_ondemand_quickstart"
 lang: "fr"
 
 source_wiki_title: "Trillium Open OnDemand Quickstart/fr"
-source_hash: "0c80103533ddb68733cdfab2cb0f8975"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:08:02.702442+00:00"
+source_hash: "52941e32bbb49ece253e59407ecd73bb"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:44:43.766158+00:00"
 
 tags:
   []
@@ -116,7 +116,7 @@ status:
   converted: true
   tagged: false
   keywords_generated: true
-  ragflow_synced: true
+  ragflow_synced: false
   qa_generated: false
 ---
 
@@ -125,7 +125,7 @@ Cette page décrit le service Open OnDemand sur Trillium. Pour l'information gé
 ## Porter un environnement virtuel sur Open OnDemand
 
 !!! important
-    **En raison du changement de système d’exploitation et de pile logicielle, vos noyaux d’environnement virtuel Python existants risquent de ne pas fonctionner immédiatement sur le site OnDemand. Vous devriez pouvoir activer vos environnements Python dans un terminal Trillium (voir [Accès via terminal](#accès-via-terminal) ci-dessous), avec tous les modules Trillium requis chargés, puis exécuter la commande **`venv2jup`** pour les rendre fonctionnels. Pour toutes les instructions, voir [Configurer JupyterLab](#configurer-jupyterlab).**
+    **IMPORTANT** : En raison du changement de système d’exploitation et de pile logicielle, vos noyaux d’environnement virtuel Python existants risquent de ne pas fonctionner immédiatement sur le site OnDemand. Vous devriez pouvoir activer vos environnements Python dans un terminal Trillium (voir [Accès via terminal](#accès-via-terminal) ci-dessous), avec tous les modules Trillium requis chargés, puis exécuter la commande `venv2jup` pour les rendre fonctionnels. Pour toutes les instructions, voir [Configurer JupyterLab](#configurer-jupyterlab).
 
 ## Introduction
 
@@ -135,13 +135,13 @@ Open OnDemand (OOD) est une plateforme web qui donne accès à un large éventai
 
 ## Se connecter au portail Open OnDemand
 
-Pour accéder au portail Open OnDemand, ouvrez un navigateur web et allez à la page https://ondemand.scinet.utoronto.ca. Saisissez votre nom d'utilisateur et votre mot de passe avec l'Alliance, puis effectuez l'authentification multifacteur via Duo ou YubiKey. La connexion étant établie, vous accéderez au tableau de bord Open OnDemand. Vous pourrez alors accéder aux différents outils et applications disponibles.
+Pour accéder au portail Open OnDemand, ouvrez un navigateur web et allez à la page https://ondemand.scinet.utoronto.ca. Saisissez votre nom d'utilisateur et votre mot de passe avec l'Alliance, puis effectuez l'authentification multifacteur via Duo ou YubiKey. La connexion étant établie, le tableau de bord Open OnDemand sera affiché. Vous pourrez alors accéder aux différents outils et applications disponibles.
 
 *   [Tableau de bord, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=fmks5--qaAf6Zat&t=1316)
 
 ## Gestion des fichiers
 
-La plateforme Open OnDemand propose un navigateur qui permet de gérer vos fichiers et répertoires dans le système de fichiers. Pour y accéder, cliquez sur l'onglet *Files* et sélectionnez le répertoire à gérer dans le menu déroulant (`HOME`, `SCRATCH` ou `PROJECT`). Le navigateur s'ouvrira, vous permettant de :
+La plateforme Open OnDemand propose un navigateur qui permet de gérer vos fichiers et répertoires dans le système de fichiers. Pour y accéder, cliquez sur l'onglet *Files* et sélectionnez le répertoire à gérer dans le menu déroulant (`HOME`, `SCRATCH` ou `PROJECT`). Le navigateur sera affiché et vous pourrez :
 
 *   Naviguer dans vos répertoires
 *   Téléverser et télécharger des fichiers
@@ -149,26 +149,26 @@ La plateforme Open OnDemand propose un navigateur qui permet de gérer vos fichi
 *   Supprimer des fichiers et répertoires
 *   Modifier des fichiers existants
 
-Vous pouvez aussi consulter les quotas de stockage en cliquant sur le lien *Storage Quotas* sous l'onglet *Files*.
+Vous pouvez aussi faire afficher les quotas de stockage en cliquant sur le lien *Storage Quotas* sous l'onglet *Files*.
 
 ### Téléverser des fichiers
 
-La taille maximale des fichiers que vous pouvez téléverser est présentement de 10 Go. Pour téléverser un fichier plus volumineux ou si vous rencontrez des problèmes de téléversement (par exemple, en raison d'une mauvaise connexion Internet), utilisez [Globus](../getting-started/globus.md). Un bouton Globus est disponible en haut à droite de l'interface. Cliquez sur ce bouton pour faire afficher l'interface web de Globus où vous pourrez vous connecter avec votre nom d'utilisateur et votre mot de passe pour votre compte. Le chemin d'accès affiché dans le navigateur Open OnDemand sera identique à celui ouvert dans Globus.
+La taille maximale des fichiers que vous pouvez téléverser est présentement de 10Go. Pour téléverser un fichier plus volumineux ou si vous rencontrez des problèmes de téléversement (par exemple, en raison d'une mauvaise connexion Internet), utilisez [Globus](../getting-started/globus.md). Un bouton Globus se trouve en haut à droite. Cliquez sur ce bouton pour faire afficher l'interface web de Globus où vous pourrez vous connecter avec votre nom d'utilisateur et votre mot de passe pour votre compte. Le chemin d'accès affiché dans le navigateur Open OnDemand sera identique à celui ouvert dans Globus.
 
 *   [Navigateur, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=e6Z2PvHRsCVmTKAQ&t=1510)
 
 ## Applications interactives
 
-Open OnDemand offre aussi des applications interactives exécutables directement depuis votre navigateur web. Sous l'onglet *Interactive Apps*, sélectionnez l'application voulue dans le menu déroulant. Ceci affiche la page de soumission des tâches, où vous pouvez choisir les paramètres de votre tâche, par exemple :
+Open OnDemand offre aussi des applications interactives exécutables directement depuis votre navigateur web. Sous l'onglet *Interactive Apps*, sélectionnez l'application voulue dans le menu déroulant. Ceci affiche la page de soumission des tâches, où vous pouvez choisir les paramètres de votre tâche, par exemple :
 
 *   durée de la tâche (en heures)
 *   nombre de cœurs demandé
 *   quantité de mémoire allouée (en Go)
-*   ressources GPU (Le seul [profil MIG disponible présentement est **h100_1.10**](../programming/multi-instance_gpu.md) qui offre 10 Go de mémoire et 1/8^e^ de la puissance d'un GPU NVIDIA H100 entier.)
-    [Demander un GPU, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=64jipPoV-5ZzQpky&t=3025)
+*   ressources GPU (Le seul [profil MIG](../programming/multi-instance_gpu.md) disponible présentement est **h100_1.10** qui offre 10Go de mémoire et 1/8^e^ de la puissance d'un GPU NVIDIA H100 entier.)
+    [Demander un GPU, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=64jipPoV-5zQpky&t=3025)
 *   courriel indiquant le début de la tâche
 
-Après avoir sélectionné les paramètres de votre tâche, cliquez sur le bouton *Launch* pour l'ajouter à la file d'attente. La page *My Interactive Sessions* s'affichera, vous permettant de suivre l'état de votre tâche (en file d'attente, en cours d'exécution ou terminée). Une fois la tâche attribuée à un nœud et démarrée, cliquez sur le bouton *Connect to ...* pour lancer l'application. Elle s'ouvrira dans un nouvel onglet, vous permettant de travailler avec la tâche comme si elle était exécutée localement.
+Après avoir sélectionné les paramètres de votre tâche, cliquez sur le bouton *Launch* pour l'ajouter à la file d'attente. La page *My Interactive Sessions* sera affichée où vous pouvez consulter l'état de votre tâche (en file d'attente, en cours d'exécution ou terminée). Une fois la tâche affectée à un nœud et en cours d'exécution, cliquez sur le bouton *Connect to ...* pour lancer l'application. Celle-ci s'ouvre dans un nouvel onglet où vous pouvez travailler avec la tâche comme si elle était exécutée localement.
 
 Pour accéder au terminal du nœud sur lequel l'application s'exécute, par exemple pour en surveiller les performances, cliquez sur le bouton situé à côté de *Host* commençant par `>_`. Une fenêtre de terminal s'ouvrira alors dans votre navigateur où vous pouvez exécuter directement des commandes sur le nœud.
 
@@ -178,7 +178,7 @@ Si vous souhaitez mettre fin à la tâche pour une quelconque raison, vous pouve
 
 ### Applications installées
 
-Les applications suivantes sont prises en charge :
+Les applications suivantes sont prises en charge :
 
 *   [JupyterLab/Notebook](https://jupyter.org)
 *   [Rstudio](https://posit.co/products/open-source/rstudio/?sid=1)
@@ -188,8 +188,8 @@ Les applications suivantes sont prises en charge :
 *   [Forge DDT/MAP](https://www.linaroforge.com)
 *   [MATLAB](https://www.mathworks.com/products/matlab.html)
 *   [Ovito](https://www.ovito.org)
-*   [SAS](https://www.sas.com/en_ca/home.html)^4^
-*   [Stata](https://www.stata.com)^4^
+*   [SAS](https://www.sas.com/en_ca/home.html)[^4]
+*   [Stata](https://www.stata.com)[^4]
 *   [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer)
 
 Pour faire installer d'autres applications, écrivez à [support@scinet.utoronto.ca](mailto:support@scinet.utoronto.ca).
@@ -201,15 +201,15 @@ Pour faire installer d'autres applications, écrivez à [support@scinet.utoronto
 
 Il y a deux façons d'exécuter JupyterLab.
 
-**Option 1** : Utiliser Python 3 par défaut (ipykernel)
+**Option 1** : Utiliser Python 3 par défaut (ipykernel)
 
-Le noyau par défaut inclut les paquets Python préinstallés suivants : numpy, redis, jwcrypto, jupyterlmod, matplotlib, h5py, cython, pandas, ipympl, jupyterlab_favorites et jupyter-resource-usage. Vous pouvez démarrer une session JupyterLab avec ce noyau et utiliser ces paquets sans configuration supplémentaire. Si vous souhaitez utiliser d'autres paquets, vous pouvez charger les modules requis avant de démarrer votre noyau via l'onglet *Software Modules*, situé à l'extrême gauche de l'interface. Si votre noyau est déjà en cours d'exécution, vous devrez l'arrêter puis le redémarrer pour que les modifications soient prises en compte. Pour ce faire, cliquez sur *Kernel > Shut Down Kernel* dans le menu du haut.
+Le noyau par défaut inclut les paquets Python préinstallés suivants : numpy, redis, jwcrypto, jupyterlmod, matplotlib, h5py, cython, pandas, ipympl, jupyterlab_favorites et jupyter-resource-usage. Vous pouvez démarrer une session JupyterLab avec ce noyau et utiliser ces paquets sans configuration supplémentaire. Si vous souhaitez utiliser d'autres paquets, vous pouvez charger les modules requis avant de démarrer votre noyau via l'onglet *Software Modules*, situé à l'extrême gauche de l'interface. Si votre noyau est déjà en cours d'exécution, vous devrez l'arrêter puis le redémarrer pour que les modifications soient prises en compte. Pour ce faire, cliquez sur *Kernel > Shut Down Kernel* dans le menu du haut.
 
 Pour utiliser un paquet Python qui n'est pas installé par défaut ou qui n'est pas inclus en tant que module logiciel, vous pouvez créer un environnement virtuel Python avec les paquets requis installés et l'exécuter en tant que noyau JupyterLab (voir l'option 2 ci-dessous).
 
-**Option 2** : Travailler dans un [environnement virtuel Python](../software/python.md) que vous avez créé.
+**Option 2** : Travailler dans un [environnement virtuel Python](../software/python.md) que vous avez créé.
 
-À partir d'un terminal (lancé soit dans JupyterLab, soit en cliquant sur *Cluster* → *Accès à l'interface Trillium* dans la barre de navigation OnDemand), vous pouvez créer votre propre environnement virtuel Python et installer les paquets nécessaires. Par exemple, pour créer un environnement virtuel nommé *myenv* et installer le paquet numpy, exécutez :
+À partir d'un terminal (lancé soit dans JupyterLab, soit en cliquant sur *Cluster → Accès à l'interface Trillium* dans la barre de navigation OnDemand), vous pouvez créer votre propre environnement virtuel Python et installer les paquets nécessaires. Par exemple, pour créer un environnement virtuel nommé *myenv* et installer le paquet numpy, exécutez :
 
 ```bash
 module load python/3.14.2
@@ -233,8 +233,9 @@ Au lancement d'une session JupyterLab, votre environnement virtuel *myenv* appar
 
 Par défaut, VS Code offre environ 40 extensions. Vous pouvez aussi installer vos propres extensions.
 
-*   Dans un terminal, créez des liens symboliques vers les extensions code-serveur qui se trouvent dans votre répertoire `HOME`.
+Pour installer vos propres extensions pour les versions de code-server d'avant novembre 2026, suivez ces étapes :
 
+*   Dans un terminal, créez des liens symboliques vers les extensions code-serveur qui se trouvent dans votre répertoire `HOME`.
     ```bash
     module load code-server
     export CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions
@@ -242,8 +243,10 @@ Par défaut, VS Code offre environ 40 extensions. Vous pouvez aussi installer vo
     cp $MODULE_CODESERVER_EXTENSIONS_DIR/extensions.json $CODESERVER_EXTENSIONS_DIR
     for f in $MODULE_CODESERVER_EXTENSIONS_DIR/*-*; do ln -s $f $CODESERVER_EXTENSIONS_DIR; done
     ```
-
-*   Ajoutez la ligne suivante à votre fichier `~/.bashrc` : `export CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions`
+*   Ajoutez la ligne suivante à votre fichier `~/.bashrc` :
+    ```bash
+    export CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions
+    ```
 *   Lancez une nouvelle session VS Code interactive et vous pourrez installer vos extensions.
 
 ## Interfaces graphiques
@@ -252,36 +255,36 @@ Si vous souhaitez exécuter un logiciel doté d'une interface graphique et qui n
 
 1.  Sous l'onglet *Interactive Apps*, sélectionnez *Trillium Desktop* dans le menu déroulant.
 2.  Dans la page de soumission des tâches qui s'affiche, choisissez le nombre de cœurs et la quantité de mémoire à allouer à votre session, ainsi que la durée de la tâche (en heures). Cliquez ensuite sur le bouton *Launch* pour ajouter votre tâche à la file d'attente.
-3.  La page *My Interactive Sessions* s'affichera. Une fois votre tâche en cours d'exécution, vous pourrez ajuster la qualité et la compression de l'image de la session de bureau. Selon la vitesse de votre connexion Internet, vous pouvez réduire ces paramètres pour améliorer les performances et la réactivité du bureau. Cliquez sur le bouton *Connect to Trillium Desktop* pour lancer l'environnement de bureau distant dans un nouvel onglet.
+3.  La page *My Interactive Sessions* sera affichée. Une fois votre tâche en cours d'exécution, vous pourrez améliorer la qualité et la compression de l'image de la session de bureau. Dépendant de la vitesse de votre connexion Internet, vous pouvez réduire ces paramètres pour améliorer les performances et la réactivité du bureau. Cliquez sur le bouton *Connect to Trillium Desktop* pour lancer l'environnement de bureau distant dans un nouvel onglet.
     *   Une fois que l'environnement de bureau est chargé, ouvrez une fenêtre de terminal à l'aide du raccourci sur le bureau et chargez les modules nécessaires à Octave.
         ```bash
         module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 octave/7.2.0
         ```
     *   Lancez ensuite l'interface graphique d'Octave en saisissant `octave --gui` dans la fenêtre de terminal.
 
-L'interface graphique d'Octave devrait maintenant apparaître dans l'environnement de bureau distant. Vous pouvez utiliser cette méthode pour exécuter d'autres applications graphiques; assurez-vous simplement de charger les modules appropriés avant de lancer l'application. Les applications peuvent avoir différentes méthodes pour lancer leur interface graphique; veuillez consulter la documentation pour chacune des applications. Pour voir la liste des binaires installés pour une application particulière en consultant sa variable d'environnement, ici pour la liste des binaires Octave, lancez
-`ls $EBROOTOCTAVE/bin`
+L'interface graphique d'Octave devrait maintenant apparaître dans l'environnement de bureau distant. Vous pouvez utiliser cette méthode pour exécuter d'autres applications graphiques; assurez-vous simplement de charger les modules appropriés avant de lancer l'application. Les applications peuvent avoir différentes méthodes pour lancer leur interface graphique; veuillez consulter la documentation pour chacune des applications. Pour voir la liste des binaires installés pour une application particulière en consultant sa variable d'environnement, ici pour la liste des binaires Octave, lancez `ls $EBROOTOCTAVE/bin`.
 
 *   [Interface Octave, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=qvh56f5fvJpp5jrg&t=3117)
 
 ## Soumettre une tâche
 
-Open OnDemand offre également une interface qui permet de soumettre des tâches en lots à Trillium. Ceci peut s'avérer utile lorsque vous avez besoin de plus de ressources que celles fournies par les tâches interactives, par exemple un accès exclusif à 192 cœurs et 755 Go de mémoire sur un nœud de calcul de Trillium.
+Open OnDemand offre également une interface qui permet de soumettre des tâches en lots à Trillium. Ceci peut s'avérer utile lorsque vous avez besoin de plus de ressources que celles fournies par les tâches interactives, par exemple un accès exclusif à 192 cœurs et 755Go de mémoire sur un nœud de calcul de Trillium.
 
-L'application [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer) offre plusieurs scripts modèles que vous pouvez soumettre directement à l'ordonnanceur. Elle offre aussi sous l'onglet *History*, une interface pour faire le suivi des tâches que vous avez soumises. Vous avez accès à Open Composer sous le menu déroulant *Jobs* ou en cliquant sur un modèle de script.
+L'application [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer) offre plusieurs scripts modèles que vous pouvez soumettre directement à l'ordonnanceur. Elle offre aussi sous l'onglet *History*, une interface pour faire le suivi des tâches que vous avez soumises.
+Vous avez accès à Open Composer sous le menu déroulant *Jobs* ou en cliquant sur un modèle de script.
 
-Une fois le modèle sélectionné, la page de soumission de tâche est affichée. Celle-ci est en deux parties : les paramètres de la tâche à gauche et le script à droite. Les paramètres vous permettent de contrôler les ressources utilisées, comme le nombre de nœuds, le nombre de tâches par nœud, la durée d'exécution et le nom du fichier de sortie. Le script affiche le texte qui sera soumis à l'ordonnanceur. Toute modification apportée aux paramètres se reflète automatiquement dans le script. Vous pouvez également modifier le script directement.
+Une fois le modèle sélectionné, la page de soumission de tâche est affichée. Celle-ci est en deux parties : les paramètres de la tâche à gauche et le script à droite. Les paramètres vous permettent de contrôler les ressources utilisées, comme le nombre de nœuds, le nombre de tâches par nœud, la durée d'exécution et le nom du fichier de sortie. Le script affiche le texte qui sera soumis à l'ordonnanceur. Toute modification apportée aux paramètres se reflète automatiquement dans le script. Vous pouvez également modifier le script directement.
 
 Les champs dans le haut de la page servent à modifier la manière dont la tâche sera soumise.
 
 *   *Script Location* indique le répertoire dans lequel le script sera sauvegardé et la tâche sera exécutée.
 *   *Script Name* indique le nom du fichier qui contient le script pour la tâche.
 *   *Job Name* indique le nom de la tâche tel qu'il sera dans la queue.
-*   *Cluster* permet de choisir la grappe sur laquelle la tâche sera soumise, par exemple Trillium (par défaut) ou Trillium-GPU. En sélectionnant Trillium-GPU, un paramètre s'ajoutera pour la demande de ressources GPU.
+*   *Cluster* permet de choisir la grappe sur laquelle la tâche sera soumise, par exemple Trillium (par défaut) ou Trillium-GPU. En sélectionnant Trillium-GPU, un paramètre s'ajoutera pour demander des ressources GPU.
 
-Une fois que votre script est bien défini, cliquez sur le bouton *Submit* pour soumettre la tâche à l'ordonnanceur et enregistrer le script dans *Script Location*. Si tout se déroule correctement, un message de confirmation s'affichera, incluant l'identifiant de la tâche.
+Une fois que votre script est bien défini, cliquez sur le bouton *Submit* pour soumettre la tâche à l'ordonnanceur et enregistrer le script dans *Script Location*. Si tout se passe bien, un message de confirmation sera affiché, avec l'identifiant de la tâche.
 
-Remarque : Les scripts modèles sont des exemples de base que vous devrez adapter à vos besoins spécifiques, notamment en chargeant les modules requis et en spécifiant les fichiers d’entrée/sortie. Le script doit également respecter les limites imposées par l'ordonnanceur Slurm. Voir [Restrictions particulières à Trillium](../clusters/trillium_quickstart.md#restrictions-particulières-à-trillium) pour plus d’information sur la rédaction des scripts.
+Remarque : Les scripts modèles sont des exemples de base que vous devrez adapter à vos besoins spécifiques, notamment en chargeant les modules requis et en spécifiant les fichiers d’entrée/sortie. Le script doit également respecter les limites imposées par l'ordonnanceur Slurm. Voir [Restrictions particulières à Trillium](../clusters/trillium_quickstart.md#restrictions-particulières-à-trillium) pour plus d’information sur la rédaction des scripts.
 
 Pour des instructions détaillées sur Open Composer, voir [le manuel d'utilisation](https://riken-rccs.github.io/OpenComposer/docs/manual.html).
 
@@ -300,7 +303,7 @@ Pour modifier ou soumettre de nouveau une tâche déjà soumise, cliquez sur le 
 
 ### Applications prises en charge
 
-Présentement, Open Composer prend en charge les applications suivantes pour l'ordonnanceur Slurm :
+Présentement, Open Composer prend en charge les applications suivantes pour l'ordonnanceur Slurm :
 
 *   [MPI](../software/mpi.md)
 *   [OpenMP](../programming/openmp.md)
@@ -317,7 +320,7 @@ Pour obtenir un aperçu de toutes vos tâches en attente, utilisez l'interface d
 
 ## Accès via terminal
 
-Si vous préférez utiliser un terminal pour interagir avec la grappe, Open OnDemand met à votre disposition un terminal web pour accéder à l'interface ligne de commande. Pour ce faire, rendez-vous dans l'onglet *Clusters* et sélectionnez *Trillium Shell Access*. Une nouvelle fenêtre de terminal s'ouvrira dans votre navigateur, vous permettant d'exécuter des commandes comme dans une session de terminal classique.
+Si vous préférez utiliser un terminal pour interagir avec la grappe, Open OnDemand met à votre disposition un terminal web pour accéder à l'interface ligne de commande. Pour ce faire, rendez-vous dans l'onglet *Clusters* et sélectionnez *Trillium Shell Access*. Une nouvelle fenêtre de terminal s'ouvrira alors dans votre navigateur, où vous pouvez exécuter des commandes comme dans une session de terminal classique.
 
 *   [Terminal, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=REh17mvUn8q50iys&t=1904)
 
@@ -327,23 +330,22 @@ Trillium offre plusieurs logiciels accessibles via des modules. Ces modules peuv
 
 ## Débogage
 
-Si vous rencontrez des erreurs lors de l'utilisation d'une tâche interactive, vous pouvez consulter les fichiers de journalisation. Pour y accéder, rendez-vous sous l'onglet *My Interactive Sessions* et sélectionnez votre session active. Cliquez sur le lien `output.log` pour ouvrir un nouvel onglet affichant la sortie de votre tâche. Ce fichier contient la sortie standard et les messages d'erreur générés par la tâche, ce qui peut vous aider à identifier les problèmes qui seraient survenus pendant la session. Si vous avez besoin d'assistance, cliquez sur le bouton de soumission de ticket de support qui se trouve dans la carte de la session. Veuillez inclure le fichier `output.log` et toute autre information pertinente afin de nous permettre de vous aider plus efficacement.
+Si vous rencontrez des erreurs lors de l'utilisation d'une tâche interactive, vous pouvez consulter les fichiers de journalisation. Pour y accéder, rendez-vous sous l'onglet *My Interactive Sessions* et sélectionnez votre session active. Cliquez sur le lien `output.log` pour ouvrir un nouvel onglet affichant la sortie de votre tâche. Ce fichier contient la sortie standard et les messages d'erreur générés par la tâche, ce qui peut vous aider à identifier les problèmes qui seraient survenus pendant la session. Si vous avez besoin d'assistance, cliquez sur le bouton *Soumettre un ticket de support* qui se trouve dans la carte de la session. Veuillez inclure le fichier `output.log` et toute autre information pertinente afin de nous permettre de vous aider plus efficacement.
 
 ## Dépannage
 
-### État de session indéterminé : erreur "Your session has entered a bad state."
+### État de session indéterminé, erreur *Your session has entered a bad state.*
 
 Cette erreur survient quand le processus de calcul perd la trace de la session Open OnDemand, par exemple pendant des travaux de maintenance lorsque les nœuds de calcul et l'ordonnanceur sont relancés.
 
 **Solution**
 
 Cette procédure peut échouer si l'ordonnanceur n'est pas en fonction.
-
-1.  Cliquez sur le bouton "Annuler".
-2.  Consultez le fichier *output.log* pour lire les messages d'erreur ou les avis de maintenance, si applicables.
+1.  Cliquez sur le bouton *Cancel*.
+2.  Consultez le fichier `output.log` pour lire les messages d'erreur ou les avis de maintenance, s'il y a lieu.
 3.  Soumettez votre session de nouveau.
 
-Si cela ne fonctionne pas, cliquez sur le bouton "Soumettre un ticket de support" et joignez le fichier *output.log*; notre équipe technique examinera le problème.
+Si ceci ne fonctionne pas, cliquez sur le bouton *Submit Support Ticket* et joignez le fichier `output.log`; notre équipe technique examinera le problème.
 
 ## Tutoriels
 
@@ -360,31 +362,28 @@ Vidéos de SciNet (en anglais)
 
 ## Comparaison avec JupyterHub
 
-| fonctionnalité                  | JupyterHub (hors service définitivement) | Open OnDemand                                                                                                                                              |
-| :------------------------------ | :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| authentification                | mot de passe                             | mot de passe et authentification multifacteur                                                                                                              |
-| première installation           | 2017                                     | 2025                                                                                                                                                       |
-| plus récente mise à jour        | 2021                                     | 2025                                                                                                                                                       |
-| supporte                        | Jupyter Notebook, JupyterLab (R, Python, Julia) | Jupyter Notebook, JupyterLab (R, Python), Rstudio, VSCode, Desktop, SAS^4^, Stata^4^, ParaView, Forge DDT/MAP, MATLAB                                |
-| arrêt et reprise plus tard      | oui                                      | oui^1^                                                                                                                                                     |
-| terminal de commande            | non                                      | oui                                                                                                                                                        |
-| gestion des fichiers            | oui (limitée)                            | oui                                                                                                                                                        |
-| suivi des tâches                | non                                      | oui                                                                                                                                                        |
-| soumission des tâches           | non                                      | oui                                                                                                                                                        |
-| maximum de cœurs                | 8 cœurs^2^                               | 20 cœurs (8 pour mémoire forte)^3^                                                                                                                       |
-| maximum de mémoire              | 48 Go^2^                                 | 85 Go (500 Go pour mémoire forte)^3^                                                                                                                     |
-| maximum de durée                | 3 jours^2^                               | 3 jours^3^                                                                                                                                                 |
-| système d'exploitation          | CentOS 7                                 | RockyLinux 9                                                                                                                                               |
-| piles logicielles               | NiaEnv, CCEnv                            | CCEnv                                                                                                                                                      |
-| notification des problèmes de système | non                                      | oui                                                                                                                                                        |
-| notification des quotas de l'utilisateur | non                                      | oui                                                                                                                                                        |
-| journalisation des erreurs      | non                                      | oui                                                                                                                                                        |
-| matériel                        | 1 x CPU de 40 Intel "CascadeLake" cœurs à 2.5 GHz, 1 To de RAM | 62 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 180 Go de RAM (par défaut)<br>3 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 1 To de RAM (mémoire forte)<br>4 x GPU NVIDIA H100 80GB<br>1 x CPU9 de 6 cœurs AMD EPYC 9654 CPU à 2.4 GHz, 810 Go de RAM |
+| fonctionnalité             | JupyterHub (hors service définitivement) | Open OnDemand                                                                                                                                                                                                                                                                   |
+|:---------------------------|:---------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| authentification           | mot de passe                           | mot de passe et authentification multifacteur                                                                                                                                                                                                                                   |
+| première installation      | 2017                                   | 2025                                                                                                                                                                                                                                                                    |
+| plus récente mise à jour  | 2021                                   | 2025                                                                                                                                                                                                                                                                    |
+| supporte                   | Jupyter Notebook, JupyterLab (R, Python, Julia) | Jupyter Notebook, JupyterLab (R, Python), Rstudio, VSCode, Desktop, SAS[^4], Stata[^4], ParaView, Forge DDT/MAP, MATLAB                                                                                                                                                   |
+| arrêt et reprise plus tard | oui                                    | oui[^1]                                                                                                                                                                                                                                                                 |
+| terminal de commande       | non                                    | oui                                                                                                                                                                                                                                                                     |
+| gestion des fichiers       | oui (limitée)                          | oui                                                                                                                                                                                                                                                                     |
+| suivi des tâches           | non                                    | oui                                                                                                                                                                                                                                                                     |
+| soumission des tâches      | non                                    | oui                                                                                                                                                                                                                                                                     |
+| maximum de cœurs           | 8 cœurs[^2]                           | 20 cœurs (8 pour mémoire forte)[^3]                                                                                                                                                                                                                                     |
+| maximum de mémoire         | 48 Go[^2]                              | 85 Go (500 Go pour mémoire forte)[^3]                                                                                                                                                                                                                                   |
+| maximum de durée           | 3 jours[^2]                            | 3 jours[^3]                                                                                                                                                                                                                                                             |
+| système d'exploitation     | CentOS 7                               | RockyLinux 9                                                                                                                                                                                                                                                            |
+| piles logicielles          | NiaEnv, CCEnv                          | CCEnv                                                                                                                                                                                                                                                                   |
+| notification des problèmes de système | non                                    | oui                                                                                                                                                                                                                                                                     |
+| notification des quotas de l'utilisateur | non                                    | oui                                                                                                                                                                                                                                                                     |
+| journalisation des erreurs | non                                    | oui                                                                                                                                                                                                                                                                     |
+| matériel                   | 1 x CPU de 40 Intel "CascadeLake" cœurs à 2.5 GHz, 1To de RAM | 62 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 180Go de RAM (par défaut)<br>3 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 1To de RAM (mémoire forte)<br> 4 x GPU NVIDIA H100 80GB<br> 1x CPU9 de 6 cœurs AMD EPYC 9654 CPU à 2.4 GHz, 810Go de RAM |
 
-^1^ À l'intérieur des limites demandées.
-
-^2^ Parce que les limites pour JupyterHub n'ont pas été implémentées très strictement, elles peuvent temporairement être surpassées.
-
-^3^ Demander les limites avant de lancer une application.
-
-^4^ Vous devez détenir une licence.
+[^1]: À l'intérieur des limites demandées.
+[^2]: Parce que les limites pour JupyterHub n'ont pas été implémentées très strictement, elles peuvent temporairement être surpassées.
+[^3]: Demander les limites avant de lancer une application.
+[^4]: Vous devez détenir une licence.

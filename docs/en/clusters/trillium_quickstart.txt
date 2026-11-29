@@ -198,7 +198,7 @@ Before submitting your job to the cluster, it's important to test your code to e
 <pre>
 $ debugjob
 </pre>
-When run from a CPU login node, this command gives you an interactive shell on a CPU compute session for 1-hour. When running the debugjob command from the GPU login node, you get an interactive session with 1 GPU on a (shared) GPU compute node for two hours.  A few variations of this command that you can use to request more resources for an interactive session, are given in the next table. Note that the more resources you request, the shorter the allowed walltime is (this helps makes sure that interactive session almost always start right away).
+When run from a CPU login node, this command gives you an interactive shell on a CPU compute session for 1-hour. When running the debugjob command from the GPU login node, you get an interactive session with 1 GPU on a (shared) GPU compute node for one hour.  A few variations of this command that you can use to request more resources for an interactive session, are given in the next table. Note that the more resources you request, the shorter the allowed walltime is (this helps makes sure that interactive session almost always start right away).
 {| class="wikitable"
 !Command
 !Subcluster
@@ -212,12 +212,16 @@ When run from a CPU login node, this command gives you an interactive shell on a
 |-
 |debugjob 2 ||CPU|| 2 ||384||0||2x755GiB|| 30 minutes
 |-
-|debugjob<br />debugjob -g 1  ||GPU||1/4|| 24||1||  188GiB||120 minutes
+|debugjob -g 1<br /><small>same as <code>debugjob</code></small> ||GPU||1/4|| 24||1||  188GiB||60 minutes
 |-
-|debugjob 1<br />debugjob -g 4||GPU|| 1 || 96||4||  755GiB|| 30 minutes
+|debugjob -g 4<br /><small>same as <code>debugjob 1</code></small> ||GPU|| 1 || 96||4||  755GiB|| 30 minutes
 |-
-|debugjob 2<br />debugjob -g 8||GPU|| 2 ||192||8||2x755GiB|| 15 minutes
+|debugjob -g 8<br /><small>same as <code>debugjob 2</code></small> ||GPU|| 2 ||192||8||2x755GiB|| 15 minutes
 |}
+Note that `debugjob 1 -g 4` as a single command is **not** valid: `-g` is only
+consumed by the wrapper when it is the first argument, and `salloc`'s short GPU
+option is `-G`, not `-g`. Either alternative alone works.
+
 The shell environment in a debugjob will be similar to the environment you get when you have just logged in: only standard modules loaded, no internet access, no write access to the home and project file systems, and no job submissions. By the way, if you want the session to inherit the modules that you had loaded before issuing the debugjob command, you can add "<code>--export=ALL</code>" as the first option to debugjob.
 
 * If your test job requires more time than allowed by <code>debugjob</code>, you can request an interactive session from the regular queue using <code>salloc</code>. For CPU test jobs, the command would be as follows:

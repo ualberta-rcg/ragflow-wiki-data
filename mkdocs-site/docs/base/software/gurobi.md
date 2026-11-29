@@ -4,100 +4,101 @@ slug: "gurobi"
 lang: "base"
 
 source_wiki_title: "Gurobi"
-source_hash: "10c8854a06c6d8424a48cf569308492a"
-last_synced: "2026-11-15T02:27:25.182546+00:00"
-last_processed: "2026-11-15T03:30:31.979596+00:00"
+source_hash: "e746e1a69059ca5c6a6895c8f4dbf8da"
+last_synced: "2026-11-29T03:34:07.360668+00:00"
+last_processed: "2026-11-29T04:33:00.595238+00:00"
 
 tags:
   - software
 
 keywords:
-  - "pip install pandas"
-  - "module load gurobi"
-  - "virtualenv"
-  - "seg fault"
-  - "single license checkout"
-  - "SLURM script"
-  - "parameters"
-  - "gurobipy installation script"
-  - "matrix example Python"
+  - "Gurobi Java module"
+  - "virtual Python environment"
+  - "optimization status codes"
+  - "gurobi_cl --tokens"
+  - "slurm script"
+  - "pip install"
+  - "Python users"
   - "4096 simultaneous uses"
-  - "slurm sbatch"
-  - "Alliance clusters"
-  - "1000 licenses limit"
-  - "Gurobi license"
-  - "binary wheel from PyPI"
-  - "sbatch slurm submission"
-  - "Gurobi problem"
-  - "virtual environment"
-  - "academic usage agreement"
-  - "Slurm script"
-  - "Gurobi for Python"
-  - "Python versions"
-  - "Gurobi 11.0.1"
-  - "EBROOTGUROBI"
-  - "StdEnv/2023"
-  - "Gurobi citation"
-  - "Cluster batch job submission"
-  - "facility location model"
-  - "Python virtual environment"
-  - "SLURM job script"
-  - "sbatch"
-  - "Python imports"
-  - "Gurobi"
-  - "Jupyter notebook"
+  - "setup.py"
+  - "interactive Gurobi shell"
+  - "Gurobi versions"
+  - "seg fault"
+  - "Gurobi Jupyter notebook"
   - "parallel jobs"
-  - "StdEnv"
-  - "license server Ontario"
-  - "setup.py deprecated"
-  - "sq command"
-  - "dependency after"
-  - "squeue"
-  - "sbatch command"
   - "gurobipy"
-  - "Gurobi command-line interface"
-  - "gurobi_cl"
-  - "Java module"
-  - "gurobi license"
-  - "Gurobi environment activation"
+  - "slurm scripts"
+  - "Gurobi versions 11.0.0"
+  - "unmanylinuxize.sh"
   - "module load"
-  - "gurobi_cl token check"
+  - "license token"
+  - "single Gurobi environment"
+  - "recording API calls"
+  - "virtual environment"
+  - "Python versions"
   - "license server overload"
+  - "load the modules"
+  - "academic usage agreement"
+  - "custom python scripts"
+  - "sbatch"
+  - "parameter descriptions"
+  - "distributed optimization up to 100 nodes"
+  - "popular Python packages"
+  - "Version 11.0.1"
+  - "command-line parameters"
+  - "Python virtual environment"
+  - "attributes"
+  - "Gurobi Python interface"
+  - "Gurobi license usage"
+  - "sbatch --dependency=after"
+  - "Gurobi for Python"
+  - "SLURM job script"
+  - "Gurobi"
+  - "Gurobi Python virtual environment"
+  - "binary wheel"
+  - "virtualenv"
+  - "Gurobi license"
+  - "Slurm script"
+  - "Gurobi citation and support"
+  - "gurobi_cl"
+  - "multiple models"
+  - "queue"
+  - "license checkout minimization"
 
 questions:
-  - "What are the license limitations for using Gurobi on the Alliance clusters, including the total number of simultaneous tokens and node distribution?"
-  - "How can a user test whether their Gurobi license is correctly set up on a cluster and resolve a “Fail” outcome?"
-  - "What steps should users take to minimize license checkouts and prevent overloading the Gurobi license server?"
-  - "How can you check the average number of Gurobi licenses used per running job on a single cluster versus multiple clusters, and what does a “divide by zero” error indicate in this context?"
-  - "What Slurm script pattern should be used to submit many Gurobi jobs gradually, ensuring licenses are checked out one at a time using the `after` dependency option?"
-  - "Which commands and steps are required to start an interactive allocation and run Gurobi either via the command‑line tool `gurobi_cl` or the interactive Gurobi shell?"
-  - "What are the two conditions that must be met to prevent the license server from being overloaded?"
-  - "How can you check that the number of licenses your jobs are using on all Alliance clusters stays below 1000?"
-  - "What is the total number of licenses available for use across the clusters?"
-  - "How do you submit a prepared Slurm script for a Gurobi problem to the queue?"
-  - "Which command is used to check the status of jobs in the queue after submission?"
-  - "Where are the example problems located that the provided Slurm scripts demonstrate solving?"
-  - "How does the first Slurm script pass Gurobi parameters to the command‑line tool, and which example parameter is demonstrated?"
-  - "Why must a gurobi.env file be generated in the Python Slurm script, and what are the potential consequences of not creating it?"
-  - "What steps are needed to use Gurobi alongside third‑party Python packages, and how can one identify compatible Gurobi and Python version combinations?"
-  - "What are the step‑by‑step instructions for installing Gurobi for Python when using Gurobi 10.0.3 (or older) on a system with StdEnv/2023?"
-  - "How does the installation procedure change for Gurobi 11.0.1 (and newer), and what specific commands are required to set up the virtual environment and install the package?"
-  - "Why has the traditional `python setup.py` method been deprecated for newer Gurobi releases, and what alternative approach (e.g., downloading a binary wheel from PyPI) is recommended?"
-  - "Which Python versions are supported by Gurobi 8.1.1 in the StdEnv/2016 environment?"
-  - "How do you load the standard environment and the Gurobi module before listing the available Python versions?"
-  - "What is the significance of the different python* directories (e.g., python2.7_utf16, python3.7_utf32) shown in the Gurobi library path?"
-  - "Which Gurobi version should be used with StdEnv/2023 and why is version 11.0.0 avoided?"
-  - "What are the exact commands needed to create and activate the Python virtual environment for Gurobi?"
-  - "How does loading the module “gurobi/11.0.1 python” integrate with the virtual environment setup?"
-  - "How can the `unmanylinuxize.sh` script be used to install `gurobipy` on systems with Gentoo prefix where standard `pip install` commands fail?"
-  - "What commands are needed to activate the Gurobi virtual environment, load the required modules, and run the provided matrix example script?"
-  - "How should a custom Python script that uses Gurobi be packaged into a Slurm job script and submitted to the queue?"
-  - "How do you submit your Python script that uses Gurobi to the Slurm queue?"
-  - "What SBATCH directives are required in the `my_slurm_script.sh` file to specify the account and other job parameters?"
-  - "How should you load the virtual environment within the Slurm job before executing the script?"
-  - "How can you set up a SLURM job script to run a Gurobi Python script using a virtual environment?"
-  - "What extra module loads and command‑line options are needed to run Gurobi with Java in a SLURM job script?"
-  - "Where can users find documentation, example notebooks, citation instructions, and support resources for Gurobi?"
+  - "What are the license limitations for using Gurobi on the Alliance clusters, including token count, node distribution, and renewal date?"
+  - "How can a user verify that their account has been successfully added to the Alliance Gurobi license and check the current number of licenses in use?"
+  - "What practices should be followed to minimize Gurobi license checkouts during job execution, and why are they important?"
+  - "What two conditions must be satisfied to avoid overloading the Gurobi license server, and which commands can be used to verify each condition?"
+  - "How does the sample SLURM script employ the `after` dependency option to submit Gurobi jobs gradually rather than all at once?"
+  - "What are the steps to launch an interactive Gurobi session on a compute node, and how can you configure parameters like `Threads` and `Method` within the Gurobi shell?"
+  - "What are the advantages of using a single Gurobi environment across multiple models?"
+  - "Where can Python users find instructions on releasing a shared Gurobi license token for use with several models?"
+  - "How can running many parallel jobs in languages such as R lead to problems with Gurobi licensing?"
+  - "What is the purpose of Gurobi’s “recording API calls” feature and how does it work?"
+  - "Where can users find the official documentation for Gurobi’s parameter descriptions, attributes, and optimization status codes?"
+  - "How can recorded API calls be replayed in Gurobi, and what are the steps to do so?"
+  - "How can a Gurobi problem be submitted to a Slurm queue and its status checked?"
+  - "What steps must be included in a Slurm script to correctly set the number of threads for Gurobi when using the Python interface?"
+  - "Why is it necessary to create a Python virtual environment for Gurobi, and how should one choose the compatible Gurobi‑Python version combination?"
+  - "What is the newly recommended method for installing Gurobi for Python with Gurobi 11 versions and newer?"
+  - "How can gurobipy be installed for Gurobi versions 10.0.3 and older without encountering the read‑only file system error?"
+  - "Why does the guide advise skipping Gurobi version 11.0.0 and use version 11.0.1 instead?"
+  - "What steps are required to set up a virtual Python environment for installing both gurobipy and other packages such as pandas?"
+  - "How should one choose the appropriate combination of Gurobi and Python versions before installing the packages?"
+  - "Where can the list of Python versions supported by each major Gurobi version in the standard environments be found?"
+  - "What steps need to be performed once per system to set up Gurobi 11.0.0 (and newer) with a virtual environment?"
+  - "Why is Gurobi version 11.0.0 advised to be skipped in favor of version 11.0.1?"
+  - "Which versions of StdEnv are compatible with the described Gurobi installation process?"
+  - "What steps are required to install the gurobipy package in a virtual environment on a Gentoo‑prefix system, given that the usual pip install commands do not work?"
+  - "How do you activate the Gurobi environment, load the necessary modules, and run the provided matrix1.py example script?"
+  - "How can you submit a custom Python script that uses Gurobi to the job queue with a Slurm batch script?"
+  - "How can you configure a Slurm script to load a virtual environment before executing a custom Python script?"
+  - "What are the necessary import statements and libraries shown in the example `my_gurobi_script.py`?"
+  - "Which command is used to submit the Slurm job that runs your Python script to the queue?"
+  - "How do you set up a Slurm job script to run a Python script with Gurobi, including module loading and virtual environment activation?"
+  - "What extra module and command‑line options are needed to use Gurobi with Java in a Slurm job script?"
+  - "Where can users find Gurobi resources such as Jupyter notebook examples, citation instructions, and help/support channels?"
 
 status:
   downloaded: true
@@ -112,7 +113,7 @@ status:
 
 ## License limitations
 
-We support and provide a free license to use Gurobi on the [Nibi](../clusters/nibi.md), [Narval](../clusters/narval.md), [Fir](fir.md), [Rorqual](../clusters/rorqual.md), and [Trillium](../clusters/trillium.md) clusters. The license provides a total number of 4096 simultaneous uses (tokens in use) and permits distributed optimization with up to 100 nodes. A single user can run multiple simultaneous jobs. In order to use Gurobi, you must agree to certain conditions. Please [contact support](../support/technical_support.md) and include a copy of the following completed agreement. You will then be added into our license file as a user within a few days.
+We support and provide a free license to use Gurobi on the [Nibi](../clusters/nibi.md), [Narval](../clusters/narval.md), [Fir](fir.md), [Rorqual](../clusters/rorqual.md) and [Trillium](../clusters/trillium.md) clusters. The license provides a total number of 4096 simultaneous uses (tokens in use) and permits distributed optimization with up to 100 nodes. Its next expiry/renewal date is 2027-04-15. A single user can run multiple simultaneous jobs. In order to use Gurobi, you must agree to certain conditions. Please [contact support](../support/technical_support.md) and include a copy of the following completed agreement. You will then be added into our license file as a user within a few days.
 
 ### Academic usage agreement
 
@@ -131,7 +132,17 @@ module load gurobi
 gurobi_cl 1> /dev/null && echo Success || echo Fail
 ```
 
-If it returns "Success" you can begin using Gurobi immediately. If the test returns "Fail" then check whether a file named *~/.license/gurobi* exists. If it does then remove it, reload the gurobi module and run the test again. If it still returns "Fail" check whether there are any environment variables containing GUROBI being defined in either of our your *~/.bashrc* or *~/.bash_profile* files. If you find any, comment or remove the lines then logout and login again, reload the Gurobi module and run the test again. If you still get "Fail", [contact support](../support/technical_support.md) for help.
+If it returns "Success" you can begin using Gurobi immediately. If the test returns "Fail" then check whether a file named `~/.license/gurobi` exists. If it does then remove it, reload the Gurobi module and run the test again. If it still returns "Fail" check whether there are any environment variables containing GUROBI being defined in either of your `~/.bashrc` or `~/.bash_profile` files. If you find any, comment or remove the lines then logout and login again, reload the Gurobi module and run the test again. If you still get "Fail", [contact support](../support/technical_support.md) for help.
+
+### Current license usage
+
+Assuming the license test above works for your username, then on any cluster run the following command. It will report the total "current" licenses in use by all users across all clusters. The following example output shows 500 licenses in use and therefore 3596 free for jobs:
+
+```bash
+module load gurobi
+gurobi_cl --tokens | grep Max
+# Expected output: Maximum allowed uses: 4096, current: 500
+```
 
 ### Minimizing license checkouts
 
@@ -146,27 +157,25 @@ There are two other conditions that your jobs should satisfy to ensure the licen
 
 ```bash
 module load gurobi
-gurobi_cl --tokens | grep $USER | wc -l
+gurobi_cl --tokens | grep $USER | wc -l # should be < 1000
 ```
-(should be < 1000)
 
-The second condition is that each running Gurobi job should be using just 1 license (less commonly 2). Assuming all of your Gurobi jobs are running on the cluster that you are logged into, the average license usage per jobs may be checked by running:
+The second condition is that each running Gurobi job should be using just 1 license (less commonly 2). Assuming all of your Gurobi jobs are running on the cluster that you are logged into, the average license usage per job may be checked by running:
 
 ```bash
 module load gurobi
-echo "$(gurobi_cl --tokens | grep $USER | wc -l) / $(squeue -h -r -u $USER -t running | wc -l)" | bc -l
+echo "$(gurobi_cl --tokens | grep $USER | wc -l) / $(squeue -h -r -u $USER -t running | wc -l)" | bc -l # should be <= 2
 ```
-(should be <= 2)
 
 If, however, you are running jobs on many clusters, then instead this modified form of the previous command (which runs much slower) should be used:
 
 ```bash
 module load gurobi
-echo $(for n in $(gurobi_cl --tokens | grep $USER | awk "{print $1}"); do host $n; done | grep address | wc -l) / $(squeue -u $USER -h -t running -r | wc -l) | bc -l
+echo $(for n in $(gurobi_cl --tokens | grep $USER | awk "{print $1}"); do host $n; done | grep address | wc -l) / $(squeue -u $USER -h -t running -r | wc -l) | bc -l # should be <= 2
 ```
-(should be <= 2)
 
-Note that if you run either command on a cluster where there are no Gurobi jobs running then a "Runtime error Divide by zero error" message will be output accordingly.
+!!! note
+    If you run either command on a cluster where there are no Gurobi jobs running then a "Runtime error Divide by zero error" message will be output accordingly.
 
 If you will be submitting many Gurobi jobs to the scheduler in a loop, the following sample script may be used to ensure the jobs start gradually instead of all at once. Submitting jobs this way will in turn ensure licenses are checked out gradually rather than all at once and hence control the load imposed on our Gurobi license server. The script uses the [slurm](https://slurm.schedmd.com/sbatch.html) dependency `after` option introduced in [Advanced Job Submission](../running-jobs/advanced_job_submission.md).
 
@@ -197,23 +206,26 @@ salloc --time=1:00:0 --cpus-per-task=8 --mem=1G --account=def-xyz
 module load gurobi
 echo "Record 1" > gurobi.env # see *
 gurobi.sh
-gurobi> m = read('/cvmfs/restricted.computecanada.ca/easybuild/software/2017/Core/gurobi/8.1.1/examples/data/glass4.mps')
-gurobi> m.Params.Threads = 8 # see **
-gurobi> m.Params.Method = 2
-gurobi> m.Params.ResultFile = "glass4.sol"
-gurobi> m.Params.LogFile = "glass4.log"
-gurobi> m.optimize()
-gurobi> m.write('glass4.lp')
-gurobi> m.status # see ***
-gurobi> m.runtime # see ****
-gurobi> help()
+```
+
+```gurobi
+m = read('/cvmfs/restricted.computecanada.ca/easybuild/software/2017/Core/gurobi/8.1.1/examples/data/glass4.mps')
+m.Params.Threads = 8 # see **
+m.Params.Method = 2
+m.Params.ResultFile = "glass4.sol"
+m.Params.LogFile = "glass4.log"
+m.optimize()
+m.write('glass4.lp')
+m.status # see ***
+m.runtime # see ****
+help()
 ```
 
 where
-*   <https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html>
-**  <https://www.gurobi.com/documentation/8.1/refman/parameter_descriptions.html>
-*** <https://www.gurobi.com/documentation/8.1/refman/optimization_status_codes.html>
-**** <https://www.gurobi.com/documentation/8.1/refman/attributes.html>
+*   [https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html](https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html)
+*   [https://www.gurobi.com/documentation/8.1/refman/parameter_descriptions.html](https://www.gurobi.com/documentation/8.1/refman/parameter_descriptions.html)
+*   [https://www.gurobi.com/documentation/8.1/refman/optimization_status_codes.html](https://www.gurobi.com/documentation/8.1/refman/optimization_status_codes.html)
+*   [https://www.gurobi.com/documentation/8.1/refman/attributes.html](https://www.gurobi.com/documentation/8.1/refman/attributes.html)
 
 ### Replaying API calls
 
@@ -223,17 +235,17 @@ You can record API calls and repeat them with
 gurobi_cl recording000.grbr
 ```
 
-Reference: <https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html>
+Reference: [https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html](https://www.gurobi.com/documentation/8.1/refman/recording_api_calls.html)
 
 ## Cluster batch job submission
 
-Once a Slurm script has been prepared for a Gurobi problem, it can be submitted to the queue by running the `sbatch script-name.sh` command. The jobs status in the queue can then be checked by running the `sq` command. The following Slurm scripts demonstrate solving 2 problems provided in the `examples` directory of each Gurobi module.
+Once a Slurm script has been prepared for a Gurobi problem, it can be submitted to the queue by running the `sbatch script-name.sh` command. The job status in the queue can then be checked by running the `sq` command. The following Slurm scripts demonstrate solving 2 problems provided in the `examples` directory of each Gurobi module.
 
 ### Data example
 
 The following Slurm script utilizes the Gurobi command-line interface to solve a simple coin production model written in LP format. The last line demonstrates how [parameters](https://docs.gurobi.com/projects/optimizer/en/current/concepts/parameters.html) can be passed directly to the Gurobi command-line tool "gurobi_cl" using simple command line arguments. For help choosing values see the *Performance and Parameters* and *Algorithms and Search* sections found in the [Gurobi Knowledge Base](https://support.gurobi.com/hc/en-us/categories/360000840331-Knowledge-Base) and the online [Gurobi documentation](https://docs.gurobi.com/current/).
 
-```bash linenums="1" title="script-lp_coins.sh"
+````sh linenums="1" title="script-lp_coins.sh"
 #!/bin/bash
 #SBATCH --account=def-group   # some account
 #SBATCH --time=0-00:30        # specify time limit (D-HH:MM)
@@ -247,13 +259,13 @@ module load gurobi/13.0.0
 
 rm -f coins.sol
 gurobi_cl Threads=$SLURM_CPUS_ON_NODE Method=2 ResultFile=coins.sol ${GUROBI_HOME}/examples/data/coins.lp
-```
+````
 
 ### Python example
 
-This is an example Slurm script for solving a [simple facility location model](https://www.gurobi.com/documentation/9.5/examples/a_list_of_the_grb_examples.html) with [Gurobi Python](https://www.gurobi.com/documentation/9.5/examples/facility_py.html). The example shows how to set the threads [parameter](https://www.gurobi.com/documentation/9.5/refman/parameters.html#sec:Parameters) equal to the number of cores allocated to a job by dynamically generating a [gurobi.env](https://www.gurobi.com/documentation/9.5/quickstart_linux/using_a_grb_env_file.html) file into the working directory when using the [Gurobi Python interface](https://www.gurobi.com/documentation/9.5/refman/python_parameter_examples.html). This must be done for each submitted job, otherwise Gurobi will (by default) start as many execute [threads](https://www.gurobi.com/documentation/9.5/refman/threads.html#parameter:Threads) as there are physical cores on the compute node, potentially slowing down the job and negatively impacting other user jobs running on the same node.
+This is an example Slurm script for solving a [simple facility location model](https://www.gurobi.com/documentation/9.5/examples/a_list_of_the_grb_examples.html) with [Gurobi Python](https://www.gurobi.com/documentation/9.5/examples/facility_py.html). The example shows how to set the [threads parameter](https://www.gurobi.com/documentation/9.5/refman/parameters.html#sec:Parameters) equal to the number of cores allocated to a job by dynamically generating a [gurobi.env](https://www.gurobi.com/documentation/9.5/quickstart_linux/using_a_grb_env_file.html) file into the working directory when using the [Gurobi Python interface](https://www.gurobi.com/documentation/9.5/refman/python_parameter_examples.html). This must be done for each submitted job, otherwise Gurobi will (by default) start as many execute [threads](https://www.gurobi.com/documentation/9.5/refman/threads.html#parameter:Threads) as there are physical cores on the compute node, potentially slowing down the job and negatively impacting other user jobs running on the same node.
 
-```bash linenums="1" title="script-facility.sh"
+````sh linenums="1" title="script-facility.sh"
 #!/bin/bash
 #SBATCH --account=def-group   # some account
 #SBATCH --time=0-00:30        # specify time limit (D-HH:MM)
@@ -269,29 +281,29 @@ module load gurobi/11.0.1
 echo "Threads ${SLURM_CPUS_ON_NODE:-1}" > gurobi.env
 
 gurobi.sh ${GUROBI_HOME}/examples/python/facility.py
-```
+````
 
 ## Using Gurobi in Python virtual environments
 
 Gurobi brings its own version of Python which does not contain any 3rd-party Python packages except Gurobi. In order to use Gurobi together with popular Python packages like NumPy, Matplotlib, Pandas and others, we need to create a [virtual Python environment](python.md#creating-and-using-a-virtual-environment) in which we can install both `gurobipy` and for example `pandas`. Before we start, we need to decide which combination of versions for Gurobi and Python to use. Following is a list of the Python versions supported by the major Gurobi versions installed in the previous through current standard environments (StdEnv):
 
 ```bash
-[name@server ~] module load StdEnv/2016; module load gurobi/8.1.1; cd $EBROOTGUROBI/lib; ls -d python*
-python2.7  python2.7_utf16  python2.7_utf32  python3.5_utf32  python3.6_utf32  python3.7_utf32
+module load StdEnv/2016; module load gurobi/8.1.1; cd $EBROOTGUROBI/lib; ls -d python*
+# Expected output: python2.7  python2.7_utf16  python2.7_utf32  python3.5_utf32  python3.6_utf32  python3.7_utf32
 
-[name@server ~] module load StdEnv/2020; module load gurobi/9.5.2; cd $EBROOTGUROBI/lib; ls -d python*
-python2.7_utf16  python2.7_utf32  python3.10_utf32  python3.7  python3.7_utf32  python3.8_utf32  python3.9_utf32
+module load StdEnv/2020; module load gurobi/9.5.2; cd $EBROOTGUROBI/lib; ls -d python*
+# Expected output: python2.7_utf16  python2.7_utf32  python3.10_utf32  python3.7  python3.7_utf32  python3.8_utf32  python3.9_utf32
 
-[name@server ~] module load StdEnv/2023; module load gurobi/10.0.3; cd $EBROOTGUROBI/lib; ls -d python*
-python3.10_utf32  python3.11_utf32  python3.7  python3.7_utf32  python3.8_utf32  python3.9_utf32
+module load StdEnv/2023; module load gurobi/10.0.3; cd $EBROOTGUROBI/lib; ls -d python*
+# Expected output: python3.10_utf32  python3.11_utf32  python3.7  python3.7_utf32  python3.8_utf32  python3.9_utf32
 
-[name@server ~] module load StdEnv/2023; module load gurobi/11.0.1; cd $EBROOTGUROBI/lib; ls -d python*
-python3.11
+module load StdEnv/2023; module load gurobi/11.0.1; cd $EBROOTGUROBI/lib; ls -d python*
+# Expected output: python3.11
 ```
 
 ### Installing Gurobi for Python
 
-As mentioned near the end of this official document [How do I install Gurobi for Python?](http://support.gurobi.com/hc/en-us/articles/360044290292-How-do-I-install-Gurobi-for-Python), the previously recommended method for installing Gurobi for Python with `setup.py` has been deprecated to only be usable with Gurobi 10 versions (and older). Section *Gurobi 11 versions (and newer)* below shows how to simultaneously download a compatible binary wheel from [pypi.org](https://pypi.org/project/gurobipy/) and convert it into a format usable with the newly recommended command to install Gurobi for Python.
+As mentioned near the end of this official document [How do I install Gurobi for Python?](http://support.gurobi.com/hc/en-us/articles/360044290292-How-do-I-install-Gurobi-for-Python), the previously recommended method for installing Gurobi for Python with `setup.py` has been deprecated to only be usable with Gurobi 10 versions (and older). Section *Gurobi versions 11.0.0 (and newer)* below shows how to simultaneously download a compatible binary wheel from [pypi.org](https://pypi.org/project/gurobipy/) and convert it into a format usable with the newly recommended command to install Gurobi for Python.
 
 ### Gurobi versions 10.0.3 (and older)
 
@@ -302,28 +314,29 @@ module load gurobi/10.0.3 python
 virtualenv --no-download  ~/env_gurobi
 source ~/env_gurobi/bin/activate
 ```
+
 Now install any Python packages you want to use, in this case `pandas`:
 
 ```bash
 pip install --no-index  pandas
 ```
-Next, install gurobipy in the environment. Note that as of StdEnv/2023 the installation can no longer be done under `$EBROOTGUROBI` using the command `python setup.py build --build-base /tmp/${USER} install` since a fatal error (`error: could not create 'gurobipy.egg-info': Read-only file system`) will occur. Instead, the required files need to be copied elsewhere (such as `/tmp/$USER`) and the installation made from there, for example:
+
+Next, install `gurobipy` in the environment. Note that as of StdEnv/2023 the installation can no longer be done under `$EBROOTGUROBI` using the command `python setup.py build --build-base /tmp/${USER} install` since a fatal error (`error: could not create 'gurobipy.egg-info': Read-only file system`) will occur. Instead, the required files need to be copied elsewhere (such as `/tmp/$USER`) and the installation made from there, for example:
 
 ```bash
 mkdir /tmp/$USER
 cp -r $EBROOTGUROBI/{lib,setup.py} /tmp/$USER
 cd /tmp/$USER
 python setup.py install
-/home/roberpj/env_gurobi/lib/python3.11/site-packages/setuptools/_core_metadata.py:158: SetuptoolsDeprecationWarning: Invalid config.
-!!
-
-        ********************************************************************************
-        newlines are not allowed in `summary` and will break in the future
-        ********************************************************************************
-
-!!
-  write_field('Summary', single_line(summary))
-removing /tmp/roberpj/build
+# Expected output (may vary slightly, showing a SetuptoolsDeprecationWarning):
+# /home/roberpj/env_gurobi/lib/python3.11/site-packages/setuptools/_core_metadata.py:158: SetuptoolsDeprecationWarning: Invalid config.
+# !!
+#         ********************************************************************************
+#         newlines are not allowed in `summary` and will break in the future
+#         ********************************************************************************
+# !!
+#   write_field('Summary', single_line(summary))
+# removing /tmp/roberpj/build
 deactivate
 ```
 
@@ -336,41 +349,44 @@ module load gurobi/11.0.1 python
 virtualenv --no-download  ~/env_gurobi
 source ~/env_gurobi/bin/activate
 ```
-As before, install any needed Python packages. Since the following matrix example requires `numpy`, we install the pandas package:
+
+As before, install any needed Python packages. Since the following matrix example requires `numpy`, we install the `pandas` package:
 
 ```bash
 pip install --no-index  pandas
 ```
-Next install gurobipy into the environment. As mentioned above and in [this article](https://support.gurobi.com/hc/en-us/articles/360044290292-How-do-I-install-Gurobi-for-Python) the use of setup.py to install Gurobi for python is deprecated starting with Gurobi 11. Both pip and conda are given as alternatives; however, since conda should not be used on our systems, the pip approach will be demonstrated here. The installation of gurobipy is slightly complicated since our Linux systems are set up with gentoo prefix. As a result neither A) the recommended command to download and install the gurobipy extension from the public PyPI server `pip install gurobipy==11.0.1` mentioned in the article line or B) the offline command to install the wheel with `python -m pip install --find-links <wheel-dir> --no-index gurobipy`, will work. Instead, we have prepared a script to download and simultaneously convert the existing wheel into a usable format with a new name. There is one caveat; for each new Gurobi version, you must go into [https://pypi.org/project/gurobipy/11.0.1/#history](https://pypi.org/project/gurobipy/11.0.1/#history) and click on the desired version followed by the `Download files` button located in the menu on the left. Finally, click to copy the https link for the wheel file (named `gurobipy-11.0.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` in the case of Gurobi 11.0.1) and paste it as the `--url` argument as shown below:
+
+Next install `gurobipy` into the environment. As mentioned above and in [this article](https://support.gurobi.com/hc/en-us/articles/360044290292-How-do-I-install-Gurobi-for-Python) the use of `setup.py` to install Gurobi for python is deprecated starting with Gurobi 11. Both pip and conda are given as alternatives; however, since conda should not be used on our systems, the pip approach will be demonstrated here. The installation of `gurobipy` is slightly complicated since our Linux systems are set up with gentoo prefix. As a result neither A) the recommended command to download and install the `gurobipy` extension from the public PyPI server `pip install gurobipy==11.0.1` mentioned in the article line or B) the offline command to install the wheel with `python -m pip install --find-links <wheel-dir> --no-index gurobipy`, will work. Instead, we have prepared a script to download and simultaneously convert the existing wheel into a usable format with a new name. There is one caveat; for each new Gurobi version, you must go into [https://pypi.org/project/gurobipy/11.0.1/#history](https://pypi.org/project/gurobipy/11.0.1/#history) and click on the desired version followed by the `Download files` button located in the menu on the left. Finally, click to copy the https link for the wheel file (named `gurobipy-11.0.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` in the case of Gurobi 11.0.1) and paste it as the `--url` argument as shown below:
 
 ```bash
 wget https://raw.githubusercontent.com/ComputeCanada/wheels_builder/main/unmanylinuxize.sh
 chmod u+rx unmanylinuxize.sh
-./unmanylinuxize.sh --package gurobipy --version 11.0.1 --url https://files.pythonhosted.org/packages/1c/96/4c800e7cda4a1688d101a279087646912cf432b0f61ff5c816f0ba8503e0/gurobipy-11.0.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+./unmanylinuxize.sh --package gurobipy --version 11.0.1 --url https://files.pythonhosted.org/packages/1c/96/4c800e7cda4a1688d101a279087646912cf432b0f61ff5c816f0bc8503e0/gurobipy-11.0.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 ls
-gurobipy-11.0.1-cp311-cp311-linux_x86_64.whl  unmanylinuxize.sh
+# Expected output: gurobipy-11.0.1-cp311-cp311-linux_x86_64.whl  unmanylinuxize.sh
 python -m pip install --find-links $PWD --no-index gurobipy
 deactivate
 ```
 
 ### Running Gurobi in the environment
 
-Once created our Gurobi environment can be activated and used at any time. To demonstrate this we also load gurobi (so `$EBROOTGUROBI` is defined) and `scipy-stack` (so scipy is available). Both are required to run the matrix example (along with numpy that was already installed into our environment with pip in a previous step above via pandas).
+Once created, our Gurobi environment can be activated and used at any time. To demonstrate this we also load Gurobi (so `$EBROOTGUROBI` is defined) and `scipy-stack` (so `scipy` is available). Both are required to run the matrix example (along with `numpy` that was already installed into our environment with pip in a previous step above via pandas).
 
 ```bash
 module load gurobi/11.0.1 scipy-stack
 source ~/env_gurobi/bin/activate
+# Environment activated
 ```
 
-Python scripts, such as the examples provided with the gurobi module can now be run (within the virtual environment) using python:
+Python scripts, such as the examples provided with the Gurobi module can now be run (within the virtual environment) using `python`:
 
 ```bash
 python $EBROOTGUROBI/examples/python/matrix1.py
 ```
 
-Likewise custom python scripts such as the following can be run as jobs in the queue by writing slurm scripts that load your virtual environment.
+Likewise custom Python scripts such as the following can be run as jobs in the queue by writing Slurm scripts that load your virtual environment.
 
-```python title="my_gurobi_script.py"
+```python
 import pandas as pd
 import numpy as np
 import gurobipy as gurobi
@@ -380,7 +396,7 @@ from gurobipy import *
 
 Submit your script to the queue by running `sbatch my_slurm_script.sh` as per usual:
 
-```bash linenums="1" title="my_slurm_script.sh"
+````sh linenums="1" title="my_slurm_script.sh"
 #!/bin/bash
 #SBATCH --account=def-somegrp  # specify an account
 #SBATCH --time=0-00:30         # time limit (D-HH:MM)
@@ -396,15 +412,15 @@ echo "Threads ${SLURM_CPUS_ON_NODE:-1}" > gurobi.env
 
 source ~/env_gurobi/bin/activate
 python my_gurobi_script.py
-```
+````
 
-Further information regarding how to create and use python virtual environments within job scripts can be found [here](python.md#creating-virtual-environments-inside-of-your-jobs).
+Further information regarding how to create and use Python virtual environments within job scripts can be found [here](python.md#creating-virtual-environments-inside-of-your-jobs).
 
 ## Using Gurobi with Java
 
 To use Gurobi with Java, you will also need to load a Java module and add an option to your Java command in order to allow the Java virtual environment to find the Gurobi libraries. A sample job script is below:
 
-```bash linenums="1" title="gurobi-java.sh"
+````sh linenums="1" title="gurobi-java.sh"
 #!/bin/bash
 #SBATCH --time=0-00:30        # time limit (D-HH:MM)
 #SBATCH --cpus-per-task=1     # number of CPUs (threads) to use
@@ -414,7 +430,7 @@ module load java/14.0.2
 module load gurobi/9.1.2
 
 java -Djava.library.path=$EBROOTGUROBI/lib -Xmx4g -jar my_java_file.jar
-```
+````
 
 ## Using Gurobi with Jupyter notebooks
 
@@ -429,6 +445,6 @@ A demo case of using Gurobi with Jupyter notebooks on our systems can be found i
 ## Getting Help
 
 The Gurobi general Help Center is located [here](https://support.gurobi.com/hc/en-us).
-Gurobot, a new Gurobi AI Agent, is available [here](https://portal.gurobi.com/iam/chat).
+Gurobot a new Gurobi AI Agent is available [here](https://portal.gurobi.com/iam/chat).
 The official online Gurobi documentation is [here](https://docs.gurobi.com/13.0/).
 For help using Gurobi on the Alliance [submit a ticket](../support/technical_support.md).
