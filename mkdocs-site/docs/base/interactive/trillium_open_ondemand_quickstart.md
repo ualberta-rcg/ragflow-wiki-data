@@ -4,116 +4,114 @@ slug: "trillium_open_ondemand_quickstart"
 lang: "base"
 
 source_wiki_title: "Trillium Open OnDemand Quickstart"
-source_hash: "60e5bef53ab3e78a16aad40521359a09"
-last_synced: "2026-11-22T02:53:44.276809+00:00"
-last_processed: "2026-11-22T04:06:32.225342+00:00"
+source_hash: "24afda24dabc744e08687b68f82f5c03"
+last_synced: "2026-12-06T03:44:22.825305+00:00"
+last_processed: "2026-12-06T04:35:10.327125+00:00"
 
 tags:
   []
 
 keywords:
-  - "NVIDIA H100 80GB GPUs"
-  - "load appropriate modules"
-  - "Shut Down Kernel"
-  - "Rstudio"
-  - "VS Code extensions"
-  - "job submission page"
-  - "JupyterLab"
-  - "environment variable"
-  - "Open OnDemand"
-  - "Terminal access"
-  - "requested limits"
-  - "JupyterHub limits"
   - "Slurm job templates"
-  - "list of binaries"
-  - "Python virtual environment"
-  - "standard output and error messages"
-  - "session card"
   - "Open Composer"
-  - "Interactive job submission"
-  - "Default Python 3 kernel packages"
-  - "Trillium scheduler"
-  - "job parameters"
-  - "remote desktop environment"
-  - "support ticket button"
-  - "Octave GUI"
-  - "license for products"
-  - "monitoring jobs"
-  - "error logs"
-  - "file browser"
-  - "GPU resources (h100_1.10 MIG)"
   - "load required modules"
-  - "VSCode"
-  - "Installed applications (JupyterLab"
-  - "job status"
-  - "Job monitoring"
-  - "MATLAB)"
-  - "Software modules"
-  - "temporarily exceed"
-  - "hardware"
+  - "Supported applications"
+  - "column headers sorting"
+  - "job submission and monitoring"
+  - "LibreChat cannot"
   - "Interactive Apps tab"
-  - "Submit Support Ticket"
-  - "My Interactive Sessions page"
-  - "JupyterLab kernel"
-  - "Trillium Desktop"
-  - "JupyterLab session"
-  - "request limits before application"
-  - "output.log"
-  - "job output tab"
   - "Trillium"
-  - "Octave's GUI"
-  - "Active Jobs"
-  - "filter jobs"
-  - "Undetermined session error"
-  - "Slurm scheduler"
-  - "History tab"
+  - "sandbox"
+  - "Python virtual environment"
+  - "JupyterLab kernel"
+  - "scheduler"
   - "Software Modules tab"
-  - "AMD EPYC 9654"
+  - "Dashboard"
+  - "GPU resources (h100_1.10 MIG profile)"
+  - "JupyterLab default kernel packages"
+  - "file browser"
+  - "My Interactive Sessions page"
+  - "job parameters"
+  - "History tab"
+  - "output.log"
+  - "Cluster"
+  - "Open OnDemand"
+  - "JupyterLab"
+  - "Globus"
+  - "Job Name"
+  - "run Python"
+  - "Jupyter Lab"
+  - "wall clock time"
+  - "job status"
+  - "VS Code extensions"
+  - "/cvmfs/"
+  - "password + MFA authentication"
+  - "shut down kernel"
+  - "number of nodes"
+  - "All Jobs"
+  - "Video tutorials"
+  - "JupyterLab session"
+  - "LibreChat AI assistant"
   - "default kernel"
-  - "job submission interface"
-  - "Intel CascadeLake"
+  - "Terminal Access"
+  - "Software modules"
+  - "core and memory limits"
+  - "job script"
+  - "Slurm jobs"
+  - "Octave GUI"
+  - "Trillium Desktop"
+  - "job submission page"
+  - "Script Location"
+  - "Interactive app submission form"
+  - "job submission"
+  - "sandbox directory"
+  - "job details"
+  - "myscinet portal"
+  - "Undetermined session error"
+  - "File Browser"
   - "interactive applications"
+  - "JupyterHub"
 
 questions:
-  - "How do you log into the Open OnDemand portal and what authentication steps are required?"
-  - "What file management capabilities does Open OnDemand provide, and how should you handle uploading files larger than the 10 GB limit?"
-  - "How can existing Python virtual environments be ported to Open OnDemand, and which command is used to configure them for JupyterLab?"
-  - "How can users access interactive applications in Open OnDemand?"
-  - "What steps are required on the job submission page to configure job parameters for an interactive application?"
-  - "Where can users find the video tutorial that demonstrates the Globus file browser?"
-  - "How can you submit an interactive job, monitor its status, and access both the application interface and a terminal on the allocated node?"
-  - "Which GPU resource is currently available for interactive sessions, and what are its memory and compute specifications?"
-  - "What Python packages are pre‑installed with the default JupyterLab kernel, and how can you load additional modules for other packages?"
+  - "How can users port their existing Python virtual environments to work on the Trillium Open OnDemand service?"
+  - "What steps are required to log in to the Open OnDemand portal and access its file management features?"
+  - "Which interactive applications are available through Open OnDemand and how are they launched from the web interface?"
+  - "How do you access and launch interactive applications in Open OnDemand?"
+  - "What actions must you take on the job submission page after selecting an application?"
+  - "Where can you find the File Browser video tutorial mentioned in the text?"
+  - "What steps must be taken to launch an interactive application and monitor its status after submission?"
+  - "Which GPU resource profile is currently available, and what are its memory and compute specifications?"
+  - "Which applications are pre‑installed for interactive sessions, and how can users load additional Python packages in JupyterLab?"
   - "How can you create a custom Python virtual environment and register it as a JupyterLab kernel?"
   - "What steps are needed to install personal VS Code extensions on code‑server versions released before November 2026?"
-  - "What is the process for launching a GUI application like Octave through the Trillium Desktop remote desktop environment?"
+  - "What capabilities does LibreChat offer inside its sandbox, and which operations are deliberately blocked?"
   - "How can you start a JupyterLab session with the default kernel and use the pre‑installed packages?"
   - "What steps are required to load additional packages that are not listed, using the Software Modules tab?"
-  - "If the kernel is already running after loading new modules, what must you do to apply the changes?"
-  - "How do you load the necessary modules before launching a GUI application in the remote desktop environment?"
-  - "What command can you use to view the list of Octave binaries installed for a specific application?"
-  - "Why might different applications require different methods to start their graphical interfaces?"
-  - "How do you select and configure a job template in Open Composer before submitting a job to the Trillium scheduler?"
-  - "What are the purposes of the extra fields (Script Location, Script Name, Job Name, Cluster) on the Open Composer job submission page, and how do they affect job execution?"
-  - "How can you monitor and filter the status of your submitted jobs using the History tab in Open Composer?"
-  - "How can you view and track the status of your submitted jobs in Open Composer?"
-  - "What are the different job statuses displayed in the History tab, and what do they indicate?"
-  - "Which tools does Open Composer provide for filtering and obtaining detailed information about specific jobs?"
-  - "How can you monitor and filter your active jobs in Open Composer, and where can you find more detailed information about each job?"
-  - "How do you access a web‑based terminal on the Trillium cluster using Open OnDemand?"
-  - "Where can you browse available software modules and obtain the command to load a specific module for use in sessions or job scripts?"
-  - "How can you open and view the <code>output.log</code> file for a job session?"
-  - "What type of information is contained in the <code>output.log</code> file, and how can it help diagnose job issues?"
-  - "What steps should you follow and what information should you provide when submitting a support ticket using the button on the job’s session card?"
-  - "What causes the “Your session has entered a bad state” undetermined session error in Open OnDemand, and under what circumstances does it most often occur?"
-  - "Which specific actions should a user take to troubleshoot this error, including checking the output.log file and resubmitting the session?"
-  - "How does Open OnDemand differ from the former JupyterHub regarding authentication, supported applications, resource limits, and available system features?"
-  - "What hardware configurations are listed, and what are their main specifications (CPU type, core count, clock speed, RAM, and GPU presence)?"
-  - "Which configuration is labeled as the default, and what are its CPU and memory details?"
-  - "How do the “high memory” and GPU‑accelerated configurations differ in terms of CPU count, RAM, and additional components?"
-  - "What steps must be taken to request resource limits before starting an application?"
-  - "How are limits on JupyterHub enforced, and is it possible to exceed them temporarily?"
-  - "Which users are allowed to access these products according to the licensing policy?"
+  - "Why must you shut down and restart the kernel after loading new modules, and how is this done?"
+  - "Which command-line tools are available for use according to the text?"
+  - "What actions is LibreChat explicitly prohibited from performing within the sandbox environment?"
+  - "Where can users find information about the software stack that is accessible?"
+  - "How can you launch a GUI application such as Octave using the Trillium Desktop on Open OnDemand?"
+  - "What steps are required to submit a batch job with Open Composer, and which job parameters can you configure?"
+  - "How can you modify the image quality and compression settings of a Trillium Desktop session to improve performance?"
+  - "What job parameters can be adjusted to control the resources used by a job?"
+  - "How does changing the job parameters affect the automatically generated job script?"
+  - "What is the purpose of the extra fields at the top of the page when submitting a job?"
+  - "What are the required fields (Script Location, Script Name, Job Name, Cluster) that must be set before submitting a job in Open Composer, and how does selecting a GPU‑enabled cluster affect the job parameters?"
+  - "How can users monitor, filter, and access detailed information about their submitted jobs using the History and Jobs tabs in Open Composer?"
+  - "Which application types are currently supported by Open Composer for Slurm jobs, and what additional script modifications might be needed to meet specific user requirements?"
+  - "How can you sort jobs in the queue by different columns, such as job status?"
+  - "What details are shown when you click the “>” icon next to a job entry?"
+  - "How do you display all jobs in the queue and where can you access a more detailed view of your jobs?"
+  - "How do you access the web‑based terminal for Trillium via Open OnDemand?"
+  - "Where can you view and load software modules for interactive sessions or job scripts in Open OnDemand?"
+  - "What steps should you take to resolve the “Your session has entered a bad state” error message?"
+  - "How can I attach the <i>output.log</i> file using the button mentioned for further investigation?"
+  - "Where can I access the video tutorials for Dashboard, File Browser, Interactive Apps, Jupyter Lab, and Trillium Desktop?"
+  - "What are the specific timestamps for each tutorial in the provided YouTube links?"
+  - "What authentication methods are supported by Open OnDemand that differ from the password‑only approach of JupyterHub?"
+  - "Which additional applications (e.g., RStudio, VSCode, MATLAB) and features (e.g., terminal access, job monitoring) are available in Open OnDemand but not in JupyterHub?"
+  - "How do the core, memory, and time limits of Open OnDemand compare to those of JupyterHub, and what is required to obtain higher‑resource allocations?"
 
 status:
   downloaded: true
@@ -125,11 +123,10 @@ status:
 ---
 
 This page is specifically for the Open OnDemand service attached to Trillium. General information on the Open OnDemand instances in the clusters of the Alliance can be found on [Open OnDemand](open_ondemand.md).
-
+ 
 ## Porting existing virtual environments to Open OnDemand
 
-!!! warning "Important"
-    Because of the change of operating system and software stack, your existing virtual environment kernels for Python may not work right away in the OnDemand site. You should be able to activate your Python environments in a Trillium terminal (see [Terminal access](#terminal-access)) below, with all required Trillium modules loaded, and then issue the command **`venv2jup`** to get them working correctly. Please see [JupyterLab Configuration](#jupyterlab-configuration) for full instructions.
+**IMPORTANT: Because of the change of operating system and software stack, your existing virtual environment kernels for Python may not work right away in the OnDemand site. You should be able to activate your Python environments in a Trillium terminal (see [Terminal access](#terminal-access) below), with all required Trillium modules loaded, and then issue the command `venv2jup` to get them working correctly. Please see [JupyterLab Configuration](#jupyterlab-configuration) for full instructions.**
 
 ## Introduction
 
@@ -156,7 +153,7 @@ Storage quotas can also be displayed by clicking on the **Storage Quotas** link 
 
 ### Uploading files
 
-The current file size upload limit is 10GB. If you need to upload a file larger than this or are facing upload issues due to a bad internet connection for example, please try using [Globus](https://docs.scinet.utoronto.ca/index.php/Globus). There is a Globus button in the file browser at the top right, which will take you to the Globus web interface where you can log in with your Alliance username and password. The path navigated to in the Open OnDemand file browser will be the same path opened in Globus.
+The current file size upload limit is 10GB, if you need to upload a file larger than this or are facing upload issues due to a bad internet connection for example please try using [Globus](https://docs.scinet.utoronto.ca/index.php/Globus). There is a Globus button in the file browser at the top right, which will take you to the Globus web interface where you can log in with your Alliance username and password. The path navigated to in the Open OnDemand file browser will be the same path opened in Globus.
 
 * [File Browser Video Tutorial](https://youtu.be/XRozBBKwA8c?si=e6Z2PvHRsCVmTKAQ&t=1510)
 
@@ -172,7 +169,7 @@ Open OnDemand also features interactive applications that can be run directly fr
 
 When you have chosen your job parameters click on the **Launch** button to submit your job to the queue. You will be taken to the **My Interactive Sessions** page where you can see the status of your job, i.e. queued, running or completed. Once the job has been assigned a node and is running, you can click on the **Connect to ...** button to launch the application. The application will open in a new tab in your browser, and you can interact with it as if it was running locally.
 
-If you would like terminal access to the node where the application is running, to monitor the performance for example, you can click on the button beside **Host** starting with `>_`. This will open a terminal window in your browser where you can run commands on the node directly.
+If you would like terminal access to the node where the application is running, to monitor the performance for example you can click on the button beside **Host** starting with `>_`. This will open a terminal window in your browser where you can run commands on the node directly.
 
 If for whatever reason you would like to kill the job, you can do so by clicking on the red **Cancel** button in the job panel in the **My Interactive Sessions** page.
 
@@ -193,6 +190,7 @@ We currently support the following applications:
 * [SAS](https://www.sas.com/en_ca/home.html)<sup>4</sup>
 * [Stata](https://www.stata.com)<sup>4</sup>
 * [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer)
+* [LibreChat](https://www.librechat.ai)
 
 If you would like an application installed please email us at [support@scinet.utoronto.ca](mailto:support@scinet.utoronto.ca).
 
@@ -209,30 +207,31 @@ The default kernel comes with the following Python packages pre-installed: numpy
 
 If you want to use a Python package that is not installed by default or included as a software module, you can create a Python virtual environment with the required packages installed and run it as a JupyterLab kernel (see **Option 2** below).
 
-**Option 2**: Working with a [custom Python virtual environment](../software/python.md#creating-and-using-a-virtual-environment).
+**Option 2**: Working with a [custom Python virtual environment](../software/python.md#creating_and_using_a_virtual_environment).
 
 From a terminal (started either in JupyterLab or by clicking **Cluster** -> **Trillium Shell Access** from the OnDemand navigation bar) you can create your own Python virtual environment and install the packages you need. For example, to create a virtual environment called `myenv` and install the `numpy` package, you can run the following commands:
 
 ```bash
-[username@tri-login01]$ module load python/3.14.2
-[username@tri-login01]$ virtualenv --no-download ~/.virtualenvs/myenv
-[username@tri-login01]$ source ~/.virtualenvs/myenv/bin/activate
+module load python/3.14.2
+virtualenv --no-download ~/.virtualenvs/myenv
+source ~/.virtualenvs/myenv/bin/activate
 ```
+
 ```bash
-(myenv)[username@tri-login01]$ pip install numpy
+pip install numpy
 ```
 
 To turn this into a JupyterLab kernel, run the `venv2jup` command from within the activated virtual environment:
 
 ```bash
-(myenv)[username@tri-login01]$ venv2jup
+venv2jup
 ```
 
 When you start a JupyterLab session, you should now see your virtual environment, `myenv`, as a kernel option.
 
-### VS Code Extensions
+## VS Code Extensions
 
-VS Code comes with ~40 default extensions. Installing additional extensions is supported as well.
+VS Code comes with ~40 default extensions. Installing additional extensions is supported as well.  
 
 For earlier versions of the code-server from before November 2026, if you wanted to install your own extensions, you needed to follow these steps:
 
@@ -244,8 +243,36 @@ mkdir -p $CODESERVER_EXTENSIONS_DIR
 cp $MODULE_CODESERVER_EXTENSIONS_DIR/extensions.json $CODESERVER_EXTENSIONS_DIR
 for f in $MODULE_CODESERVER_EXTENSIONS_DIR/*-*; do ln -s $f $CODESERVER_EXTENSIONS_DIR; done
 ```
-* Add the following command to your `~/.bashrc` file: `export CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions`
+* Add the following command to your `~/.bashrc` file: `export CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions` 
 * Start a new VS Code interactive session and you will be able to install your own extensions.
+
+## LibreChat (Coming Soon...)
+
+LibreChat is a browser-based AI assistant that uses SciNet's AI inference service. The official LibreChat documentation can be found [here](https://www.librechat.ai/docs).
+
+Each session has a private sandbox at `/scratch/<username>/librechat-workspace`, also shown on the session card. Put any files you want the assistant to read or change in that directory; your files outside it are not exposed to the assistant.
+
+Two tools are enabled by default and can be turned off (or on) from the **+** menu in the chat box:
+* **Sandbox files** — read and write files in the sandbox.
+* **Run commands** — run commands in the sandbox. The compilers (`gcc`, `g++`), `make`, `git` and common utilities are available; shell and interpreter names (Python, bash) are rejected. Use the compilers to build and run code.
+
+**LibreChat can:**
+* Chat with SciNet AI in your browser. Inference runs on SciNet's AI service, so the session needs no GPU or local model.
+* Read and write files in the session sandbox.
+* Build and run code in the sandbox: e.g. `gcc`, `g++`, `make`, `git` and common command-line tools are available.
+* Read the software stack under `/cvmfs/`.
+
+**LibreChat cannot:**
+* Run Python, shells or other interpreters through the command tool; those names are rejected by design.
+* See or change your other files outside the sandbox, including the rest of scratch, home and project space.
+* Submit or manage Slurm jobs. It can suggest commands for you to run, but it cannot call `sbatch`, `srun` or `squeue`.
+* Search the web with a built-in tool: there is no web search or browsing integration at this time.
+
+### Permissions
+
+The assistant acts with your permissions. Its tools are scoped to your account, it cannot do anything you cannot do yourself.
+
+Prompts, and any sandbox files the assistant reads, are sent to SciNet's AI service. Do not put sensitive data in the chat or in the sandbox.
 
 ## Running an application GUI
 
@@ -255,9 +282,9 @@ If you would like to run software that has a graphical user interface (GUI) and 
 2. You will be taken to the job submission page. Choose how many cores and amount of memory you would like to allocate for your session in addition to your job length in hours. Then click on the **Launch** button to submit your job to the queue.
 3. This will take you to the **My Interactive Sessions** page. Once your job is running, you have the option to improve the **Image Quality** and **Image Compression** of the desktop session. Depending on the speed of your internet connection, you may want to set these lower to improve performance and responsiveness of the desktop. Click on the **Connect to Trillium Desktop** button to launch the remote desktop environment in a new tab.
 4. Once the desktop environment has loaded, open a terminal window using the desktop shortcut and load the required modules for Octave:
-    ```bash
-    $ module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 octave/7.2.0
-    ```
+   ```bash
+   $ module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 octave/7.2.0
+   ```
 5. Now launch Octave's GUI by typing `octave --gui` in the terminal window.
 
 You should now see Octave's GUI appear in the remote desktop environment. You can use this method to run other GUI applications as well, just make sure to load the appropriate modules before launching the application. Applications may have different ways to launch their GUI, so please refer to the application's documentation for more information. You can see the list of binaries installed for a given application by looking at its environment variable, e.g. run `ls $EBROOTOCTAVE/bin` to see the list of Octave binaries.
@@ -274,27 +301,27 @@ Once you have selected a job template, you will be taken to the job submission p
 
 The extra fields at the top of the page allow you to change how your job is submitted:
 
-*   **Script Location**: specifies the directory where the job script will be saved and where your job will be run from.
-*   **Script Name**: specifies the name of the job script file.
-*   **Job Name**: specifies the name of the job that will appear in the job queue.
-*   **Cluster**: allows you to change which cluster to submit your job to, e.g. Trillium (default) or Trillium-GPU. Selecting Trillium-GPU will provide an additional job parameter to request GPU resources.
+* **Script Location**: specifies the directory where the job script will be saved and where your job will be run from.
+* **Script Name**: specifies the name of the job script file.
+* **Job Name**: specifies the name of the job that will appear in the job queue.
+* **Cluster**: allows you to change which cluster to submit your job to, e.g. Trillium (default) or Trillium-GPU. Selecting Trillium-GPU will provide an additional job parameter to request GPU resources.
 
 Once you are happy with your job script, click on the **Submit** button to submit the job to the scheduler and save your script to the **Script Location**. If your job was submitted successfully, you will see a confirmation message at the top of the page with your job ID.
 
-Note: The template scripts provided in Open Composer are basic examples to get you started. You will need to modify the job script further to suit your specific needs, such as loading your required modules and specifying input/output files. The job script still needs to conform to the limits set by the Trillium Slurm scheduler. Please refer to the Trillium [documentation](https://docs.alliancecan.ca/wiki/trillium-quickstart.md#trillium-specific-restrictions) for more information on how to write job scripts.
+Note: The template scripts provided in Open Composer are basic examples to get you started. You will need to modify the job script further to suit your specific needs, such as loading your required modules and specifying input/output files. The job script still needs to conform to the limits set by the Trillium Slurm scheduler. Please refer to the Trillium [documentation](https://docs.alliancecan.ca/wiki/Trillium_Quickstart#Trillium_specific_restrictions) for more information on how to write job scripts.
 
 For more detailed instructions on Open Composer please see the [user manual](https://riken-rccs.github.io/OpenComposer/docs/manual.html).
 
-* [Job Submission with Open Composer Video Tutorial](https://youtu.be/XRozBBKwA8c?si=r5vcEw-lgM7xSJ6_&t=4263)
+* [Open Composer Video Tutorial](https://youtu.be/XRozBBKwA8c?si=r5vcEw-lgM7xSJ6_&t=4263)
 
 ### Monitoring jobs in Open Composer
 
 To monitor your submitted jobs in Open Composer, navigate to the **History** tab. This will display a list of all your submitted jobs, along with their status: Queued, Running, Completed, Failed. You can filter the jobs by using the **Filter** text box at the top right or by using the checkboxes below. Clicking on different column fields will give different information about the job:
 
-*   **Job ID**: opens the job in [my.SciNet](https://my.scinet.utoronto.ca/), which displays performance statistics and more detailed Slurm information about the job. Note: my.SciNet may show *Not found or not permitted* if the job hasn't started yet or was cancelled.
-*   **Application**: opens the job script editor of the template you used.
-*   **Script Location**: opens an OOD file browser window at the location of the job script. Clicking on the small terminal icon will open a terminal in the job script location.
-*   **Script Name**: displays the job script that was submitted to the scheduler.
+* **Job ID**: opens the job in [my.SciNet](https://my.scinet.utoronto.ca/), which displays performance statistics and more detailed Slurm information about the job. Note: my.SciNet may show *Not found or not permitted* if the job hasn't started yet or was cancelled.
+* **Application**: opens the job script editor of the template you used.
+* **Script Location**: opens an OOD file browser window at the location of the job script. Clicking on the small terminal icon will open a terminal in the job script location.
+* **Script Name**: displays the job script that was submitted to the scheduler.
 
 To resubmit or modify a previously run job click on the job script under the **Script Name** column and click **Load Parameters**. This will take you back to the job submission page where further modifications can be made to the job.
 
@@ -302,12 +329,12 @@ To resubmit or modify a previously run job click on the job script under the **S
 
 Open Composer currently supports the following applications for Slurm jobs:
 
-*   [MPI](../software/mpi.md)
-*   [OpenMP](../programming/openmp.md)
-*   Hybrid MPI/OpenMP
-*   [Python](../software/python.md)
-*   [R](../software/r.md)
-*   [VASP](../software/vasp.md)
+* [MPI](../software/mpi.md)
+* [OpenMP](../programming/openmp.md)
+* Hybrid MPI/OpenMP
+* [Python](../software/python.md)
+* [R](../software/r.md)
+* [VASP](../software/vasp.md)
 
 ## Job monitoring
 
@@ -317,7 +344,7 @@ To get an overview of all your jobs in the queue you can use the job monitoring 
 
 ## Terminal access
 
-Sometimes you might prefer to use a terminal to interact with Trillium. Open OnDemand provides a web-based terminal that you can use to access the command-line interface. To access the terminal, navigate to the **Clusters** tab and select **Trillium Shell Access**. This will open a new tab in your browser with a terminal window where you can run commands as you would in a regular terminal session.
+Sometimes you might prefer to use a terminal to interact with Trillium, Open OnDemand provides a web-based terminal that you can use to access the command-line interface. To access the terminal, navigate to the **Clusters** tab and select **Trillium Shell Access**. This will open a new tab in your browser with a terminal window where you can run commands as you would in a regular terminal session.
 
 * [Terminal Access Video Tutorial](https://youtu.be/XRozBBKwA8c?si=REh17mvUn8q50iys&t=1904)
 
@@ -327,7 +354,7 @@ Trillium has a wide variety of software that can be accessed via modules. They c
 
 ## Debugging errors
 
-If you encounter any errors while using an interactive Open OnDemand job, you can check the logs for more information. To access the logs, navigate to the **My Interactive Sessions** tab and find your active session. The `output.log` link opens a separate tab which displays the output of your job. This file contains the standard output and error messages generated by the job, which can help you identify any issues that may have occurred during the session. If you require further assistance, click on the support ticket button in your job's session card. Please include the `output.log` file and any other relevant information to help us assist you more effectively.
+If you encounter any errors while using an interactive Open OnDemand job, you can check the logs for more information. To access the logs, navigate to the **My Interactive Sessions** tab and find your active session. Click on the `output.log` link to open a separate tab which displays the output of your job. This file contains the standard output and error messages generated by the job, which can help you identify any issues that may have occurred during the session. If you require further assistance, click on the support button shown in your job's session card. Please include the `output.log` file and any other relevant information to help us assist you more effectively.
 
 ## Troubleshooting
 
@@ -339,10 +366,10 @@ This happens when the underlying compute process has lost track of the Open OnDe
 
 This procedure may not work if the Slurm scheduler is down.
 1. Click on the *Cancel* button.
-2. Check the session's *`output.log`* file for any error messages or maintenance-related notifications.
+2. Check the session's *output.log* file for any error messages or maintenance-related notifications.
 3. Resubmit your session.
 
-If the issue persists, please click on the *Submit Support Ticket* button and attach your *`output.log`* file so we can investigate further.
+If the issue persists, please click on the *Submit Support Ticket* button and attach your *output.log* file so we can investigate further.
 
 ## Video tutorials
 
@@ -357,8 +384,8 @@ If the issue persists, please click on the *Submit Support Ticket* button and at
 
 ## Differences compared to the JupyterHub
 
-| feature | JupyterHub (decommissioned) | Open OnDemand |
-|---|---|---|
+| Feature | JupyterHub (decommissioned) | Open OnDemand |
+| :--- | :--- | :--- |
 | *authentication* | password | password + MFA |
 | *first installed* | 2017 | 2025 |
 | *last update* | 2021 | 2025 |
@@ -376,7 +403,7 @@ If the issue persists, please click on the *Submit Support Ticket* button and at
 | *system issue alerts* | No | Yes |
 | *user quota alerts* | No | Yes |
 | *error logs* | No | Yes |
-| *hardware* | 1 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 1TB RAM | 62 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 180GB RAM (default)<br>3 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 1TB RAM (high memory)<br> 4 x NVIDIA H100 80GB GPUs, with 96-core AMD EPYC 9654 CPU at 2.4 GHz, 810GB RAM |
+| *hardware* | 1 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 1TB RAM | 62 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 180GB RAM (default)<br>3 x CPU with 40 Intel "CascadeLake" cores at 2.5 GHz, 1TB RAM (high memory)<br>4 x NVIDIA H100 80GB GPUs, with 96-core AMD EPYC 9654 CPU at 2.4 GHz, 810GB RAM |
 
 <sup>1</sup> Within the requested limits.
 

@@ -104,8 +104,11 @@ Le contenu de <code>$HOME/links/projects</code> sera automatiquement mis à jour
 
 Sur [[Using nearline storage/fr|HPSS]] (le système /nearline qui sera attaché à Trillium), une variable d'environnement appelée <code>$ARCHIVE</code> pointera vers l'emplacement de votre répertoire de niveau supérieur, le cas échéant.
 
+<div class="mw-translate-fuzzy">
 Le tableau ci-dessous indique l'espace disponible et les politiques pour chaque emplacement.
+</div>
 
+<div class="mw-translate-fuzzy">
 {| class="wikitable"
 ! emplacement
 ! quota
@@ -144,8 +147,11 @@ Le tableau ci-dessous indique l'espace disponible et les politiques pour chaque 
 | non
 |}
 <small><sup>(1)</sup>Les politiques pour SCRATCH ne sont pas définitives.</small>
+</div>
 
+<div class="mw-translate-fuzzy">
 <small><sup>(2)</sup>Le concours pour l'allocation de ressources ne permet pas d'augmenter les quotas pour project ($PROJECT) et nearline ($ARCHIVE) sur Trillium.</small>
+</div>
 
 <span id="Software"></span>
 == Logiciels ==
@@ -238,6 +244,40 @@ L'environnement de l'interpréteur pour une tâche de débogage est similaire à
 </div>
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
+<code>debugjob</code> takes a positional integer, which is a number of whole nodes, or a leading <code>-g</code> followed by a number of GPUs on the GPU subcluster.  On the CPU subcluster each node has 192 cores, so <code>debugjob 2</code> requests two nodes and 384 cores; the maximum is four nodes, and the walltime is 60, 30, 20 and 15 minutes for one, two, three and four nodes.  On the GPU subcluster <code>-g 1</code> is a quarter node (24 cores, 1 GPU), <code>-g 4</code> is a whole 96-core node with 4 GPUs, and <code>-g 8</code> is two nodes with 8 GPUs.  <code>-g</code> must be the first argument; <code>debugjob 1 -g 4</code> is not a valid combined form.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+{| class="wikitable"
+!Command
+!Subcluster
+!Number of nodes
+!Number of CPU cores
+!Number of GPUs
+!Memory
+!Walltime limit
+|-
+|debugjob   ||CPU|| 1 ||192||0||  755GiB|| 60 minutes
+|-
+|debugjob 2 ||CPU|| 2 ||384||0||2x755GiB|| 30 minutes
+|-
+|debugjob -g 1 ||GPU||1/4|| 24||1||  188GiB||60 minutes
+|-
+|debugjob -g 4 ||GPU|| 1 || 96||4||  755GiB|| 30 minutes
+|-
+|debugjob -g 8 ||GPU|| 2 ||192||8||2x755GiB|| 15 minutes
+|}
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+Within the GPU subcluster, bare <code>debugjob</code> is equivalent to <code>debugjob -g 1</code>, <code>debugjob 1</code> to <code>debugjob -g 4</code>, and <code>debugjob 2</code> to <code>debugjob -g 8</code>.  The CPU rows are different: there the positional integer is a whole 192-core node count.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+<code>debugjob</code> is a thin wrapper around <code>salloc</code>. It sets the node, task, time and partition options itself, and the GPU count on the GPU subcluster. Arguments it does not consume are currently passed through to <code>salloc</code>, but this is not a supported interface, and options that conflict with the wrapper's settings are unsafe. For example, <code>-g</code> after the first argument is not the wrapper's GPU flag, and <code>salloc</code>'s short GPU option is <code>-G</code>, not <code>-g</code>. For anything beyond the forms above, use <code>salloc</code> directly.
+</div>
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
 The shell environment in a debugjob will be similar to the environment you get when you have just logged in: only standard modules loaded, no internet access, no write access to the home and project file systems, and no job submissions. By the way, if you want the session to inherit the modules that you had loaded before issuing the debugjob command, you can add "<code>--export=ALL</code>" as the first option to debugjob.
 </div>
 
@@ -292,7 +332,9 @@ Les tâches s'exécuteront avec l'allocation attribuée à votre groupe ou, à d
 <span id="No_job_submission_from_jobs"></span>
 === Tâche soumise par une autre tâche ===
 
+<div class="mw-translate-fuzzy">
 Les tâches ne peuvent pas être soumises depuis les nœuds de calcul (ni depuis les nœuds de copie). Ceci évite de générer accidentellement de nombreuses tâches et de surcharger l'ordonnanceur et le processus de sauvegarde.
+</div>
 
 <span id="Whole_node_or_whole_gpu_scheduling"></span>
 === Ordonnancement pour nœud entier ou GPU entier ===

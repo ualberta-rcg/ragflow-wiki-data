@@ -129,6 +129,8 @@ Familiarisez-vous avec les différents systèmes de fichiers, leur utilité et l
 |}
 </div>
 
+The VAST quotas in the table are soft quotas. A hard limit of 1.1 times the soft quota applies after a 12-hour grace period; for the default allocations, the hard limits are 110 GB on $HOME, 27.5 TB on $SCRATCH, and 1.1 TB on $PROJECT.
+
 <div class="mw-translate-fuzzy">
 <ul>
 <li>[https://docs.scinet.utoronto.ca/images/9/9a/Inode_vs._Space_quota_-_v2x.pdf Voir '''Inode vs. Space quota''' (PROJECT et SCRATCH)]</li>
@@ -159,18 +161,19 @@ Usage: diskUsage [-h|-?| [-a] [-u <user>]
 There is currently no automatic purging policy for /scratch on Trillium. Scratch is still not a long-term storage location and has no backups: move anything you need to keep to /project or /archive. A purging policy may be introduced in the future; this page will be updated if that happens.
 
 == Backup policy ==
-Backups are version-based, not date-based:
-
-* In general, we keep the two most recent versions of a file, one per day, as long as the file exists on the file system. Once a file is deleted, we expire the oldest version from the backup and keep the most recent one for 60 days. After that grace period, the remaining version is expired as well.
-* We may have one or two versions of a file in the backup for over 10 years, provided the original has never been deleted from the file system.
-* Conversely, there may be no backup if you created the file in the morning and deleted it in the afternoon, since the backup system runs once a day around midnight and never had a chance to capture it.
-* If you generate several versions of a file during the day, only the most recent version before the backup runs is captured for that day.
+Trillium does not currently provide version-based backups. The VAST file
+systems keep native snapshots, which can be used to recover recently deleted
+or modified files with <code>oops</code>; see
+[[#Recovering deleted files|Recovering deleted files]] below. Snapshots are
+not a replica of all data and are retained only for a limited time. Keep
+important files in <code>/project</code> or <code>/archive</code>, and copy
+anything you cannot recreate off the system.
 
 === Recovering deleted files ===
 The VAST file system keeps snapshots of your files. If you delete a file by accident, run <code>oops</code> in the directory where it lived, or pass a directory name, to see whether a recent snapshot contains a copy. Copy the file back from the snapshot path with <code>cp</code>; snapshots are read-only. Files can only be recovered while the snapshot is retained.
 
 == Handling large collections of files ==
-Formats that encapsulate and compact very large numbers of small files can be more performant and convenient than handling those small files directly in the file system. They also reduce stress on the backup system, since tape is not designed for many small files, and help you stay within your inode quota. See [[Handling large collections of files]] for details.
+Formats that encapsulate and compact very large numbers of small files can be more performant and convenient than handling those small files directly in the file system. They also reduce stress on the archive system, since tape is not designed for many small files, and help you stay within your inode quota. See [[Handling large collections of files]] for details.
 
 <div class="mw-translate-fuzzy">
 = Déplacer des données = 

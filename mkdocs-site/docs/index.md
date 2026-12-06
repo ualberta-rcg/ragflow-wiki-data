@@ -76,9 +76,21 @@ title: Home
 
 | Service | Status |
 |---------|--------|
-| **Arbutus** | :material-alert:{ style="color: orange" } Arbutus Systems Maintenance |
+| **Vulcan** | :material-check-circle:{ style="color: green" } Operational |
+| **Trillium** | :material-check-circle:{ style="color: green" } Operational |
+| **Narval** | :material-alert:{ style="color: orange" } Problem with login nodes |
+| **Cedar Cloud** | :material-check-circle:{ style="color: green" } Operational |
+| **Graham Cloud** | :material-check-circle:{ style="color: green" } Operational |
+| **Nibi** | :material-check-circle:{ style="color: green" } Operational |
+| **Fir** | :material-check-circle:{ style="color: green" } Operational |
+| **Rorqual** | :material-check-circle:{ style="color: green" } Operational |
+| **Arbutus** | :material-alert:{ style="color: orange" } Volume Slowness Solution |
+| **Juno** | :material-check-circle:{ style="color: green" } Operational |
+| **Killarney** | :material-check-circle:{ style="color: green" } Operational |
+| **Lunaris** | :material-check-circle:{ style="color: green" } Operational |
+| **tamIA** | :material-check-circle:{ style="color: green" } Operational |
 
-<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-11-29 04:54 UTC. See that page for current incident details.*</small>
+<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-06 04:36 UTC. See that page for current incident details.*</small>
 
 ---
 
@@ -88,18 +100,18 @@ Events from the [Alliance training calendar](https://explora.alliancecan.ca/even
 
 | Date | Event | Link |
 |------|-------|------|
-| TBD | Untitled | [Details](https://www.ace-net.ca/training-course/python-data-analytics-bootcamp/) |
-| TBD | Untitled | [Details](https://www.ace-net.ca/training-course/introduction-a-python-pour-les-shs-partie-ii/) |
-| TBD | Untitled | [Details](https://www.eventbrite.com/e/inscription-introduction-a-python-pour-les-shs-partie-ii-en-ligne-pytshs102-2002430430321?aff=explora) |
-| TBD | Untitled | [Details](https://www.eventbrite.com/e/genomics-and-transcriptomics-pipelines-tickets-2004828166013) |
-| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/WRm4ejZxQESV8Hhxi53FxA) |
-| TBD | Untitled | [Details](https://training.sharcnet.ca/courses/course/view.php?id=49) |
-| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/webinar/register/WN_tYEnSLUOSbuVyRJm9DLrMg) |
-| TBD | Untitled | [Details](https://training.computeontario.ca/courses/course/view.php?id=161) |
-| TBD | Untitled | [Register](https://libcal.library.ubc.ca/event/4055823) |
-| TBD | Untitled | [Register](https://libcal.library.ubc.ca/event/4060696) |
+| TBD | Untitled | [Details](https://scinet.courses/1410) |
+| TBD | Untitled | [Details](https://www.eventbrite.com/e/introduction-to-single-cell-transcriptomics-tickets-2004829871113) |
+| TBD | Untitled | [Register](https://forms.gle/u7XZYT3vzs8dh1Mw8) |
+| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053788) |
+| TBD | Untitled | [Register](https://forms.gle/SXkaJZtdDLxD4rbX9) |
+| TBD | Untitled | [Details](https://crdcn.ca/events/rdc-code-sharing/) |
+| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/webinar/register/WN_GbBxkbnsSaKVf_zin5p0ig) |
+| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053035) |
+| TBD | Untitled | [Details](https://training.sharcnet.ca/courses/course/view.php?id=50) |
+| TBD | Untitled | [Details](https://training.computeontario.ca/courses/course/view.php?id=200#section-0) |
 
-<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-11-29 04:54 UTC.*</small>
+<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-06 04:36 UTC.*</small>
 
 ---
 

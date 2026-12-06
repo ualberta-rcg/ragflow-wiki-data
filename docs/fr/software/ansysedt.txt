@@ -35,19 +35,33 @@ Les tâches peuvent être soumises à la file d'attente d'une grappe avec la com
 #SBATCH --ntasks=8             # Specify number of cores to be used on a single node
 #SBATCH --nodes=1              # Request one node (Do Not Change)
 
+<div class="mw-translate-fuzzy">
 module load StdEnv/2023
 #module load ansysedt/2023R2
 module load ansysedt/2024R2.1
+</div>
 
+<div class="mw-translate-fuzzy">
 # Uncomment next line to run a test example:
 #cp -f $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
 cp -f $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
+</div>
 
+<div class="mw-translate-fuzzy">
 # Specify input file such as:
 YOUR_AEDT_FILE="TransientGeoRadar.aedt"
+</div>
 
+<div lang="en" dir="ltr" class="mw-content-ltr">
+echo "YOUR_AEDT_FILE = $YOUR_AEDT_FILE"
+YOUR_AEDT_FILE_PREFIX="${YOUR_AEDT_FILE%%.*}"
+echo "YOUR_AEDT_FILE_PREFIX = $YOUR_AEDT_FILE_PREFIX"; echo
+</div>
+
+<div class="mw-translate-fuzzy">
 # Remove previous output:
 rm -rf $YOUR_AEDT_FILE.* ${YOUR_AEDT_FILE}results
+</div>
 
 # ---- do not change anything below this line ---- #
 
@@ -55,17 +69,19 @@ echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
 echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
 echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
 
+<div lang="en" dir="ltr" class="mw-content-ltr">
 export KMP_AFFINITY=disabled
 ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
 -batchoptions "TempDirectory=$SLURM_TMPDIR HPCLicenseType=pool HFSS/EnableGPU=0" -batchsolve "$YOUR_AEDT_FILE"
 }}
 </tab>
-<tab name="Nœud simple (options)">
+<tab name="Single node (options file)">
 {{File
 |name=script-local-opt.sh
 |lang="bash"
 |contents=
 #!/bin/bash
+</div>
 
 #SBATCH --account=account      # Specify your account (def or rrg)
 #SBATCH --time=00-01:00        # Specify time (DD-HH:MM)
@@ -73,19 +89,33 @@ ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhos
 #SBATCH --ntasks=8             # Specify number of cores to be used on a single node
 #SBATCH --nodes=1              # Request one node (Do Not Change)
 
+<div class="mw-translate-fuzzy">
 module load StdEnv/2023
 #module load ansysedt/2023R2
 module load ansysedt/2024R2.1
+</div>
 
+<div class="mw-translate-fuzzy">
 # Uncomment next line to run a test example:
 #cp -f $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
 cp -f $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
+</div>
 
+<div class="mw-translate-fuzzy">
 # Specify input filename such as:
 YOUR_AEDT_FILE="TransientGeoRadar.aedt"
+</div>
 
+<div lang="en" dir="ltr" class="mw-content-ltr">
+echo "YOUR_AEDT_FILE = $YOUR_AEDT_FILE"
+YOUR_AEDT_FILE_PREFIX="${YOUR_AEDT_FILE%%.*}"
+echo "YOUR_AEDT_FILE_PREFIX = $YOUR_AEDT_FILE_PREFIX"; echo
+</div>
+
+<div class="mw-translate-fuzzy">
 # Remove previous output:
 rm -rf $YOUR_AEDT_FILE.* ${YOUR_AEDT_FILE}results
+</div>
 
 # Specify options filename:
 OPTIONS_TXT="Options.txt"
@@ -106,13 +136,14 @@ echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
 echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
 echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
 
+<div lang="en" dir="ltr" class="mw-content-ltr">
 export KMP_AFFINITY=disabled
-
 ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
 -batchoptions $OPTIONS_TXT -batchsolve "$YOUR_AEDT_FILE"
 }}
 </tab>
 </tabs>
+</div>
 
 <span id="Graphical_use"></span>
 = Mode graphique =
@@ -121,6 +152,7 @@ Pour travailler en mode graphique,  utilisez un système [[Nibi/fr#Accès_via_Op
 
 == OnDemand ==
 
+<div class="mw-translate-fuzzy">
 1. Connectez-vous à un système OnDemand avec une des adresses suivantes&nbsp;:<br>  [[Nibi/fr#Accès_via_Open_OnDemand_(OOD)|NIBI]],  <code>https://ondemand.sharcnet.ca</code>
  FIR, <code>https://jupyterhub.fir.alliancecan.ca</code>
  NARVAL,  <code> https://portail.narval.calculquebec.ca/</code>
@@ -150,6 +182,7 @@ Pour travailler en mode graphique,  utilisez un système [[Nibi/fr#Accès_via_Op
 6. Si ansysedt plante et ne peut être redémarré,  essayez d'exécuter les commandes suivantes&nbsp;:
 :::: <code>pkill -9 -u $USER -f "ansys*|mono|mwrpcss|apip-standalone-service"</code>
 :::: <code>rm -rf ~/.mw</code> (ansysedt exécutera à nouveau la première configuration au démarrage).
+</div>
 
 <span id="Site-Specific"></span>
 = Particularités selon le site =

@@ -4,177 +4,246 @@ slug: "ansysedt"
 lang: "en"
 
 source_wiki_title: "AnsysEDT/en"
-source_hash: "4d579eb708d19e8903e07f240fd3d032"
-last_synced: "2026-05-31T00:03:42.418098+00:00"
-last_processed: "2026-05-31T00:39:53.482781+00:00"
+source_hash: "697cc12e4d464d4a201b8fe6b79c5ff5"
+last_synced: "2026-12-06T03:44:22.825305+00:00"
+last_processed: "2026-12-06T04:32:13.537267+00:00"
 
 tags:
   - software
 
 keywords:
-  []
+  - "SLURM"
+  - "salloc session"
+  - "jupyterhub.rorqual.alliancecan.ca"
+  - "rm -rfv"
+  - "YOUR_AEDT_FILE_PREFIX"
+  - "GPU: t4 (15G)"
+  - "Analysis Configuration panel"
+  - "Options.txt"
+  - "SHARCNET ANSYS license"
+  - "ansysedt command line options"
+  - "find"
+  - "ansysedt"
+  - "portail.narval.calculquebec.ca"
+  - "Antennas examples"
+  - "OnDemand system"
+  - "OnDemand"
+  - "jupyterhub.fir.alliancecan.ca"
+  - "https://ondemand.sharcnet.ca"
+  - "-maxdepth 1"
+  - "YOUR_AEDT_FILE"
+  - "license server"
+  - "AnsysEDT"
+  - "module load ansysedt/2024R2.1"
+  - "Slurm batch script"
+  - "KMP_AFFINITY"
+
+questions:
+  - "How do you configure the AnsysEDT license file on a cluster, and where should it be placed?"
+  - "What are the required steps and script modifications to submit an AnsysEDT job to a Slurm queue on a single node?"
+  - "Which electromagnetic simulation tools are included in the AnsysEDT bundle, and how does it integrate with Ansys’s thermal, fluid, and mechanical solvers?"
+  - "Which SLURM directives and module commands must be included in the script to correctly allocate resources and load the appropriate AnsysEDT version?"
+  - "How does the script generate and apply the `Options.txt` file to configure the temporary directory, license type, and GPU settings for a distributed AnsysEDT run?"
+  - "What steps are required to launch AnsysEDT in graphical mode using the Open OnDemand or JupyterLab interfaces described?"
+  - "What does the variable `YOUR_AEDT_FILE_PREFIX` represent, and how is it derived from `YOUR_AEDT_FILE`?"
+  - "How does the script locate and warn about existing lock files that match the prefix pattern?"
+  - "What actions does the second `find` command perform on files that share the prefix but are not the original `YOUR_AEDT_FILE`?"
+  - "What are the specific URLs used to access the OnDemand portals for NIBI, FIR, NARVAL, and RORQUAL?"
+  - "Which web browser and device are recommended for connecting to an OnDemand system according to the instructions?"
+  - "How does the provided list differentiate between the various computing resources (NIBI, FIR, NARVAL, RORQUAL) when accessing them via Open OnDemand?"
+  - "What steps are required to start a Compute Desktop with a GPU (t4) on nibi to prevent the AnsysEDT GUI from crashing?"
+  - "How should the “Machine” tab settings be configured in the Analysis Configuration panel to match the allocated desktop resources?"
+  - "What commands are needed to copy the Antennas example directories for the 2024R2.1 and 2026R1 versions of AnsysEDT and run a validation check on them?"
 
 status:
   downloaded: true
   converted: true
   tagged: true
-  keywords_generated: false
+  keywords_generated: true
   ragflow_synced: true
   qa_generated: false
 ---
 
 [AnsysEDT](https://www.ansys.com/products/electronics) bundles electromagnetics simulation solutions such as Ansys HFSS, Ansys Maxwell, Ansys Q3D Extractor, Ansys SIwave, and Ansys Icepak using electrical CAD (ECAD) and mechanical CAD (MCAD) workflows. AnsysEDT also integrates with the complete Ansys portfolio of thermal, fluid, and mechanical solvers for comprehensive multiphysics analysis.
 
-# Licensing
+## Licensing
 
-The Alliance is a hosting provider for AnsysEDT. This means we have the software installed on our clusters, but do not provide a generic license accessible to everyone. However, many institutions, faculties, and departments already have license servers that can be used if the legal aspects can be worked out. Network changes would need to be made to enable the license server to be reached from the cluster compute nodes. The Ansys software would then be able to check out licenses after loading the `ansysedt` module. For help contact [technical support](../support/technical_support.md).
+The Alliance is a hosting provider for AnsysEDT. This means we have the software installed on our clusters, but do not provide a generic license accessible to everyone. However, many institutions, faculties, and departments already have license servers that can be used if the legal aspects can be worked out. Network changes would need to be made to enable the license server to be reached from the cluster compute nodes. The Ansys software would then be able to check out licenses after loading the ansysedt module. For help contact [technical support](../support/technical_support.md).
 
-## Configuring your license file
+### Configuring your license file
 
-Specify your AnsysEDT license server by creating a file named `$HOME/.licenses/ansys.lic` consisting of two lines. See [Configuring your license file](ansys.md) on the Ansys wiki page for further details.
+Specify your ansysedt license server by creating a file named `$HOME/.licenses/ansys.lic` consisting of two lines. See [Configuring your license file](ansys.md) on the ansys wiki page for further details.
 
-# Cluster batch job submission
+## Cluster batch job submission
 
-AnsysEDT can be run interactively in batch (non-GUI) mode by first starting an `salloc` session with options `salloc --time=3:00:00 --tasks=8 --mem=16G --account=def-account` and then copy-pasting the full `ansysedt` command found in the last line of *script-local-cmd.sh*, being sure to manually specify `$YOUR_AEDT_FILE`.
+AnsysEDT can be run interactively in batch (non-gui) mode by first starting an salloc session with options `salloc --time=3:00:00 --tasks=8 --mem=16G --account=def-account` and then copy-pasting the full `ansysedt` command found in the last line of *script-local-cmd.sh*, being sure to manually specify $YOUR_AEDT_FILE.
 
 ### Slurm scripts
 
-Jobs may be submitted to a cluster queue with the `sbatch script-name.sh` command using either of the following single node scripts. Please note these scripts are generic and may require modifications on various clusters. Before using them, specify the simulation time, memory, number of cores and replace `YOUR_AEDT_FILE` with your input file name. A full listing of command line options can be obtained by starting AnsysEDT in [graphical mode](ansys.md) with commands `ansysedt -help` or `ansysedt -Batchoptionhelp` to obtain scrollable graphical popups.
+Jobs may be submitted to a cluster queue with the `sbatch script-name.sh` command using either of the following single node scripts. Please note these scripts are generic and may require modifications on various clusters. Before using them, specify the simulation time, memory, number of cores and replace YOUR_AEDT_FILE with your input file name. A full listing of command line options can be obtained by starting AnsysEDT in [graphical mode](ansys.md) with commands `ansysedt -help` or `ansysedt -Batchoptionhelp` to obtain scrollable graphical popups.
 
-/// tab | Single node (command line)
+=== "Single node (command line)"
 
-```bash title="script-local-cmd.sh"
-#!/bin/bash
+    ```bash
+    #!/bin/bash
 
-#SBATCH --account=account      # Specify your account (def or rrg)
-#SBATCH --time=00-01:00        # Specify time (DD-HH:MM)
-#SBATCH --mem=16G              # Specify memory (set to 0 to use all compute node memory)
-#SBATCH --ntasks=8             # Specify number of cores to be used on a single node
-#SBATCH --nodes=1              # Request one node (Do Not Change)
+    #SBATCH --account=account      # Specify your account (def or rrg)
+    #SBATCH --time=00-01:00        # Specify time (DD-HH:MM)
+    #SBATCH --mem=16G              # Specify memory (set to 0 to use all compute node memory)
+    #SBATCH --ntasks=8             # Specify number of cores to be used on a single node
+    #SBATCH --nodes=1              # Request one node (Do Not Change)
 
-module load StdEnv/2023
-#module load ansysedt/2023R2
-module load ansysedt/2024R2.1
+    module load StdEnv/2023
+    #module load ansysedt/2023R2
+    #module load ansysedt/2024R2.1
+    module load ansysedt/2026R1
+    module list
 
-# Uncomment next line to run a test example:
-#cp -f $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
-cp -f $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
+    # Retrieve a sample input file for loaded module version
+    #cp -fv $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .    # 2023R2
+    #cp -fv $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .    # 2024R2.1
+    cp -fv $EBROOTANSYSEDT/v261/AnsysEM/Examples/HFSS/Antennas/TransientGeoRadar.aedtz .    # 2026R1
+    echo
 
-# Specify input file such as:
-YOUR_AEDT_FILE="TransientGeoRadar.aedt"
+    # Specify input filename such as:
+    #YOUR_AEDT_FILE="TransientGeoRadar.aedt"    # uncomment for 2023R2 or 2024R2.1
+    YOUR_AEDT_FILE="TransientGeoRadar.aedtz"    # uncomment for 2026R1 or newer
 
-# Remove previous output:
-rm -rf $YOUR_AEDT_FILE.* ${YOUR_AEDT_FILE}results
+    echo "YOUR_AEDT_FILE = $YOUR_AEDT_FILE"
+    YOUR_AEDT_FILE_PREFIX="${YOUR_AEDT_FILE%%.*}"
+    echo "YOUR_AEDT_FILE_PREFIX = $YOUR_AEDT_FILE_PREFIX"; echo
 
-# ---- do not change anything below this line ---- #
+    # Remove any previous output files or directories:
+    find . -maxdepth 1 -name "$YOUR_AEDT_FILE_PREFIX.*.lock" -exec echo "Warning {} found and will be deleted" \; && echo
+    find . -name "$YOUR_AEDT_FILE_PREFIX.*" -not -name "$YOUR_AEDT_FILE" -exec rm -rfv {} \; && echo
 
-echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
-echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
-echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
+    # ---- do not change anything below this line ---- #
 
-export KMP_AFFINITY=disabled
-ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
--batchoptions "TempDirectory=$SLURM_TMPDIR HPCLicenseType=pool HFSS/EnableGPU=0" -batchsolve "$YOUR_AEDT_FILE"
-```
+    echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
+    echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
+    echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
 
-/// tab | Single node (options file)
+    export KMP_AFFINITY=disabled
+    ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
+    -batchoptions "TempDirectory=$SLURM_TMPDIR HPCLicenseType=pool HFSS/EnableGPU=0" -batchsolve "$YOUR_AEDT_FILE"
+    ```
 
-```bash title="script-local-opt.sh"
-#!/bin/bash
+=== "Single node (options file)"
 
-#SBATCH --account=account      # Specify your account (def or rrg)
-#SBATCH --time=00-01:00        # Specify time (DD-HH:MM)
-#SBATCH --mem=16G              # Specify memory (set to 0 to allocate all compute node memory)
-#SBATCH --ntasks=8             # Specify number of cores to be used on a single node
-#SBATCH --nodes=1              # Request one node (Do Not Change)
+    ```bash
+    #!/bin/bash
 
-module load StdEnv/2023
-#module load ansysedt/2023R2
-module load ansysedt/2024R2.1
+    #SBATCH --account=account      # Specify your account (def or rrg)
+    #SBATCH --time=00-01:00        # Specify time (DD-HH:MM)
+    #SBATCH --mem=16G              # Specify memory (set to 0 to allocate all compute node memory)
+    #SBATCH --ntasks=8             # Specify number of cores to be used on a single node
+    #SBATCH --nodes=1              # Request one node (Do Not Change)
 
-# Uncomment next line to run a test example:
-#cp -f $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
-cp -f $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .
+    module load StdEnv/2023
+    #module load ansysedt/2023R2
+    #module load ansysedt/2024R2.1
+    module load ansysedt/2026R1
+    module list
 
-# Specify input filename such as:
-YOUR_AEDT_FILE="TransientGeoRadar.aedt"
+    # Retrieve a sample input file for loaded module version
+    #cp -fv $EBROOTANSYSEDT/v232/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .    # 2023R2
+    #cp -fv $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas/TransientGeoRadar.aedt .    # 2024R2.1
+    cp -fv $EBROOTANSYSEDT/v261/AnsysEM/Examples/HFSS/Antennas/TransientGeoRadar.aedtz .   # 2026R1
+    echo
 
-# Remove previous output:
-rm -rf $YOUR_AEDT_FILE.* ${YOUR_AEDT_FILE}results
+    # Specify input filename such as:
+    #YOUR_AEDT_FILE="TransientGeoRadar.aedt"    # uncomment for 2023R2 or 2024R2.1
+    YOUR_AEDT_FILE="TransientGeoRadar.aedtz"    # uncomment for 2026R1 or newer
 
-# Specify options filename:
-OPTIONS_TXT="Options.txt"
+    echo "YOUR_AEDT_FILE = $YOUR_AEDT_FILE"
+    YOUR_AEDT_FILE_PREFIX="${YOUR_AEDT_FILE%%.*}"
+    echo "YOUR_AEDT_FILE_PREFIX = $YOUR_AEDT_FILE_PREFIX"; echo
 
-# Write sample options file
-rm -f $OPTIONS_TXT
-cat > $OPTIONS_TXT <<EOF
-$begin 'Config'
-'TempDirectory'='$SLURM_TMPDIR'
-'HPCLicenseType'='pool'
-'HFSS/EnableGPU'=0
-$end 'Config'
-EOF
+    # Remove any previous output files or directories:
+    find . -maxdepth 1 -name "$YOUR_AEDT_FILE_PREFIX.*.lock" -exec echo "Warning {} found and will be deleted" \; && echo
+    find . -name "$YOUR_AEDT_FILE_PREFIX.*" -not -name "$YOUR_AEDT_FILE" -exec rm -rfv {} \; && echo
 
-# ---- do not change anything below this line ---- #
+    # Specify options filename:
+    OPTIONS_TXT="Options.txt"
 
-echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
-echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
-echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
+    # Write sample options file
+    rm -f $OPTIONS_TXT
+    cat > $OPTIONS_TXT <<EOF
+    \$begin 'Config'
+    'TempDirectory'='$SLURM_TMPDIR'
+    'HPCLicenseType'='pool'
+    'HFSS/EnableGPU'=0
+    \$end 'Config'
+    EOF
 
-export KMP_AFFINITY=disabled
+    # ---- do not change anything below this line ---- #
 
-ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
--batchoptions $OPTIONS_TXT -batchsolve "$YOUR_AEDT_FILE"
-```
+    echo -e "\nANSYSLI_SERVERS= $ANSYSLI_SERVERS"
+    echo "ANSYSLMD_LICENSE_FILE= $ANSYSLMD_LICENSE_FILE"
+    echo -e "SLURM_TMPDIR= $SLURM_TMPDIR on $SLURMD_NODENAME\n"
 
-///
+    export KMP_AFFINITY=disabled
+    ansysedt -monitor -UseElectronicsPPE -ng -distributed -machinelist list=localhost:1:$SLURM_NTASKS \
+    -batchoptions $OPTIONS_TXT -batchsolve "$YOUR_AEDT_FILE"
+    ```
 
-# Graphical use
+## Graphical use
 
-To run AnsysEDT in graphical mode use an [OnDemand](../clusters/nibi.md#access-through-open-ondemand-ood) or JupyterLab system to start a remote desktop as follows:
+To run AnsysEDT in graphical mode use an [OnDemand](../clusters/nibi.md#access_through_open_ondemand_ood) or JupyterLab system to start a remote desktop as follows:
 
-## OnDemand
+### OnDemand
 
-1.  Connect to an OnDemand system using one of the following URLs in your laptop browser:
-    *   [NIBI](https://docs.alliancecan.ca/wiki/Nibi#Access_through_Open_OnDemand_(OOD)): `https://ondemand.sharcnet.ca`
-    *   FIR: `https://jupyterhub.fir.alliancecan.ca`
-    *   NARVAL: `https://portail.narval.calculquebec.ca/`
-    *   RORQUAL: `https://jupyterhub.rorqual.alliancecan.ca`
-    *   TRILLIUM: `https://ondemand.scinet.utoronto.ca`
-2.  Open a new terminal window in your desktop and run:
-    *   `module load StdEnv/2023` (default)
-    *   `module load ansysedt/2024R2.1` **OR** `ansysedt/2023R2`
-    *   Type `ansysedt` in the terminal and wait for the GUI to start.
-3.  Verify the following settings:
-    *   The following only needs to be done once:
-        *   Click `Tools -> Options -> HPC and Analysis Options -> Edit`.
-        *   When the Analysis Configuration panel appears, untick `Use Automatic Settings`.
-        *   Ensure the settings in the `Machine` tab correspond to the requested desktop resources, such as:
-            `| Tasks 1 | Cores 4 | Allocated_Cores | GPUs 0 | RAM 90 | tic Enabled |`
-        *   Click the `OK` button to save any changes and close the `Analysis Configuration` panel.
-        *   Click the `OK` button to close the `HPC and Analysis` Options panel.
-4.  To retrieve the 2024R2.1 Antennas examples, copy its directory under your account as follows:
-    *   `module load ansysedt/2024R2.1`
-    *   `mkdir -p ~/Ansoft/$EBVERSIONANSYSEDT; rm -rf ~/Ansoft/$EBVERSIONANSYSEDT/Antennas`
-    *   `cp -a $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas ~/Ansoft/$EBVERSIONANSYSEDT`
-5.  Now to run the example:
-    *   Open one of the Antennas examples `.aedt` files, then click `HFSS -> Validation Check`.
-    *   Click `Simulation -> Setup -> Advanced -> Mesh/Solution Options -> Use Defaults`.
-    *   Start the simulation by clicking `Simulation -> Analyze All`.
-    *   To quit without saving the converged solution, click `File -> Close -> No`.
-6.  If AnsysEDT crashes and will not restart, try running the following commands:
-    *   `pkill -9 -u $USER -f "ansys*|mono|mwrpcss|apip-standalone-service"`
-    *   `rm -rf ~/.mw` (AnsysEDT will re-run first-time configuration on startup)
+1. Connect to an OnDemand system using one of the following URLs in your laptop browser:
+   * [NIBI](../clusters/nibi.md#access_through_open_ondemand_ood): `https://ondemand.sharcnet.ca`
+   * FIR: `https://jupyterhub.fir.alliancecan.ca`
+   * NARVAL: `https://portail.narval.calculquebec.ca/`
+   * RORQUAL: `https://jupyterhub.rorqual.alliancecan.ca`
+   * TRILLIUM: `https://ondemand.scinet.utoronto.ca`
 
-# Site-Specific
+   !!! important
+       On nibi you must start a COMPUTE DESKTOP with a `GPU: t4 (15G)` for the GUI to work with versions 2024R2.1 or 2026R1 as described below. Not doing so will result in the GUI crashing on startup with a (core dumped) output message. Other OnDemand systems may also require your Compute Desktop to be started on a GPU node to avoid this problem. This section will be updated once more testing has been completed on the various OnDemand and Jupyter systems to clarify if/how the ansysedt GUI can be used on compute nodes without a GPU as well as which other GPU types maybe selected besides the t4 on compute nodes with a GPU.
 
-## SHARCNET license
+2. Open a new terminal window in your desktop and run:
+   * `module load StdEnv/2023` (default)
+   * `module load ansysedt/2026R1` **OR** `ansysedt/2024R2.1` **OR** `ansysedt/2023R2`
+   * Type `ansysedt` in the terminal and wait for the gui to start
 
-The usage terms of the SHARCNET Ansys License (which includes AnsysEDT), along with other various details, may be found in the SHARCNET license section of the Ansys wiki and will not be repeated here.
+3. Verify the following settings (the following only needs to be done once):
+   * Click `Tools -> Options -> HPC and Analysis Options -> Edit`
+   * When the Analysis Configuration panel appears untick `Use Automatic Settings`
+   * Ensure the settings in the `Machine` tab correspond requested desktop resources such as: `Tasks 1 | Cores 4 | Allocated_Cores | GPUs 0 | RAM 90 | tic Enabled`
+   * Click the OK button to save any changes and close the `Analysis Configuration` panel
+   * Click the OK button close the `HPC and Analysis` Options panel
 
-### License file
+4. Retrieve the Antennas examples:
+   * **4a. For 2024R2.1:** copy its directory under your account as follows:
+     * `module load ansysedt/2024R2.1`
+     * `mkdir -p ~/Ansoft/$EBVERSIONANSYSEDT; rm -rf ~/Ansoft/$EBVERSIONANSYSEDT/Antennas`
+     * `cp -a $EBROOTANSYSEDT/v242/Linux64/Examples/HFSS/Antennas ~/Ansoft/$EBVERSIONANSYSEDT`
+   * **4b. For 2026R1:** copy its directory under your account as follows:
+     * `module load ansysedt/2026R1`
+     * `mkdir -p ~/Ansoft/$EBVERSIONANSYSEDT; rm -rf ~/Ansoft/$EBVERSIONANSYSEDT/Antennas`
+     * `cp -a  $EBROOTANSYSEDT/v261/AnsysEM/Examples/HFSS/Antennas ~/Ansoft/$EBVERSIONANSYSEDT`
 
-The SHARCNET Ansys license can be used for the AnsysEDT modules on any Alliance cluster by any researcher for free by configuring your `ansys.lic` file as follows:
+5. Run the example:
+   * Open one of the Antennas examples .aedt files then click `HFSS -> Validation Check`
+   * Click simulation -> setup -> advanced -> Mesh/Solution options -> Use Defaults
+   * Start simulation running by clicking `Simulation -> Analyze All`
+   * To quit without saving the converged solution click `File -> Close -> No`
+
+6. If ansysedt crashes and won't restart try running the following commands:
+   * `rm -rf ~/.mw` (ansysedt will re-run first-time configuration on startup)
+   * `pkill -9 -u $USER -f "ansys*|mono|mwrpcss|apip-standalone-service"`
+
+## Site-Specific
+
+### SHARCNET license
+
+The usage terms of the SHARCNET ANSYS License (which includes AnsysEDT) along with other various details maybe found in the SHARCNET license section of the Ansys wiki and will not be repeated here.
+
+#### License file
+
+The SHARCNET Ansys license can be used for the AnsysEDT modules on any Alliance cluster by any researcher for free, by configuring your `ansys.lic` file as follows:
 
 ```bash
 [username@cluster:~] cat ~/.licenses/ansys.lic

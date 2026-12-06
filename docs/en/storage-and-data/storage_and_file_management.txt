@@ -205,46 +205,42 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 </tab>
 <tab name="Trillium">
 {| class="wikitable"
-|+Filesystem Characteristics 
+|+Filesystem Characteristics
 ! Location
 ! Quota
 ! Expiration Time
-! Backed Up
 ! On Login Nodes
 ! On Compute Nodes
 |-
 | $HOME
-| 100 GB and 1M files per user
-| 
-| yes
+| 100 GB and 1,000,000 files per user
+|
 | yes
 | read-only
 |-
 | $SCRATCH
-| 25 TB and 10M files per user
-| TBD
-| no
+| 25 TB and 10,000,000 files per user
+| none at present
 | yes
 | yes
 |-
 | $PROJECT
-| by RRG or RPP allocation, and 1 TB and 2M files per default allocation
-| 
-| yes
+| 1 TB and 2,000,000 files per default group; RAC groups receive a larger allocation with proportionally more files
+|
 | yes
 | read-only
 |-
 | $ARCHIVE
-| by RRG or RPP allocation 
+| by RAC storage allocation
 |
-| dual-copy
 | no
 | no
 |}
 <ul>
 <li>Compute nodes do not have local storage.</li>
 <li>Archive (a.k.a. nearline) space is on [https://docs.scinet.utoronto.ca/index.php/HPSS HPSS]</li>
-<li>Backup means a recent snapshot, not an archive of all data that ever was.</li>
+<li>Trillium does not currently provide version-based backups. The VAST file systems keep native snapshots, which can be used to recover recently deleted or modified files with <code>oops</code> while the snapshot is retained. A snapshot is not a replica of all data or of every version that ever existed.</li>
+<li>RAS cannot increase project ($PROJECT) or nearline ($ARCHIVE) quotas on Trillium. Larger project allocations are available through the annual RAC, with the file quota scaled proportionally.</li>
 </ul>
 
 </tab>
@@ -266,7 +262,7 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 | yes
 |-
 |rowspan="4"| $SCRATCH
-|align="left"|CIFAR AI Chairs
+|align="left"|AI Institute CIFAR Chairs
 |align="right"|2 TB per user
 |rowspan="4"| 2 months
 |rowspan="4"| no
@@ -283,7 +279,7 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 |align="right"|250 GB per user
 |-
 |rowspan="4"| $PROJECT
-|align="left"|CIFAR AI Chairs
+|align="left"|AI Institute CIFAR Chairs
 |align="right"|5 TB
 |rowspan="4"| none
 |rowspan="4"| yes
@@ -380,7 +376,7 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 | yes
 |-
 |rowspan="4"| $SCRATCH
-|align="left"|CIFAR AI Chairs
+|align="left"|AI Institute CIFAR Chairs
 |align="right"|5 TB per user
 |rowspan="4"| 2 months
 |rowspan="4"| no
@@ -397,7 +393,7 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 |align="right"|5 TB per user
 |-
 |rowspan="4"| $PROJECT
-|align="left"|CIFAR AI Chairs
+|align="left"|AI Institute CIFAR Chairs
 |align="right"|12.5 TB
 |rowspan="4"| none
 |rowspan="4"| yes
@@ -422,7 +418,7 @@ Since April 1, 2024, new Rapid Access Service (RAS) policies allow larger quotas
 
 </tabs>
 
-The backup policy on the home and project space is nightly backups which are retained for 30 days, while deleted files are retained for a further 60 days; note that is entirely distinct from the age limit for purging files from the scratch space. If you wish to recover a previous version of a file or directory, you should contact [[technical support]] with the full path for the file(s) and desired version (by date).
+The backup policy on the home and project space is nightly backups which are retained for 30 days, while deleted files are retained for a further 60 days; note that is entirely distinct from the age limit for purging files from the scratch space. Trillium does not currently provide these backups; see the Trillium tab above for snapshot recovery. On a cluster that provides backups, contact [[technical support]] with the full path for the file(s) and desired version (by date) if you wish to recover a previous version.
 
 == See also ==
 

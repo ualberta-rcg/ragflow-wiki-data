@@ -4,82 +4,98 @@ slug: "job_scheduling_policies"
 lang: "base"
 
 source_wiki_title: "Job scheduling policies"
-source_hash: "b1a4caad008724dca05107ccbad22c5d"
-last_synced: "2026-11-15T02:27:25.182546+00:00"
-last_processed: "2026-11-15T03:34:29.471100+00:00"
+source_hash: "5532963fa31638268411bf204cb3a163"
+last_synced: "2026-12-06T03:44:22.825305+00:00"
+last_processed: "2026-12-06T04:33:16.811858+00:00"
 
 tags:
   - slurm
 
 keywords:
-  - "serial processes"
-  - "partition-stats"
-  - "Job priority"
-  - "job submission"
-  - "Resource allocation"
-  - "job scheduling"
-  - "fairshare"
-  - "share allocated"
-  - "Slurm"
   - "walltime"
-  - "priority"
+  - "whole nodes"
+  - "RecentUsage"
+  - "idle nodes"
+  - "single GPUs"
+  - "jobs waiting"
+  - "backfilling"
+  - "general-purpose clusters"
+  - "group allocation"
+  - "RawUsage"
   - "whole-node scheduling"
+  - "fairshare"
+  - "node partitioning"
+  - "large-memory nodes"
+  - "sshare"
+  - "target usage level"
+  - "time limits"
+  - "job arrays"
+  - "GPU nodes"
+  - "NormShares"
+  - "downscaled factor"
+  - "fairshare priority"
+  - "grad2"
+  - "resource use"
+  - "Slurm MaxSubmit"
+  - "fair tree algorithm"
+  - "3 hours or less run time"
+  - "Large memory nodes"
+  - "LevelFS"
+  - "EffectvUsage"
+  - "sshare2 utility"
+  - "by-node and by-core partitions"
+  - "queued jobs"
+  - "job priority"
+  - "Base nodes"
+  - "resource partitions"
   - "Resource Allocation Project"
   - "sshare command"
-  - "Priority"
-  - "Whole-node scheduling"
-  - "cluster partitions"
-  - "serial work"
-  - "resource partitions"
-  - "Fair-share"
-  - "resource use"
-  - "partition Type"
-  - "Regular"
-  - "GPU"
-  - "Idle nodes"
-  - "backfilling"
-  - "Large Mem"
-  - "compute nodes"
-  - "time limits"
-  - "Job scheduling"
-  - "Fairshare"
-  - "job run-time"
+  - "partition-stats"
+  - "less than 8GB memory per core"
+  - "RawShares"
+  - "PercentUse"
 
 questions:
-  - "How does the \"fair tree\" algorithm determine the scheduling priority of jobs submitted to the cluster?"
-  - "What are the differences between Resource Allocation Competition (RAC) projects and non-RAC projects regarding their account codes and target usage levels?"
-  - "How can the `sshare` command be used to interpret a research group's resource usage and predict job priority based on the LevelFS metric?"
-  - "How does grad2's allocated share compare to their recent resource usage within the group?"
-  - "What is the expected priority ranking of jobs submitted by grad2, postdoc3, and prof1?"
-  - "How does a user's recent resource usage relative to their allocated shares influence their overall fairshare level?"
-  - "How do metrics like NormShares and EffectvUsage influence a project's LevelFS and subsequently determine the priority of its new jobs?"
-  - "What are the guidelines and potential pitfalls for requesting whole-node scheduling versus individual cores for an application?"
-  - "What are the maximum permitted run-time limits for jobs submitted to the different clusters described in the text?"
-  - "How does the requested time limit of a job affect its scheduling opportunities and its ability to benefit from backfilling?"
-  - "What are the different hardware categories of nodes available on the general-purpose clusters, and how does a job's resource request determine its routing?"
-  - "What specific information about cluster partitions, jobs, and nodes can be monitored using the `partition-stats` utility?"
-  - "What is the correct number of cores to request when you need 4 cores?"
-  - "What tools or techniques can be used to efficiently pack serial processes onto a single node for whole-node scheduling?"
-  - "What are the specific maximum job run-time limits for the Trillium, Fir, Narval, Nibi, and Rorqual clusters?"
-  - "How do you interpret the job and node statistics provided by the partition-stats utility table?"
-  - "How does the \"Matryoshka doll\" structure apply to the scheduling partitions and their respective time limits?"
-  - "What are the specific restrictions regarding the automated use of the partition-stats utility and the maximum number of jobs a user can have in the system?"
-  - "What are the three specific partition types categorized in the resource table?"
-  - "What does the numerical format \"by node:by core\" represent in the context of this data?"
-  - "How does the availability of resources differ between the Regular, Large Mem, and GPU partitions?"
+  - "How does the “fair tree” algorithm determine job priority on the clusters?"
+  - "What is the purpose of the different account code prefixes (def‑, rrg‑, rpp‑) and how do they relate to a project’s target usage and fair‑share?"
+  - "In the sshare example shown, how do the values of RawShares, NormShares, RawUsage, and LevelFS affect the scheduling priority of the group as a whole and of its individual users?"
+  - "What does the 11% share allocated to grad2 represent in the context of the group’s overall resource allocation?"
+  - "Why does grad2’s high recent resource usage (99.66%) result in a lower than average fair‑share within the group?"
+  - "How does the system determine that jobs from grad2 will have lower priority than those from postdoc3, and those in turn lower than jobs from prof1?"
+  - "How does Slurm determine the priority of jobs belonging to the def‑prof1 group compared to jobs from other research groups?"
+  - "What is the definition and calculation method of the LevelFS fairshare value, and how does it indicate whether an association is over‑served or under‑served?"
+  - "What additional information does the sshare2 utility provide compared to sshare, and which fields are most relevant for assessing recent usage and fairshare scaling?"
+  - "What does the **RawShares** field represent and how is its value obtained?"
+  - "How is the **RecentUsage** value calculated from the **sshare**'s **RawUsage**?"
+  - "Why is the time component removed when computing **RecentUsage**, and how does this affect its units and scale?"
+  - "How does the RecentUsage metric differ from the average usage shown on the Alliance Slurm portal, and why can it appear different?"
+  - "What guidelines should users follow when requesting whole nodes versus individual cores, and what practices are considered abuse of whole‑node scheduling?"
+  - "How do the time‑limit partitions and the backfilling scheduler influence job placement, and what are the maximum allowed runtimes for the various clusters?"
+  - "How are nodes classified into categories and what distinguishes “by‑node” partitions from “by‑core” partitions?"
+  - "How does the walltime requested for a job influence the partitions it can use, and can a job with a short walltime run on nodes that permit longer walltimes?"
+  - "What data does the `partition-stats` command display, and how should the paired numbers (e.g., “12:170”) in its output be interpreted?"
+  - "What are the three node categories (Base, Large memory, GPU) and the memory per core specifications for each?"
+  - "How does the job submission system determine to which node category a job is routed?"
+  - "Which clusters are listed as part of the general‑purpose system, and what is the mentioned maximum job runtime?"
+  - "How many jobs are waiting that request less than whole nodes, less than 8 GB of memory per core, and a runtime of 3 hours or less?"
+  - "How many jobs are waiting that request a whole node equipped with GPUs and a runtime of 3 hours or less?"
+  - "How many jobs are waiting that request single GPUs and a runtime of 3 hours or less?"
+  - "What are the different time‑based partitions (e.g., 3‑hour, 12‑hour, 24‑hour) and how do they relate to the 871 “regular” base nodes?"
+  - "Why is repeatedly running the partition‑stats utility discouraged, and what should users do if they need automated access to its information?"
+  - "What is the maximum number of pending or running jobs allowed for a normal account on Narval, Nibi, and Rorqual, and how are job‑array tasks counted toward this limit?"
 
 status:
   downloaded: true
   converted: true
   tagged: true
   keywords_generated: true
-  ragflow_synced: false
+  ragflow_synced: true
   qa_generated: false
 ---
 
 *Parent page: [Running jobs](running_jobs.md)*
 
-You can do much work on our clusters by [submitting jobs](running_jobs.md) that specify only the number of cores and a runtime limit. However, if you submit large numbers of jobs, or jobs that require large amounts of resources, you may be able to improve your productivity by understanding the policies affecting job scheduling.
+You can do much work on our clusters by [submitting jobs](running_jobs.md) that specify only the number of cores and a runtime limit. However if you submit large numbers of jobs, or jobs that require large amounts of resources, you may be able to improve your productivity by understanding the policies affecting job scheduling.
 
 ## Priority and fair-share
 
@@ -89,41 +105,41 @@ Each job is charged to a Resource Allocation Project (RAP). You specify the proj
 
 Every project has a target usage level. RAC projects have target levels determined by the number of CPU-years or GPU-years granted with each RAC award. Non-RAC projects (i.e. `def-` accounts) all have equal target levels, and that equal value is adjusted every few minutes based on the number of projects that are active on the cluster.
 
-!!! seealso "See also"
-    [Allocations and compute scheduling](allocations_and_compute_scheduling.md)
+**See also:** [Allocations and compute scheduling](allocations_and_compute_scheduling.md).
 
 ### Target and recent usage with `sshare`
 
-As an example, let us imagine a research group with the account code `def-prof1`. Members of this imaginary group have user names `prof1, grad2` and `postdoc3`. We can examine the group's usage and share information with the `sshare` command as shown below. Note that we must append `_cpu` or `_gpu` to the end of the account code, as appropriate, since CPU and GPU use are tracked separately.
+As an example let us imagine a research group with the account code `def-prof1`. Members of this imaginary group have user names `prof1`, `grad2` and `postdoc3`. We can examine the group's usage and share information with the `sshare` command as shown below. Note that we must append `_cpu` or `_gpu` to the end of the account code, as appropriate, since CPU and GPU use are tracked separately.
 
-```console
+```bash
 [prof1@login1 ~]$ sshare -l -A def-prof1_cpu -u prof1,grad2,postdoc3
-        Account       User  RawShares  NormShares  RawUsage  ... EffectvUsage  ...    LevelFS  ...
- -------------- ---------- ---------- -----------  --------  ... ------------  ... ----------  ...
- def-prof1_cpu                     72    0.001607   1512054  ...     0.000043  ...  37.357207  ...
-  def-prof1_cpu      prof1          1    0.100000         0  ...     0.000000  ...        inf  ...
-  def-prof1_cpu      grad2          1    0.100000     54618  ...     0.036122  ...   2.768390  ...
-  def-prof1_cpu   postdoc3          1    0.100000    855517  ...     0.565798  ...   0.176741  ...
+        Account      User  RawShares  NormShares     RawUsage ...  EffectvUsage ...    LevelFS ...
+ -------------- --------- ---------- ----------- ------------ ... ------------- ... ---------- ...
+ def-prof1_cpu                106677    0.000495 420830929919 ...      0.003531       0.140102 ...
+  def-prof1_cpu     prof1          1    0.111111            0 ...      0.000000 ...        inf ...   
+  def-prof1_cpu     grad2          1    0.111111 419393441764 ...      0.996584 ...   0.111492 ...
+  def-prof1_cpu  postdoc3          1    0.111111   1437488154 ...      0.003416 ...  32.528263 ...
 ```
 
-The output shown above has been simplified by removing several fields which are not relevant to this discussion. Furthermore, the line that is *most* important for scheduling is the first one. This line describes the status of the project relative to all other projects using the cluster. In this example, the research group share is 0.1607% and they have used 0.0043% of the resources on the cluster; the group's `LevelFS` is 37, which is quite high as the group has used a small fraction of their allocated share of resources. We would expect that jobs submitted by this group to have a fairly high priority.
+The output shown above has been simplified by removing several fields which are not relevant to this discussion. Furthermore the line that is *most* important for scheduling is the first one. This line describes the status of the project relative to all other projects using the cluster. In this example, the research group share is 0.0495% and they have used 0.3531% of the resources on the cluster. The group's LevelFS is 0.14 which is quite low as the group has used more than their allocated share of resources. We would expect that jobs submitted by this group to have a fairly low priority.
 
-Successive lines describe the status of each user relative to other users *in this project*. Reading the 3rd line, `grad2` has 1 share allocated within his group, representing 10% of the group's allocation. He is responsible for only 3.6122% of the group's recent resource use and, therefore, has a higher than average level fairshare within the group. We would expect that jobs submitted by `grad2` to have slightly more priority than jobs submitted by `postdoc3` but less priority than jobs submitted by `prof1`. The priority of jobs belonging to the `def-prof1` group as compared to the priority of jobs belonging to other research groups is determined solely by the group’s fairshare and not the users fairshare within the group.
+Successive lines describe the status of each user relative to other users *in this project*. Reading the 3rd line, `grad2` has 1 share allocated within his group, representing 11% of the group's allocation, is responsible for 99.66% of the group's recent resource use and therefore has a lower than average level fairshare within the group. We would expect that jobs submitted by `grad2` to have slightly less priority than jobs submitted by `postdoc3`, which would have less priority than jobs submitted by `prof1`. The priority of jobs belonging to `def-prof1` group as compared to the priority of jobs belonging to other research groups is determined solely by the group’s fairshare and not the users fairshare within the group.
 
 The project by itself, or the user within a project, is referred to as an "association" in the Slurm documentation.
-*   `Account`, obviously, is the project name with `_cpu` or `_gpu` appended.
-*   `User`: Notice that the first line of output does not include a user name.
-*   `RawShares` is proportional to the number of CPU-years or GPU-years that was granted to the project for use on this cluster in the Resource Allocation Competition. All non-RAC accounts have small equal numbers of shares.
-    *   For numeric reasons, inactive `def-` accounts (which do not have pending or running jobs) are given only one share. Activity is checked periodically, so if you submit a job with an inactive account, it may take up to 15 minutes before the account shows the expected `RawShares` and `LevelFS`.
-*   `NormShares` is the number of shares assigned to the user or account divided by the total number of assigned shares within the level. So for the first line, the `NormShares` of 0.001607 is the fraction of the shares held by the project, relative to all other projects. The `NormShares` of 0.10000 on the other three lines are the fraction of shares held by each member of the project relative to the other members. (This project has ten members, but we only asked for information about three.)
-*   `RawUsage` is calculated from the total number of resource-seconds (that is, CPU time, GPU time, and memory) that have been charged to this account. Past usage is discounted with a [half-life](https://en.wikipedia.org/wiki/Half-life) of one week, so usage more than a few weeks in the past will have only a small effect on priority.
-*   `EffectvUsage` is the association's usage normalized with its parent; that is, the project's usage relative to other projects, the user's relative to other users in that project. In this example, `postdoc3` has 56.6% of the project's usage, and `grad2` has 3.6%.
-*   `LevelFS` is the association's fairshare value compared to its siblings, calculated as `NormShares / EffectvUsage`.
-    *   If an association is over-served, the value is between 0 and 1.
-    *   If an association is under-served, the value is greater than 1. Associations with no usage receive the highest possible value, infinity.
-    *   For inactive `def-` accounts having `RawShares` set to one, the `LevelFS` equals a meaningless small number close to 0.0001.
 
-A project which consistently uses its target amount will have a `LevelFS` near 1.0. If the project uses more than its target, then its `LevelFS` will be below 1.0 and the priority of new jobs belonging to that project will also be low. If the project uses less than its target usage, then its `LevelFS` will be greater than 1.0 and new jobs will enjoy high priority.
+* `Account`, obviously, is the project name with `_cpu` or `_gpu` appended.
+* `User`: Notice that the first line of output does not include a user name. 
+* `RawShares` is proportional to the number of CPU-years or GPU-years that was granted to the project for use on this cluster in the Resource Allocation Competition. All non-RAC accounts have small equal numbers of shares.
+    * For numeric reasons, inactive `def-` accounts (which do not have pending or running jobs) are given only one share. Activity is checked periodically, so if you submit a job with an inactive account, it may take up to 15 minutes before the account shows the expected `RawShares` and `LevelFS`.
+* `NormShares` is the number of shares assigned to the user or account divided by the total number of assigned shares within the level. So for the first line, the NormShares of 0.000495 is the fraction of the shares held by the project, relative to all other projects. The NormShares of 0.111111 on the other three lines are the fraction of shares held by each member of the project relative to the other members. (This project has nine members, but we only asked for information about three.)
+* `RawUsage` is calculated from the total number of resource-seconds (that is, CPU time, GPU time, and memory) that have been charged to this account. Past usage is discounted with a [half-life](https://en.wikipedia.org/wiki/Half-life) of one week, so usage more than a few weeks in the past will have only a small effect on priority.
+* `EffectvUsage` is the association's usage normalized with its parent; that is, the project's usage relative to other projects, the user's relative to other users in that project. In this example, `grad2` has 99.66% of the project's usage, while `postdoc3` has 0.34%.
+* `LevelFS` is the association's fairshare value compared to its siblings, calculated as `NormShares / EffectvUsage`.
+    * If an association is over-served, the value is between 0 and 1.
+    * If an association is under-served, the value is greater than 1. Associations with no usage receive the highest possible value, infinity.
+    * For inactive `def-` accounts having `RawShares` set to one, the `LevelFS` equals a meaningless small number close to 0.0001.
+
+A project which consistently uses its target amount will have a LevelFS near 1.0. If the project uses more than its target, then its LevelFS will be below 1.0 and the priority of new jobs belonging to that project will also be low. If the project uses less than its target usage then its LevelFS will be greater than 1.0 and new jobs will enjoy high priority.
 
 In practice, the normalization factors used for `NormShares` and `EffectvUsage` are not the same. Consequently, `LevelFS` is not exactly equal to 1.0 when the usage matches the target. The `sshare2` utility can correct this discrepancy.
 
@@ -131,48 +147,48 @@ In practice, the normalization factors used for `NormShares` and `EffectvUsage` 
 
 The `sshare2` utility receives a reduced set of arguments and prints only the most relevant fields. Here is an example with the same account used in the previous section.
 
-```console
+```bash
 [prof1@login1 ~]$ sshare2 -A def-prof1_cpu
-Account               RawShares  RecentUsage   PercentUse   Scaled_LevelFS
--------------------- ---------- ------------ ------------ ----------------
-def-prof1_cpu                72            2        2.41%        41.555277
+ Account               RawShares  RecentUsage   PercentUse   Scaled_LevelFS
+ -------------------- ---------- ------------ ------------ ----------------
+ def-prof1_cpu            106677       482222      452.04%         0.221220
 ```
 
 The different fields are:
 
-*   `RawShares`: same value as that reported by `sshare`.
-*   `RecentUsage`: this is the `sshare`'s `RawUsage` value downscaled by a factor that removes its time component (in seconds), which makes the result in the same units and scale as the `RawShares`.
-    *   **Note**: the `RecentUsage` behaves like a weighted average where the most recent usage has the most value. That is why the recent usage can look different than the average usage displayed on the [Alliance Slurm portal](https://portal.alliancecan.ca/slurm/), especially when the usage is not constant over time.
-*   `PercentUse`: equivalent to `RecentUsage / RawShares`, as a percentage.
-    *   When `RawShares` is 0 or 1, the result is `NA` because the account has expired or is inactive, respectively.
-*   `Scaled_LevelFS`: equivalent to `RawShares / RecentUsage` and similar to `sshare`'s `LevelFS`, but a value of 1.0 really means a recent usage equivalent to the target.
+* `RawShares`: same value as that reported by `sshare`.
+* `RecentUsage`: this is the `sshare`'s `RawUsage` value downscaled by a factor that removes its time component (in seconds), which makes the result in the same units and scale as the `RawShares`.
+    * Note: the `RecentUsage` behaves like a weighted average where the most recent usage has the most value. That is why the recent usage can look different than the average usage displayed on the [Alliance Slurm portal](https://portal.alliancecan.ca/slurm/), especially when the usage is not constant over time.
+* `PercentUse`: equivalent to `RecentUsage / RawShares`, as a percentage.
+    * When `RawShares` is 0 or 1, the result is `NA` because the account has expired or is inactive, respectively.
+* `Scaled_LevelFS`: equivalent to `RawShares / RecentUsage` and similar to `sshare`'s `LevelFS`, but a value of 1.0 really means a recent usage equivalent to the target.
 
-For convenience, when no account is specified on the command line, `sshare2` displays the information for all accounts associated with the current user. Optionally, the `-n` flag can be specified to remove the table header.
+For convenience, when no account is specified on the command line, `sshare2` displays the information for all accounts associated to the current user. Optionally, the `-n` flag can be specified to remove the table header.
 
-```console
+```bash
 [prof1@login1 ~]$ sshare2 -n
-def-prof1_cpu                72            2        2.41%        41.555277
-def-prof1_gpu                 1            0           NA    872691.969325
+ def-prof1_cpu            106677       482222      452.04%         0.221220
+ def-prof1_gpu                 1            0           NA    872691.969325
 ```
 
 ## Whole nodes versus cores
 
 Applications which can efficiently use more cores than are found in a single node may benefit from being scheduled on **whole nodes**. Some clusters have nodes reserved for jobs which request one or more entire nodes. See [whole nodes](advanced_mpi_scheduling.md#whole-nodes) on the page [Advanced MPI scheduling](advanced_mpi_scheduling.md) for example scripts and further discussion.
 
-Note that requesting an inefficient number of processors for a calculation simply in order to take advantage of whole-node scheduling will be construed as abuse of the system. For example, a program which takes just as long to run on 192 cores as on 64 cores should request 64 cores, not 192.
+Note that requesting an inefficient number of processors for a calculation simply in order to take advantage of whole-node scheduling will be construed as abuse of the system. For example, a program which takes just as long to run on 192 cores as on 64 cores should request 64 cores, not 192. 
 
-If you have huge amounts of serial work and can efficiently use [META-Farm](meta-farm.md), [GNU Parallel](gnu_parallel.md), [GLOST](glost.md), or [other techniques](https://docs.scinet.utoronto.ca/index.php/Running_Serial_Jobs_on_Niagara) to pack serial processes onto a single node, you are also welcome to use whole-node scheduling.
+If you have huge amounts of serial work and can efficiently use [META-Farm], [GNU Parallel], [GLOST], or [other techniques](https://docs.scinet.utoronto.ca/index.php/Running_Serial_Jobs_on_Niagara) to pack serial processes onto a single node, you are also welcome to use whole-node scheduling.
 
 ## Time limits
 
-[Trillium](../clusters/trillium.md) accepts jobs of up to 24 hours run-time; [Fir](../software/fir.md), [Narval](../clusters/narval.md), [Nibi](../clusters/nibi.md) and [Rorqual](../clusters/rorqual.md) up to 7 days. These limits are subject to change at the discretion of each site's sysadmin team.
+[Trillium] accepts jobs of up to 24 hours run-time, [Fir], [Narval](../clusters/narval.md), [Nibi] and [Rorqual] up to 7 days. These limits are subject to change at the discretion of each site's sysadmin team.
 
-On the general-purpose clusters, longer jobs are restricted to use only a fraction of the cluster by *partitions*. There are partitions for jobs of
-*   3 hours or less,
-*   12 hours or less,
-*   24 hours (1 day) or less,
-*   72 hours (3 days) or less,
-*   7 days or less
+On the general-purpose clusters, longer jobs are restricted to use only a fraction of the cluster by *partitions*. There are partitions for jobs of:
+* 3 hours or less,
+* 12 hours or less,
+* 24 hours (1 day) or less,
+* 72 hours (3 days) or less,
+* 7 days or less
 
 Because any job of 3 hours is also less than 12 hours, 24 hours, and so on, shorter jobs can always run in partitions with longer time-limits. A shorter job will have more scheduling opportunities than an otherwise-identical longer job.
 
@@ -182,32 +198,32 @@ The scheduler employs [backfilling](https://slurm.schedmd.com/sched_config.html)
 
 > Without backfill scheduling, each partition is scheduled strictly in priority order, which typically results in significantly lower system utilization and responsiveness than otherwise possible. Backfill scheduling will start lower priority jobs if doing so does not delay the expected start time of any higher priority jobs. Since the expected start time of pending jobs depends upon the expected completion time of running jobs, reasonably accurate time limits are important for backfill scheduling to work well.
 
-Backfilling will primarily benefit jobs with short time limits, e.g., under 3 hours.
+Backfilling will primarily benefit jobs with short time limits, e.g. under 3 hours.
 
 ## Percentage of the nodes you have access to
 
-This section aims at giving some insight into how the general-purpose clusters (Fir, Narval, Nibi, Rorqual) are partitioned.
+This section aims at giving some insight into how the general-purpose clusters (Fir, Narval, Nibi, Rorqual) are partitioned. 
 
-First, the nodes are partitioned into four different categories:
-*   Base nodes, which have 4 or 8 GB of memory per core
-*   Large memory nodes, which have 16 to 96 GB of memory per core
-*   GPU nodes
+First, the nodes are partitioned into four different categories: 
+* Base nodes, which have 4 or 8 GB of memory per core
+* Large memory nodes, which have 16 to 96 GB of memory per core
+* GPU nodes
 
-Upon submission, your job will be routed to one of these categories based on what resources are requested.
+Upon submission, your job will be routed to one of these categories based on what resources are requested. 
 
-Second, within each of the above categories, some nodes are reserved for jobs which can make use of complete nodes (i.e., jobs which use all of the resources available on the allocated nodes). If your job only uses a few cores (or a single core) out of each node, it is only allowed to use a subset of the category. These are referred to as "by-node" and "by-core" partitions.
+Second, within each of the above categories, some nodes are reserved for jobs which can make use of complete nodes (i.e. jobs which use all of the resources available on the allocated nodes). If your job only uses a few cores (or a single core) out of each node, it is only allowed to use a subset of the category. These are referred to as "by-node" and "by-core" partitions.
 
 Finally, the nodes are partitioned based on the walltime requested by your job. Shorter jobs have access to more resources. For example, a job with less than 3 hours of requested walltime can run on any node that allows 12 hours, but there are nodes which accept 3 hour jobs that do *not* accept 12 hour jobs.
 
-The utility `partition-stats` shows
-*   how many jobs are waiting to run ("queued") in each partition,
-*   how many jobs are currently running,
-*   how many nodes are currently idle, and
-*   how many nodes are assigned to each partition.
+The utility `partition-stats` shows:
+* how many jobs are waiting to run ("queued") in each partition,
+* how many jobs are currently running,
+* how many nodes are currently idle, and
+* how many nodes are assigned to each partition.
 
 Here is some sample output from `partition-stats`:
 
-```console
+```text
 [user@login1 ~]$ partition-stats
 
 Node type |                     Max walltime
@@ -236,43 +252,44 @@ GPU       |     0:0    |    0:0    |    0:0    |    0:0    |    0:0    |
 Regular   |   871:431  |  851:411  |  821:391  |  636:276  |  281:164  |
 Large Mem |    27:12   |   27:12   |   24:11   |   20:3    |    4:3    |
 GPU       |   156:78   |  156:78   |  144:72   |  104:52   |   13:12   |
-----------|-------------------------------------------------------------
 ```
 
-Looking at the first entry in the table, at the upper left, the numbers `12:170, 0:0`, and `5:14` mean that there were
-*   12 jobs waiting to run which requested
-    *   whole nodes,
-    *   less than 8GB of memory per core, and
-    *   3 hours or less of run time.
-*   170 jobs waiting which requested
-    *   less than whole nodes and were therefore waiting to be scheduled on individual cores,
-    *   less than 8GB memory per core, and
-    *   3 hours or less of run time.
-*   5 jobs waiting which requested
-    *   a whole node equipped with GPUs and
-    *   3 hours or less of run time.
-*   14 jobs waiting which requested
-    *   single GPUs and
-    *   3 hours or less of run time.
+Looking at the first entry in the table, at the upper left, the numbers `12:170`, `0:0`, and `5:14` mean that there were:
+* 12 jobs waiting to run which requested:
+    * whole nodes,
+    * less than 8GB of memory per core, and 
+    * 3 hours or less of run time. 
+* 170 jobs waiting which requested:
+    * less than whole nodes and were therefore waiting to be scheduled on individual cores,
+    * less than 8GB memory per core, and
+    * 3 hours or less of run time. 
+* 5 jobs waiting which requested:
+    * a whole node equipped with GPUs and
+    * 3 hours or less of run time.
+* 14 jobs waiting which requested:
+    * single GPUs and
+    * 3 hours or less of run time.
+
 There were no jobs running or waiting which requested large-memory nodes and 3 hours of run time.
 
-At the bottom of the table we find the division of resources by policy, independent of the immediate number of jobs. Hence there are 871 base nodes, called "regular" here (that is, nodes with 4 to 8 GB memory per core), which may receive whole-node jobs of up to 3 hours. Of those 871,
-*   431 of them may also receive by-core jobs of up to three hours,
-*   851 of them may receive whole-node jobs of up to 12 hours,
-*   and so on.
+At the bottom of the table we find the division of resources by policy, independent of the immediate number of jobs. Hence there are 871 base nodes, called "regular" here (that is, nodes with 4 to 8 GB memory per core), which may receive whole-node jobs of up to 3 hours. Of those 871, 
+* 431 of them may also receive by-core jobs of up to three hours, 
+* 851 of them may receive whole-node jobs of up to 12 hours, 
+* and so on.
 
 It may help to think of these partitions as being like [Matryoshka (Russian) dolls](https://en.wikipedia.org/wiki/Matryoshka_doll). The 3-hour partition contains the nodes for the 12-hour partition as a subset. The 12-hour partition in turn contains the 24-hour partition, and so on.
 
-The `partition-stats` utility does not give information about the number of cores represented by running or waiting jobs, nor the number of cores free in partly-assigned nodes in by-core partitions, nor about available memory associated with free cores in by-core partitions.
+The `partition-stats` utility does not give information about the number of cores represented by running or waiting jobs, nor the number of cores free in partly-assigned nodes in by-core partitions, nor about available memory associated with free cores in by-core partitions. 
 
-Running `partition-stats` is somewhat costly to the scheduler. Please do not write a script which automatically calls `partition-stats` repeatedly. If you have a workflow which you believe would benefit from automatic parsing of the information from `partition-stats`, please contact [Technical support](../support/technical_support.md) and ask for guidance.
+!!! warning
+    Running `partition-stats` is somewhat costly to the scheduler. Please do not write a script which automatically calls `partition-stats` repeatedly. If you have a workflow which you believe would benefit from automatic parsing of the information from `partition-stats`, please contact [Technical support] and ask for guidance.
 
 ## Number of jobs
 
-There may be a limit on the number of jobs you can have in the system at any one time.
+There may be a limit on the number of jobs you can have in the system at any one time.  
 
-On [Narval](../clusters/narval.md), [Nibi](../clusters/nibi.md) and [Rorqual](../clusters/rorqual.md), normal accounts can have no more than 1000 jobs in a pending or running state at any time. Each task of a [job array](job_arrays.md) counts as one job. The limit is applied using Slurm's [MaxSubmit](https://slurm.schedmd.com/sacctmgr.html) parameter.
+On [Narval](../clusters/narval.md), [Nibi] and [Rorqual], normal accounts can have no more than 1000 jobs in a pending or running state at any time. Each task of a [job array](job_arrays.md) counts as one job. The limit is applied using Slurm's [MaxSubmit](https://slurm.schedmd.com/sacctmgr.html) parameter.
 
 ## Changes over time
 
-See [Scheduling policy updates](scheduling_policy_updates.md) to see changes which might affect the behaviour of your job scripts, and when the changes were implemented.
+See [Scheduling policy updates] to see changes which might affect the behaviour of your job scripts, and when the changes were implemented.

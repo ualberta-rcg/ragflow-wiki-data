@@ -119,50 +119,44 @@ The content of the <code>$HOME/links/projects</code> will automatically update w
 On [[Using nearline storage|HPSS]], the nearline system to be attached to Trillium, there will also be an environment variable called <code>$ARCHIVE</code> to point at the location of your top directory there, if you have one.
 
 <!--T:148-->
-The table below summarized the available space and policiies for each location:
+The table below summarizes the available space and policies for each location:
 
 <!--T:149-->
 {| class="wikitable"
 ! location
 ! quota
 ! expiration time
-! backed up
 ! on login nodes
 ! on compute nodes
 |-
 | $HOME
-| 100 GB per user
+| 100 GB and 1,000,000 files per user
 | none
-| yes
 | yes
 | read-only
 |-
 | $SCRATCH
-| 25 TB per user<sup>(1)</sup>
-| TBD<sup>*</sup>
-| no
+| 25 TB and 10,000,000 files per user<sup>(1)</sup>
+| none at present
 | yes
 | yes
 |-
 | $PROJECT
-| determined by RAC allocation
-1 TB per default group<sup>(2)</sup>
-| none 
-| yes
+| 1 TB and 2,000,000 files per default group<sup>(2)</sup>
+| none
 | yes
 | read-only
 |-
 | $ARCHIVE
-| determined by RAC allocation<sup>(2)</sup>
+| by RAC storage allocation<sup>(2)</sup>
 | none
-| dual-copy
 | no
 | no
 |}
-<small><sup>(1)</sup>The SCRATCH policies are still subject to revision.</small>
+<small><sup>(1)</sup>Scratch is provisioned per user, not per group.</small>
 
 <!--T:277-->
-<small><sup>(2)</sup>There is no RAC mechanism to increase project ($PROJECT) and nearline ($ARCHIVE) quotas on Trillium.</small>
+<small><sup>(2)</sup>There is no RAS mechanism to increase project ($PROJECT) and nearline ($ARCHIVE) quotas on Trillium. Larger allocations are available through the annual RAC and scale the project file quota proportionally.</small>
 
 == Software == <!--T:150-->
 
@@ -249,8 +243,10 @@ $ debugjob
 </pre>
 When run from a CPU login node, this command gives you an interactive shell on a CPU compute session for 1-hour. When running the debugjob command from the GPU login node, you get an interactive session with 1 GPU on a (shared) GPU compute node for one hour.  A few variations of this command that you can use to request more resources for an interactive session, are given in the next table. Note that the more resources you request, the shorter the allowed walltime is (this helps makes sure that interactive session almost always start right away).
 
+<!--T:283-->
 <code>debugjob</code> takes a positional integer, which is a number of whole nodes, or a leading <code>-g</code> followed by a number of GPUs on the GPU subcluster.  On the CPU subcluster each node has 192 cores, so <code>debugjob 2</code> requests two nodes and 384 cores; the maximum is four nodes, and the walltime is 60, 30, 20 and 15 minutes for one, two, three and four nodes.  On the GPU subcluster <code>-g 1</code> is a quarter node (24 cores, 1 GPU), <code>-g 4</code> is a whole 96-core node with 4 GPUs, and <code>-g 8</code> is two nodes with 8 GPUs.  <code>-g</code> must be the first argument; <code>debugjob 1 -g 4</code> is not a valid combined form.
 
+<!--T:284-->
 {| class="wikitable"
 !Command
 !Subcluster
@@ -271,8 +267,10 @@ When run from a CPU login node, this command gives you an interactive shell on a
 |debugjob -g 8 ||GPU|| 2 ||192||8||2x755GiB|| 15 minutes
 |}
 
+<!--T:285-->
 Within the GPU subcluster, bare <code>debugjob</code> is equivalent to <code>debugjob -g 1</code>, <code>debugjob 1</code> to <code>debugjob -g 4</code>, and <code>debugjob 2</code> to <code>debugjob -g 8</code>.  The CPU rows are different: there the positional integer is a whole 192-core node count.
 
+<!--T:286-->
 <code>debugjob</code> is a thin wrapper around <code>salloc</code>. It sets the node, task, time and partition options itself, and the GPU count on the GPU subcluster. Arguments it does not consume are currently passed through to <code>salloc</code>, but this is not a supported interface, and options that conflict with the wrapper's settings are unsafe. For example, <code>-g</code> after the first argument is not the wrapper's GPU flag, and <code>salloc</code>'s short GPU option is <code>-G</code>, not <code>-g</code>. For anything beyond the forms above, use <code>salloc</code> directly.
 
 <!--T:282-->
@@ -336,7 +334,7 @@ Jobs will run under your group's RAC allocation, or if one is not available, und
 === No job submission from jobs === <!--T:190-->
 
 <!--T:191-->
-Jobs cannot be submitted from compute nodes (nor datamover nodes). This prevents accidentally spawning many jobs, overloading the scheduler, and overloading the backup process.
+Jobs cannot be submitted from compute nodes (nor datamover nodes). This prevents accidentally spawning many jobs and overloading the scheduler.
 
 === Whole node or whole gpu scheduling === <!--T:192-->
 
