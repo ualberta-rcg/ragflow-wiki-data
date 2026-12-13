@@ -104,54 +104,43 @@ Le contenu de <code>$HOME/links/projects</code> sera automatiquement mis à jour
 
 Sur [[Using nearline storage/fr|HPSS]] (le système /nearline qui sera attaché à Trillium), une variable d'environnement appelée <code>$ARCHIVE</code> pointera vers l'emplacement de votre répertoire de niveau supérieur, le cas échéant.
 
-<div class="mw-translate-fuzzy">
 Le tableau ci-dessous indique l'espace disponible et les politiques pour chaque emplacement.
-</div>
 
-<div class="mw-translate-fuzzy">
 {| class="wikitable"
 ! emplacement
 ! quota
 ! délai d'expiration
-! sauvegarde
 ! sur les nœuds de connexion
 ! sur les nœuds de calcul
 |-
 | $HOME
-| 100GB par utilisateur
+| 100GB et 1&nbps;000&nbsp;000 de fichiers par utilisateur
 | aucun
-| oui
 | oui
 | lecture seule
 |-
 | $SCRATCH
-| 25TB par utilisateur<sup>*</sup>
-| à déterminer<sup>*</sup>
-| non
+| 25TB et 10&nbps;000&nbsp;000 de fichiers par utilisateur<sup>*</sup>
+| aucun en date de décembre 2026
 | oui
 | oui
 |-
 | $PROJECT
-| déterminé par l'allocation via le concours
-1 To pour groupe par défaut<sup>(2)</sup>
+| 100GB et 2&nbps;000&nbsp;000 de fichiers par utilisateur
+|aucun
 | aucun
-| oui
 | oui
 | lecture seule
 |-
 | $ARCHIVE
-| déterminé par l'allocation via le concours<sup>(2)</sup>
+| déterminé par l'allocation de stockage(2)</sup>
 | aucun
-| double copie
 | non
 | non
 |}
-<small><sup>(1)</sup>Les politiques pour SCRATCH ne sont pas définitives.</small>
-</div>
+<small><sup>(1)</sup>Les politiques pour SCRATCH est pour l'utilisateur et non pour le groupe.</small>
 
-<div class="mw-translate-fuzzy">
-<small><sup>(2)</sup>Le concours pour l'allocation de ressources ne permet pas d'augmenter les quotas pour project ($PROJECT) et nearline ($ARCHIVE) sur Trillium.</small>
-</div>
+<small><sup>(2)</sup>Il n'est pas possible d'augmenter le quota des ressources allouées via le service d'accès rapide  pour project ($PROJECT) et nearline ($ARCHIVE) sur Trillium. Le concours pour l'allocation de ressources permet d'augmenter proportionnellement  le quota des fichiers dans /project. </small>
 
 <span id="Software"></span>
 == Logiciels ==
@@ -215,33 +204,11 @@ Avant de soumettre votre tâche, il est important de tester votre code pour vous
 
 * Vous pouvez également exécuter le débogueur parallèle [[ARM_software/fr|ARM DDT]] sur les nœuds de connexion après l'avoir chargé avec <code>module load ddt-cpu</code> ou <code>module load ddt-gpu</code>.
 
-<div class="mw-translate-fuzzy">
 * Pour les tests dépassant les limites du nœud de connexion ou nécessitant des ressources dédiées, demandez une tâche de débogage interactive à l'aide de la commande <code>debugjob</code> sur un nœud de connexion.
 <pre>
 $ debugjob
 </pre>
-Exécutée depuis un nœud de connexion CPU, cette commande vous permet d'utiliser un interpréteur interactif dans une session de calcul CPU pendant une heure. La commande <code>debugjob</code> exécutée depuis un nœud de connexion GPU ouvre une session interactive avec un GPU sur un nœud de calcul GPU (partagé) pendant deux heures. Le tableau suivant montre quelques variantes de cette commande permettant de demander davantage de ressources pour une session interactive. Notez que plus vous demandez de ressources, plus le temps d'exécution alloué est court, ce qui permet de garantir que la session interactive démarre presque toujours immédiatement.
-{| class="wikitable"
-!Commande
-!Sous-grappe
-!Nombre de cœurs
-!Nombre de cœurs CPU
-!Nombre de GPU
-!Mémoire
-!Temps d'exécution maximum
-|-
-|debugjob   ||CPU|| 1 ||192||0||  755GiB|| 60 minutes
-|-
-|debugjob 2 ||CPU|| 2 ||384||0||2x755GiB|| 30 minutes
-|-
-|debugjob<br />debugjob -g 1  ||GPU||1/4|| 24||1||  188GiB||120 minutes
-|-
-|debugjob 1<br />debugjob -g 4||GPU|| 1 || 96||4||  755GiB|| 30 minutes
-|-
-|debugjob 2<br />debugjob -g 8||GPU|| 2 ||192||8||2x755GiB|| 15 minutes
-|}
-L'environnement de l'interpréteur pour une tâche de débogage est similaire à celui que vous obtenez lorsque vous venez de vous connecter&nbsp;: seuls les modules standards sont chargés, aucun accès Internet, aucun accès en écriture aux systèmes de fichiers /home et /projet, et aucune soumission de tâche. Sachez que si vous souhaitez que la session hérite des modules chargés avant d'exécuter la commande de débogage, vous pouvez ajouter <code>--export=ALL</code> comme première option à debugjob.
-</div>
+Exécutée depuis un nœud de connexion CPU, cette commande vous permet d'utiliser un interpréteur interactif dans une session de calcul CPU pendant une heure. La commande <code>debugjob</code> exécutée depuis un nœud de connexion GPU ouvre une session interactive avec un GPU sur un nœud de calcul GPU (partagé) pendant une heure. Le tableau suivant montre quelques variantes de cette commande permettant de demander davantage de ressources pour une session interactive. Notez que plus vous demandez de ressources, plus le temps d'exécution alloué est court, ce qui permet de garantir que la session interactive démarre presque toujours immédiatement.
 
 <div lang="en" dir="ltr" class="mw-content-ltr">
 <code>debugjob</code> takes a positional integer, which is a number of whole nodes, or a leading <code>-g</code> followed by a number of GPUs on the GPU subcluster.  On the CPU subcluster each node has 192 cores, so <code>debugjob 2</code> requests two nodes and 384 cores; the maximum is four nodes, and the walltime is 60, 30, 20 and 15 minutes for one, two, three and four nodes.  On the GPU subcluster <code>-g 1</code> is a quarter node (24 cores, 1 GPU), <code>-g 4</code> is a whole 96-core node with 4 GPUs, and <code>-g 8</code> is two nodes with 8 GPUs.  <code>-g</code> must be the first argument; <code>debugjob 1 -g 4</code> is not a valid combined form.
@@ -332,9 +299,7 @@ Les tâches s'exécuteront avec l'allocation attribuée à votre groupe ou, à d
 <span id="No_job_submission_from_jobs"></span>
 === Tâche soumise par une autre tâche ===
 
-<div class="mw-translate-fuzzy">
-Les tâches ne peuvent pas être soumises depuis les nœuds de calcul (ni depuis les nœuds de copie). Ceci évite de générer accidentellement de nombreuses tâches et de surcharger l'ordonnanceur et le processus de sauvegarde.
-</div>
+Les tâches ne peuvent pas être soumises depuis les nœuds de calcul (ni depuis les nœuds de copie). Ceci évite de générer accidentellement de nombreuses tâches et de surcharger l'ordonnanceur.
 
 <span id="Whole_node_or_whole_gpu_scheduling"></span>
 === Ordonnancement pour nœud entier ou GPU entier ===

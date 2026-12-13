@@ -5,23 +5,23 @@ lang: "fr"
 
 source_wiki_title: "C/fr"
 source_hash: "370b4e50fae6f77d4cff7eb03c134b26"
-last_synced: "2026-12-06T03:44:22.825305+00:00"
-last_processed: "2026-12-06T04:32:30.433583+00:00"
+last_synced: "2026-12-13T09:55:38.276954+00:00"
+last_processed: "2026-12-13T10:16:20.275210+00:00"
 
 tags:
   []
 
 keywords:
-  - "options de compilation GCC -O2"
+  - "modèle de mémoire et de concurrence"
   - "langage C"
-  - "modificateur volatile"
-  - "modèle de mémoire et concurrence"
-  - "normes ISO C11"
+  - "compilateurs GCC et Intel"
+  - "normes ISO C89 C99 C11"
+  - "mot‑clé volatile"
 
 questions:
-  - "Quelles sont les principales nouveautés introduites par les normes ISO C99 et C11 par rapport à C90 ?"
-  - "Pourquoi le mot‑clé <tt>volatile</tt> en C ne doit pas être confondu avec le <tt>volatile</tt> de Java, et quelle alternative C offre‑t‑elle pour la concurrence ?"
-  - "Quels problèmes peut engendrer l’option d’optimisation -O3 de GCC et quelles précautions prendre lors de la compilation de code C concurrentiel ?"
+  - "Quelles sont les principales nouveautés de la norme C11 en matière de modèle de mémoire et de fonctionnalités de concurrence ?"
+  - "Pourquoi le mot‑clé <tt>volatile</tt> est‑il souvent mal utilisé en C, et quel est son équivalent fonctionnel en Java ?"
+  - "Quels réglages de compilation recommande‑t‑on pour GCC et les compilateurs Intel afin d’éviter les optimisations dangereuses ou les problèmes de précision en virgule flottante ?"
 
 status:
   downloaded: true
@@ -58,7 +58,7 @@ Le modificateur `volatile` a un sens très particulier en C et C++ comme vous le
 
 #### GCC
 
-L'option -O3 comprend des améliorations possiblement dangereuses, par exemple pour les fonctions de crénelage (*aliasing*). En cas de doute, utilisez plutôt l'option -O2. Si vous avez le temps, lisez la page man (par exemple `man gcc`) et cherchez -O3; vous pouvez ainsi désactiver les paramètres qui ne sont pas sûrs.
+L'option `-O3` comprend des améliorations possiblement dangereuses, par exemple pour les fonctions de crénelage (*aliasing*). En cas de doute, utilisez plutôt l'option `-O2`. Si vous avez le temps, lisez la page man (par exemple `man gcc`) et cherchez `-O3`; vous pouvez ainsi désactiver les paramètres qui ne sont pas sûrs.
 
 #### Intel
 

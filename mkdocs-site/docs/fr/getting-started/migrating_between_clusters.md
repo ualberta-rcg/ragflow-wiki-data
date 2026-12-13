@@ -39,7 +39,7 @@ Nos grappes sont plutôt uniformes, en particulier les grappes d'usage général
 
 ## Accès à nos grappes
 
-L'accès à nos grappes se fait par [SSH](ssh.md); il suffit d'utiliser le nom particulier de la grappe à laquelle vous voulez accéder. Votre nom d'utilisateur est le même pour toutes nos grappes, mais la méthode d'authentification peut différer. Par contre, [l'accès à Trillium nécessite des étapes additionnelles](../clusters/trillium_quickstart.md#avant-de-commencer).
+L'accès à nos grappes se fait par [SSH](ssh.md); il suffit d'utiliser le nom particulier de la grappe à laquelle vous voulez accéder. Votre nom d'utilisateur est le même pour toutes nos grappes, mais la méthode d'authentification peut différer. Par contre, [l'accès à Trillium nécessite des étapes additionnelles](../clusters/trillium_quickstart.md).
 
 ## Systèmes de fichiers
 

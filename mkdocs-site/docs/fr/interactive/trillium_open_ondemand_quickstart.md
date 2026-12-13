@@ -4,125 +4,123 @@ slug: "trillium_open_ondemand_quickstart"
 lang: "fr"
 
 source_wiki_title: "Trillium Open OnDemand Quickstart/fr"
-source_hash: "a1d25cc857a4d51710fea6d57ab0df58"
-last_synced: "2026-12-06T03:44:22.825305+00:00"
-last_processed: "2026-12-06T04:35:36.023600+00:00"
+source_hash: "8037cdc896f4061d968d4391e97bb4a9"
+last_synced: "2026-12-13T09:55:38.276954+00:00"
+last_processed: "2026-12-13T10:18:31.544331+00:00"
 
 tags:
   []
 
 keywords:
-  - "scripts modèles"
-  - "Open Composer"
-  - "modules logiciels"
-  - "Modules logiciels"
-  - "noyau par défaut"
-  - "Slurm"
-  - "Trillium"
-  - "Sessions interactives"
-  - "session VS Code interactive"
-  - "octave --gui"
-  - "Applications prises en charge"
-  - "connexion"
-  - "Accès via terminal"
-  - "run commands"
-  - "terminal de commande"
-  - "MATLAB"
-  - "maximum de mémoire"
-  - "sandbox files"
-  - "versions de code-server avant novembre 2026"
-  - "CODESERVER_EXTENSIONS_DIR"
-  - "JupyterLab/Notebook"
-  - "Applications interactives"
-  - "modules requis"
-  - "Ovito"
-  - "scripts de tâches"
-  - "ordonnanceur Slurm"
   - "LibreChat"
-  - "nom d'utilisateur et mot de passe"
-  - "Stata"
-  - "output.log"
-  - "Open OnDemand"
-  - "JupyterLab"
-  - "bouton Globus"
-  - "installer extensions"
-  - "SciNet AI inference"
-  - "Globus"
-  - "onglet Clusters"
-  - "Support Ticket"
   - "GPU h100_1.10"
-  - "notification des problèmes de système"
-  - "~/.bashrc"
-  - "Connect to Trillium Desktop"
-  - "soumission de tâche"
-  - "maximum de cœurs"
-  - "SAS"
-  - "Suivi des tâches"
-  - "Tâches interactives"
-  - "Terminal"
-  - "Trillium Shell Access"
-  - "Soumettre des tâches avec Open Composer"
-  - "module load StdEnv/2023"
+  - "session indéterminée"
+  - "environnement virtuel Python"
+  - "liste des binaires Octave"
+  - "Restrictions particulières à Trillium"
+  - "ER_EXTENSIONS_DIR"
   - "tutoriel vidéo"
   - "extensions VS Code"
-  - "interface graphique Octave"
-  - "terminal web"
-  - "Bureau"
-  - "état de session indéterminé"
-  - "interface ligne de commande"
-  - "authentification multifacteur"
+  - "nom d'utilisateur"
+  - "manuel d'utilisation"
+  - "bouton Globus"
+  - "modules"
+  - "notification des problèmes de système"
+  - "gcc g++ make git"
+  - "sessions interactives"
+  - "maximum de cœurs"
+  - "maximum de mémoire"
+  - "/scratch/<username>/librechat-workspace"
+  - "système d’exploitation"
+  - "cluster Trillium‑GPU"
   - "Trillium Desktop"
-  - "environnement de bureau distant"
-  - "environnement virtuel Python"
+  - "authentification multifacteur"
+  - "LibreChat (disponible bientôt)"
+  - "sandbox files"
+  - "Slurm"
+  - "run commands"
+  - "Applications prises en charge"
+  - "documentation officielle LibreChat"
+  - "Jupyter Notebook"
+  - "modules logiciels"
+  - "chargement d'un module"
+  - "SciNet"
+  - "chemin d'accès"
+  - "installer extensions"
+  - "ordonnanceur Slurm"
+  - "Tutoriels vidéo"
+  - "authentification"
+  - "installer d'autres applications"
+  - "mot de passe"
+  - "Gestion des fichiers"
+  - "Open Composer"
+  - "Terminal web"
+  - "Trillium"
+  - "Open OnDemand"
+  - "support@scinet.utoronto.ca"
+  - "paramètres de la tâche"
+  - "support ticket"
+  - "modules appropriés"
+  - "session VS Code interactive"
+  - "soumission de tâche"
+  - "documentation"
   - "Module Browser"
-  - "interface graphique d'Octave"
+  - "environnement de bureau distant"
+  - "output.log"
+  - "Applications interactives"
+  - "My Interactive Sessions"
+  - "Globus"
+  - "applications graphiques"
+  - "JupyterLab"
+  - "History"
+  - "interface web"
 
 questions:
-  - "Quelles sont les étapes pour se connecter au portail Open OnDemand, y compris l’authentification multifacteur via Duo ou YubiKey ?"
-  - "Comment gérer ses fichiers et répertoires (navigation, création, suppression, modification), consulter les quotas de stockage et téléverser des fichiers, notamment ceux dépassant 10 Go, via l’interface Open OnDemand ?"
-  - "Comment activer un environnement virtuel Python existant sur Open OnDemand après le changement de système d’exploitation, et quelle commande utiliser pour le rendre fonctionnel ?"
+  - "Comment activer et rendre fonctionnels les environnements virtuels Python existants sur Open OnDemand après le changement de système d’exploitation ?"
+  - "Quelles sont les étapes pour se connecter au portail Open OnDemand et accéder au tableau de bord ?"
+  - "Comment gérer les fichiers (navigation, création, suppression) et téléverser des fichiers volumineux, notamment en utilisant Globus et en respectant la limite de 10 Go ?"
   - "Comment accéder à l'interface web de Globus depuis Open OnDemand ?"
   - "Où se trouve le bouton Globus dans l'interface d'Open OnDemand ?"
-  - "Quel est le lien entre le chemin d'accès affiché dans le navigateur Open OnDemand et celui ouvert dans Globus ?"
-  - "Comment sélectionner et configurer les paramètres d’une application interactive (durée, nombre de cœurs, mémoire, GPU) dans l’onglet « Interactive Apps » d’Open OnDemand ?"
-  - "Quelle est la procédure pour lancer, suivre l’état (en file d’attente, en cours, terminée) et éventuellement annuler une session interactive via la page « My Interactive Sessions » ?"
-  - "Quelles applications sont déjà installées sur SciNet et comment demander l’ajout d’une nouvelle application ?"
-  - "Quels sont les deux modes d'exécution de JupyterLab présentés et comment basculer entre eux ?"
-  - "Comment créer un environnement virtuel Python, y installer des paquets et le transformer en noyau JupyterLab ?"
-  - "Quelles sont les étapes à suivre pour installer des extensions personnalisées dans les versions de code‑server antérieures à novembre 2026 ?"
-  - "Quels logiciels sont mentionnés comme disponibles sur le serveur ?"
+  - "Quel est le lien entre le chemin d'accès affiché dans le navigateur Open OnDemand et celui affiché dans Globus ?"
+  - "Quels paramètres peut‑on configurer lors de la soumission d’une application interactive via Open OnDemand ?"
+  - "Comment accéder au terminal du nœud où l’application s’exécute et comment annuler une session interactive en cours ?"
+  - "Quelles applications sont déjà installées sur la plateforme et comment demander l’ajout d’une nouvelle application ?"
+  - "Comment utiliser le noyau Python 3 par défaut de JupyterLab et quels paquets Python sont déjà préinstallés ?"
+  - "Quelle est la procédure complète pour créer un environnement virtuel Python, y installer des paquets, puis le convertir en noyau JupyterLab ?"
+  - "Quelles étapes suivre pour installer des extensions personnalisées dans VS Code (code‑server) avant novembre 2026, et où consulter la documentation de LibreChat qui sera disponible prochainement ?"
+  - "Quels logiciels et plateformes sont mentionnés dans le texte ?"
   - "Comment peut‑on demander l’installation d’applications supplémentaires ?"
-  - "Où trouver le tutoriel vidéo en anglais pour JupyterLab ?"
-  - "Quel rôle joue la variable `CODESERVER_EXTENSIONS_DIR` définie dans le fichier `~/.bashrc` pour code‑server ?"
-  - "Comment installer ses propres extensions dans une session interactive de VS Code via code‑server ?"
-  - "Pour quelles versions de code‑server (avant quelle date) ces étapes d’installation d’extensions sont‑elles nécessaires ?"
-  - "What capabilities does LibreChat offer for reading, writing, and executing files within its private sandbox?"
-  - "Which command-line tools are permitted for use in LibreChat, and which interpreters or commands are deliberately blocked?"
-  - "How can a user launch a graphical application such as Octave using the Trillium Desktop interactive app?"
-  - "Comment accéder à l'environnement de bureau distant de Trillium depuis le navigateur ?"
-  - "Quels modules doivent être chargés dans le terminal avant de lancer Octave, et quelle commande utilise‑t‑on ?"
-  - "Quelle commande permet d'ouvrir l'interface graphique d'Octave après le chargement des modules ?"
-  - "Comment charger les modules requis avant de lancer une application graphique comme Octave dans l’environnement de bureau distant d’Open OnDemand ?"
-  - "Quels paramètres peuvent être configurés dans l’interface Open Composer avant de soumettre une tâche à l’ordonnanceur Slurm, et comment ces paramètres se reflètent‑ils automatiquement dans le script ?"
-  - "Comment sélectionner le cluster (Trillium ou Trillium‑GPU) dans Open Composer et quelles options supplémentaires s’ajoutent lorsqu’on choisit le cluster GPU ?"
-  - "Comment accéder à la liste détaillée de ses tâches et quelles informations peut‑on obtenir via l’onglet « History » d’Open Composer ?"
-  - "Quelles applications sont actuellement prises en charge par Open Composer pour l’ordonnancement avec Slurm ?"
-  - "Comment ouvrir un terminal web pour interagir directement avec la grappe depuis Open Composer et où se trouve cette fonctionnalité ?"
-  - "Quel rôle jouent les scripts modèles mentionnés dans le texte et pourquoi doivent‑ils être adaptés ?"
-  - "Quels éléments spécifiques (modules, fichiers d’entrée/sortie, etc.) faut‑il modifier dans un script avant de l’utiliser ?"
-  - "Quelles sont les limites imposées par l’ordonnanceur Slurm que le script doit respecter, et où trouver davantage d’informations à ce sujet ?"
-  - "Comment accéder au terminal web d’OnDemand depuis l’onglet « Clusters » ?"
-  - "Quelle option devez‑vous sélectionner pour ouvrir une session « Trillium Shell Access » ?"
-  - "Quel type d’opérations peut‑on exécuter dans la fenêtre de terminal qui s’ouvre dans le navigateur ?"
-  - "Comment consulter les modules disponibles et charger un module spécifique via le « Module Browser » ou la ligne de commande ?"
-  - "Quelle procédure suivre lorsqu’une session affiche l’erreur « Your session has entered a bad state », notamment l’utilisation du fichier output.log et la soumission d’un ticket de support ?"
-  - "Où accéder aux vidéos de tutoriels SciNet en anglais pour les différentes fonctionnalités d’Open OnDemand (tableau de bord, navigateur, tâches interactives, JupyterLab, etc.) ?"
+  - "Où trouver le tutoriel vidéo en anglais sur JupyterLab proposé par SciNet ?"
+  - "Quel rôle joue la variable `ER_EXTENSIONS_DIR` dans la configuration de code‑server ?"
+  - "Comment installer des extensions après avoir lancé une nouvelle session interactive de VS Code ?"
+  - "Quand LibreChat sera‑t‑il disponible et quelle technologie d’inférence IA utilise‑t‑il ?"
+  - "Where is the private sandbox for each LibreChat session located, and what files can the assistant read or modify there?"
+  - "Which tools are enabled by default in LibreChat, and which commands or interpreters are deliberately blocked?"
+  - "What are the primary capabilities and limitations of LibreChat concerning code compilation, file operations, and interaction with external services such as Slurm or web search?"
+  - "Quelle méthode faut‑il utiliser pour exécuter des applications graphiques dans un environnement de bureau distant ?"
+  - "Pourquoi est‑il nécessaire de charger les modules appropriés avant de lancer une application graphique ?"
+  - "Comment obtenir la liste des binaires installés pour une application particulière, par exemple Octave, en consultant sa variable d’environnement ?"
+  - "Comment soumettre une tâche en lot avec Open Composer sur Trillium et quels paramètres (nombre de nœuds, tâches par nœud, durée, etc.) peut‑on configurer ?"
+  - "Quels sont les champs « Script Location », « Script Name », « Job Name » et « Cluster », et comment influencent‑ils l’exécution et le suivi de la tâche ?"
+  - "Quelles adaptations sont nécessaires aux scripts modèles pour respecter les exigences du chargeur de travaux Slurm et les limites spécifiques de Trillium ?"
+  - "Comment filtrer et afficher les détails d’une tâche spécifique dans l’onglet « History » d’Open Composer ?"
+  - "Quelles sont les applications actuellement prises en charge par Open Composer pour l’ordonnanceur Slurm ?"
+  - "Comment accéder à un terminal web et charger des modules logiciels pour exécuter des commandes ou des scripts sur le cluster ?"
+  - "Quelles sont les restrictions particulières à Trillium mentionnées dans le texte ?"
+  - "Où peut‑on accéder au manuel d’utilisation détaillé d’Open Composer ?"
+  - "Quel lien vidéo propose un tutoriel d’Open Composer en anglais et à quel moment commence‑t‑il ?"
+  - "Comment charger un module spécifique dans une session interactive ou un script de tâches dans Open Composer ?"
+  - "Où consulter la liste des modules disponibles et leurs versions dans Open Composer ?"
+  - "Quelle commande le ''Module Browser'' fournit‑il pour charger un module depuis le terminal ?"
+  - "Comment accéder et interpréter le fichier output.log pour diagnostiquer les erreurs d’une tâche interactive sous Open OnDemand ?"
+  - "Quelle est la procédure recommandée lorsqu’on rencontre l’erreur « Your session has entered a bad state » dans Open OnDemand ?"
+  - "Où puis‑je trouver les tutoriels vidéo et quelles sont les principales différences entre Open OnDemand et JupyterHub ?"
+  - "Quelles sont les limites de ressources (nombre de cœurs, quantité de mémoire et durée maximale) pour chaque plateforme présentée ?"
+  - "Quels services de suivi des tâches, de soumission, ainsi que de notification et de journalisation des erreurs sont offerts par chaque environnement ?"
+  - "Quel est le matériel (CPU, RAM, GPU) et les piles logicielles disponibles sur chaque système d’exploitation indiqué ?"
   - "Quelles sont les différences d’authentification entre JupyterHub et Open OnDemand ?"
-  - "Quels sont les plafonds de ressources (cœurs, mémoire, durée) proposés par Open OnDemand comparés à ceux de JupyterHub ?"
-  - "Quels environnements et logiciels supplémentaires Open OnDemand prend‑en charge par rapport à JupyterHub ?"
-  - "Quels outils interactifs sont présentés dans la vidéo et à quels moments les découvrir ?"
-  - "Comment fonctionne la soumission de tâches avec Open Composer selon la démonstration ?"
-  - "De quelle manière le terminal et le suivi des tâches sont‑ils intégrés dans le flux de travail présenté ?"
+  - "Quelles sont les dates de première installation et de la mise à jour la plus récente pour chaque plateforme ?"
+  - "Quels environnements de programmation (Jupyter Notebook, JupyterLab, R, Python, Julia) chaque solution prend‑elle en charge ?"
 
 status:
   downloaded: true
@@ -134,7 +132,7 @@ status:
 ---
 
 Cette page décrit le service Open OnDemand sur Trillium. Pour l'information générale sur les instances Open OnDemand sur nos grappes, voir [Open OnDemand](open_ondemand.md).
- 
+
 ## Porter un environnement virtuel sur Open OnDemand
 
 !!! important
@@ -154,7 +152,7 @@ Pour accéder au portail Open OnDemand, ouvrez un navigateur web et allez à la 
 
 ## Gestion des fichiers
 
-La plateforme Open OnDemand propose un navigateur qui permet de gérer vos fichiers et répertoires dans le système de fichiers. Pour y accéder, cliquez sur l'onglet *Files* et sélectionnez le répertoire à gérer dans le menu déroulant (`HOME`, `SCRATCH` ou `PROJECT`). Le navigateur sera affiché et vous pourrez
+La plateforme Open OnDemand propose un navigateur qui permet de gérer vos fichiers et répertoires dans le système de fichiers. Pour y accéder, cliquez sur l'onglet *Files* et sélectionnez le répertoire à gérer dans le menu déroulant (`HOME`, `SCRATCH` ou `PROJECT`). Le navigateur sera affiché et vous pourrez :
 
 * Naviguer dans vos répertoires
 * Téléverser et télécharger des fichiers
@@ -166,19 +164,19 @@ Vous pouvez aussi faire afficher les quotas de stockage en cliquant sur le lien 
 
 ### Téléverser des fichiers
 
-La taille maximale des fichiers que vous pouvez téléverser est présentement de 10 Go. Pour téléverser un fichier plus volumineux ou si vous rencontrez des problèmes de téléversement (par exemple, en raison d'une mauvaise connexion Internet), utilisez [Globus](../getting-started/globus.md). Un bouton Globus se trouve en haut à droite de l'interface. Cliquez sur ce bouton pour faire afficher l'interface web de Globus où vous pourrez vous connecter avec votre nom d'utilisateur et votre mot de passe pour votre compte. Le chemin d'accès affiché dans le navigateur Open OnDemand sera identique à celui ouvert dans Globus.
+La taille maximale des fichiers que vous pouvez téléverser est présentement de 10 Go. Pour téléverser un fichier plus volumineux ou si vous rencontrez des problèmes de téléversement (par exemple, en raison d'une mauvaise connexion Internet), utilisez [Globus](../getting-started/globus.md). Un bouton Globus se trouve en haut à droite. Cliquez sur ce bouton pour faire afficher l'interface web de Globus où vous pourrez vous connecter avec votre nom d'utilisateur et votre mot de passe pour votre compte. Le chemin d'accès affiché dans le navigateur Open OnDemand sera identique à celui ouvert dans Globus.
 
 * [Navigateur, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=e6Z2PvHRsCVmTKAQ&t=1510)
 
 ## Applications interactives
 
-Open OnDemand offre aussi des applications interactives exécutables directement depuis votre navigateur web. Sous l'onglet *Interactive Apps*, sélectionnez l'application voulue dans le menu déroulant. Ceci affiche la page de soumission des tâches, où vous pouvez choisir les paramètres de votre tâche, par exemple
+Open OnDemand offre aussi des applications interactives exécutables directement depuis votre navigateur web. Sous l'onglet *Interactive Apps*, sélectionnez l'application voulue dans le menu déroulant. Ceci affiche la page de soumission des tâches, où vous pouvez choisir les paramètres de votre tâche, par exemple :
 
 * durée de la tâche (en heures)
 * nombre de cœurs demandé
 * quantité de mémoire allouée (en Go)
-* ressources GPU (Le seul profil MIG disponible présentement est **h100_1.10** qui offre 10 Go de mémoire et 1/8<sup>e</sup> de la puissance d'un GPU NVIDIA H100 entier.)
-[Demander un GPU, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=64jipPoV-5ZzQpky&t=3025)
+* ressources GPU (Le seul [profil MIG disponible présentement est **h100_1.10**](../programming/multi-instance_gpu.md) qui offre 10 Go de mémoire et 1/8e de la puissance d'un GPU NVIDIA H100 entier.)
+  * [Demander un GPU, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=64jipPoV-5ZzQpky&t=3025)
 * courriel indiquant le début de la tâche
 
 Après avoir sélectionné les paramètres de votre tâche, cliquez sur le bouton *Launch* pour l'ajouter à la file d'attente. La page *My Interactive Sessions* sera affichée où vous pouvez consulter l'état de votre tâche (en file d'attente, en cours d'exécution ou terminée). Une fois la tâche affectée à un nœud et en cours d'exécution, cliquez sur le bouton *Connect to ...* pour lancer l'application. Celle-ci s'ouvre dans un nouvel onglet où vous pouvez travailler avec la tâche comme si elle était exécutée localement.
@@ -204,13 +202,14 @@ Les applications suivantes sont prises en charge :
 * [SAS](https://www.sas.com/en_ca/home.html)<sup>4</sup>
 * [Stata](https://www.stata.com)<sup>4</sup>
 * [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer)
+* [LibreChat](https://www.librechat.ai)
 
 Pour faire installer d'autres applications, écrivez à [support@scinet.utoronto.ca](mailto:support@scinet.utoronto.ca).
 
 * [JupyterLab, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=Xxvu96XYVMNHocq8&t=2469)
 * [Bureau, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=qvh56f5fvJpp5jrg&t=3117)
 
-## Configurer JupyterLab
+### Configurer JupyterLab
 
 Il y a deux façons d'exécuter JupyterLab.
 
@@ -220,9 +219,9 @@ Le noyau par défaut inclut les paquets Python préinstallés suivants : `numpy`
 
 Pour utiliser un paquet Python qui n'est pas installé par défaut ou qui n'est pas inclus en tant que module logiciel, vous pouvez créer un environnement virtuel Python avec les paquets requis installés et l'exécuter en tant que noyau JupyterLab (voir l'option 2 ci-dessous).
 
-**Option 2** : Travailler dans un environnement virtuel Python que vous avez créé.
+**Option 2** : Travailler dans un [environnement virtuel Python](../software/python.md) que vous avez créé.
 
-À partir d'un terminal (lancé soit dans JupyterLab, soit en cliquant sur *Cluster → Accès à l'interface Trillium* dans la barre de navigation OnDemand), vous pouvez créer votre propre environnement virtuel Python et installer les paquets nécessaires. Par exemple, pour créer un environnement virtuel nommé *myenv* et installer le paquet numpy, exécutez
+À partir d'un terminal (lancé soit dans JupyterLab, soit en cliquant sur *Cluster → Accès à l'interface Trillium* dans la barre de navigation OnDemand), vous pouvez créer votre propre environnement virtuel Python et installer les paquets nécessaires. Par exemple, pour créer un environnement virtuel nommé `myenv` et installer le paquet numpy, exécutez :
 
 ```bash
 [username@tri-login01]$ module load python/3.14.2
@@ -234,21 +233,21 @@ Pour utiliser un paquet Python qui n'est pas installé par défaut ou qui n'est 
 (myenv)[username@tri-login01]$ pip install numpy
 ```
 
-Pour convertir cela en noyau JupyterLab, exécutez la commande suivante à partir de l'environnement virtuel activé.
+Pour convertir cela en noyau JupyterLab, exécutez la commande suivante à partir de l'environnement virtuel activé :
 
 ```bash
 (myenv)[username@tri-login01]$ venv2jup
 ```
 
-Au lancement d'une session JupyterLab, votre environnement virtuel *myenv* apparaîtra comme option du noyau.
+Au lancement d'une session JupyterLab, votre environnement virtuel `myenv` apparaîtra comme option du noyau.
 
-## Extensions de VS Code
+### Extensions de VS Code
 
-Par défaut, VS Code offre environ 40 extensions. Vous pouvez aussi installer vos propres extensions.  
+Par défaut, VS Code offre environ 40 extensions. Vous pouvez aussi installer vos propres extensions.
 
-Pour les versions de code-server d'avant novembre 2026, suivez ces étapes :
+Pour installer vos propres extensions pour les versions du serveur de code d'avant novembre 2026, suivez ces étapes :
 
-* Dans un terminal, créez des liens symboliques vers les extensions code-serveur qui se trouvent dans votre répertoire `HOME`.
+* Dans un terminal, créez des liens symboliques vers les extensions code-serveur qui se trouvent dans votre répertoire `HOME` :
 
 ```bash
 module load code-server
@@ -261,33 +260,33 @@ for f in $MODULE_CODESERVER_EXTENSIONS_DIR/*-*; do ln -s $f $CODESERVER_EXTENSIO
 * Ajoutez la commande suivante à votre fichier `~/.bashrc` : `CODESERVER_EXTENSIONS_DIR=$HOME/.local/share/code-server/extensions`
 * Lancez une nouvelle session VS Code interactive et vous pourrez installer vos extensions.
 
-### LibreChat
+### LibreChat (disponible bientôt)
 
-LibreChat est un assistant IA basé sur le web qui utilise le service d'inférence IA de SciNet. La documentation officielle de LibreChat se trouve [ici](https://www.librechat.ai/docs).
+LibreChat is a browser-based AI assistant that uses SciNet's AI inference service. The official LibreChat documentation can be found [here](https://www.librechat.ai/docs).
 
-Chaque session dispose d'un espace isolé (sandbox) privé situé à `/scratch/<username>/librechat-workspace`, également affiché sur la carte de session. Placez tous les fichiers que vous souhaitez que l'assistant lise ou modifie dans ce répertoire ; vos fichiers situés à l'extérieur ne sont pas exposés à l'assistant.
+Each session has a private sandbox at `/scratch/<username>/librechat-workspace`, also shown on the session card. Put any files you want the assistant to read or change in that directory; your files outside it are not exposed to the assistant.
 
-Deux outils sont activés par défaut et peuvent être désactivés (ou activés) à partir du menu **+** dans la boîte de clavardage :
-* **Sandbox files** — lire et écrire des fichiers dans l'espace isolé.
-* **Run commands** — exécuter des commandes dans l'espace isolé. Les compilateurs (`gcc`, `g++`), `make`, `git` et les utilitaires courants sont disponibles ; les noms d'interpréteurs et de coquilles (Python, bash) sont rejetés. Utilisez les compilateurs pour compiler et exécuter du code.
+Two tools are enabled by default and can be turned off (or on) from the **+** menu in the chat box:
+* **Sandbox files** — read and write files in the sandbox.
+* **Run commands** — run commands in the sandbox. The compilers (`gcc`, `g++`), `make`, `git` and common utilities are available; shell and interpreter names (Python, bash) are rejected. Use the compilers to build and run code.
 
-**LibreChat peut :**
-* Clavarder avec l'IA de SciNet dans votre navigateur. L'inférence s'exécute sur le service IA de SciNet, la session ne nécessite donc ni GPU ni modèle local.
-* Lire et écrire des fichiers dans l'espace isolé de la session.
-* Compiler et exécuter du code dans l'espace isolé : par exemple, `gcc`, `g++`, `make`, `git` et les outils de ligne de commande courants sont disponibles.
-* Lire la pile logicielle sous `/cvmfs/`.
+**LibreChat can:**
+* Chat with SciNet AI in your browser. Inference runs on SciNet's AI service, so the session needs no GPU or local model.
+* Read and write files in the session sandbox.
+* Build and run code in the sandbox: e.g. `gcc`, `g++`, `make`, `git` and common command-line tools are available.
+* Read the software stack under `/cvmfs/`.
 
-**LibreChat ne peut pas :**
-* Exécuter Python, des coquilles ou d'autres interpréteurs via l'outil de commande ; ces noms sont rejetés par conception.
-* Voir ou modifier vos autres fichiers à l'extérieur de l'espace isolé, y compris le reste de l'espace scratch, home et project.
-* Soumettre ou gérer des tâches Slurm. Il peut vous suggérer des commandes à exécuter, mais il ne peut pas appeler `sbatch`, `srun` ou `squeue`.
-* Rechercher sur le Web avec un outil intégré : il n'y a pas d'intégration de recherche ou de navigation sur le Web pour le moment.
+**LibreChat cannot:**
+* Run Python, shells or other interpreters through the command tool; those names are rejected by design.
+* See or change your other files outside the sandbox, including the rest of scratch, home and project space.
+* Submit or manage Slurm jobs. It can suggest commands for you to run, but it cannot call `sbatch`, `srun` or `squeue`.
+* Search the web with a built-in tool: there is no web search or browsing integration at this time.
 
-### Permissions
+#### Permissions
 
-L'assistant agit avec vos permissions. Ses outils sont limités à votre compte et il ne peut rien faire que vous ne puissiez faire vous-même.
+The assistant acts with your permissions. Its tools are scoped to your account, it cannot do anything you cannot do yourself.
 
-Les instructions (prompts) et tous les fichiers de l'espace isolé que l'assistant lit sont envoyés au service IA de SciNet. Ne mettez pas de données sensibles dans le clavardage ou dans l'espace isolé.
+Prompts, and any sandbox files the assistant reads, are sent to SciNet's AI service. Do not put sensitive data in the chat or in the sandbox.
 
 ## Interfaces graphiques
 
@@ -296,14 +295,15 @@ Si vous souhaitez exécuter un logiciel doté d'une interface graphique et qui n
 1. Sous l'onglet *Interactive Apps*, sélectionnez *Trillium Desktop* dans le menu déroulant.
 2. Dans la page de soumission des tâches qui s'affiche, choisissez le nombre de cœurs et la quantité de mémoire à allouer à votre session, ainsi que la durée de la tâche (en heures). Cliquez ensuite sur le bouton *Launch* pour ajouter votre tâche à la file d'attente.
 3. La page *My Interactive Sessions* sera affichée. Une fois votre tâche en cours d'exécution, vous pourrez améliorer la qualité et la compression de l'image de la session de bureau. Dépendant de la vitesse de votre connexion Internet, vous pouvez réduire ces paramètres pour améliorer les performances et la réactivité du bureau. Cliquez sur le bouton *Connect to Trillium Desktop* pour lancer l'environnement de bureau distant dans un nouvel onglet.
-* Une fois que l'environnement de bureau est chargé, ouvrez une fenêtre de terminal à l'aide du raccourci sur le bureau et chargez les modules nécessaires à Octave.
+4. Une fois que l'environnement de bureau est chargé, ouvrez une fenêtre de terminal à l'aide du raccourci sur le bureau et chargez les modules nécessaires à Octave :
+
 ```bash
 $ module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 octave/7.2.0
 ```
-* Lancez ensuite l'interface graphique d'Octave en saisissant `octave --gui` dans la fenêtre de terminal.
 
-L'interface graphique d'Octave devrait maintenant apparaître dans l'environnement de bureau distant. Vous pouvez utiliser cette méthode pour exécuter d'autres applications graphiques ; assurez-vous simplement de charger les modules appropriés avant de lancer l'application. Les applications peuvent avoir différentes méthodes pour lancer leur interface graphique ; veuillez consulter la documentation pour chacune des applications. Pour voir la liste des binaires installés pour une application particulière en consultant sa variable d'environnement, ici pour la liste des binaires Octave, lancez :
-`ls $EBROOTOCTAVE/bin`
+5. Lancez ensuite l'interface graphique d'Octave en saisissant `octave --gui` dans la fenêtre de terminal.
+
+L'interface graphique d'Octave devrait maintenant apparaître dans l'environnement de bureau distant. Vous pouvez utiliser cette méthode pour exécuter d'autres applications graphiques; assurez-vous simplement de charger les modules appropriés avant de lancer l'application. Les applications peuvent avoir différentes méthodes pour lancer leur interface graphique; veuillez consulter la documentation pour chacune des applications. Pour voir la liste des binaires installés pour une application particulière en consultant sa variable d'environnement, ici pour la liste des binaires Octave, lancez `ls $EBROOTOCTAVE/bin`.
 
 * [Interface Octave, tutoriel vidéo de SciNet (en anglais)](https://youtu.be/XRozBBKwA8c?si=qvh56f5fvJpp5jrg&t=3117)
 
@@ -311,12 +311,11 @@ L'interface graphique d'Octave devrait maintenant apparaître dans l'environneme
 
 Open OnDemand offre également une interface qui permet de soumettre des tâches en lots à Trillium. Ceci peut s'avérer utile lorsque vous avez besoin de plus de ressources que celles fournies par les tâches interactives, par exemple un accès exclusif à 192 cœurs et 755 Go de mémoire sur un nœud de calcul de Trillium.
 
-L'application [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer) offre plusieurs scripts modèles que vous pouvez soumettre directement à l'ordonnanceur. Elle offre aussi sous l'onglet *History*, une interface pour faire le suivi des tâches que vous avez soumises.  
-Vous avez accès à Open Composer sous le menu déroulant *Jobs* ou en cliquant sur un modèle de script.
+L'application [Open Composer](https://github.com/RIKEN-RCCS/OpenComposer) offre plusieurs scripts modèles que vous pouvez soumettre directement à l'ordonnanceur. Elle offre aussi sous l'onglet *History*, une interface pour faire le suivi des tâches que vous avez soumises. Vous avez accès à Open Composer sous le menu déroulant *Jobs* ou en cliquant sur un modèle de script.
 
 Une fois le modèle sélectionné, la page de soumission de tâche est affichée. Celle-ci est en deux parties : les paramètres de la tâche à gauche et le script à droite. Les paramètres vous permettent de contrôler les ressources utilisées, comme le nombre de nœuds, le nombre de tâches par nœud, la durée d'exécution et le nom du fichier de sortie. Le script affiche le texte qui sera soumis à l'ordonnanceur. Toute modification apportée aux paramètres se reflète automatiquement dans le script. Vous pouvez également modifier le script directement.
 
-Les champs dans le haut de la page servent à modifier la manière dont la tâche sera soumise.
+Les champs dans le haut de la page servent à modifier la manière dont la tâche sera soumise :
 
 * *Script Location* indique le répertoire dans lequel le script sera sauvegardé et la tâche sera exécutée.
 * *Script Name* indique le nom du fichier qui contient le script pour la tâche.
@@ -325,7 +324,7 @@ Les champs dans le haut de la page servent à modifier la manière dont la tâch
 
 Une fois que votre script est bien défini, cliquez sur le bouton *Submit* pour soumettre la tâche à l'ordonnanceur et enregistrer le script dans *Script Location*. Si tout se passe bien, un message de confirmation sera affiché, avec l'identifiant de la tâche.
 
-Remarque : Les scripts modèles sont des exemples de base que vous devrez adapter à vos besoins spécifiques, notamment en chargeant les modules requis et en spécifiant les fichiers d’entrée/sortie. Le script doit également respecter les limites imposées par l'ordonnanceur Slurm. Voir [Restrictions particulières à Trillium](../clusters/trillium_quickstart.md) pour plus d’information sur la rédaction des scripts.
+Remarque : Les scripts modèles sont des exemples de base que vous devrez adapter à vos besoins spécifiques, notamment en chargeant les modules requis et en spécifiant les fichiers d’entrée/sortie. Le script doit également respecter les limites imposées par l'ordonnanceur Slurm. Voir [Trillium Quickstart](../clusters/trillium_quickstart.md) pour plus d’information sur la rédaction des scripts.
 
 Pour des instructions détaillées sur Open Composer, voir [le manuel d'utilisation](https://riken-rccs.github.io/OpenComposer/docs/manual.html).
 
@@ -333,9 +332,9 @@ Pour des instructions détaillées sur Open Composer, voir [le manuel d'utilisat
 
 ### Suivi des tâches dans Open Composer
 
-Sous l'onglet *History* se trouve la liste de toutes vos tâches, avec leur état (en attente, en cours d'exécution, terminée, échec). Pour raffiner une recherche, utilisez le champ *Filter* ou cliquez dans les cases à cocher ci-dessous. En cliquant sur les différentes colonnes, des informations spécifiques à chaque tâche seront affichées.
+Sous l'onglet *History* se trouve la liste de toutes vos tâches, avec leur état (en attente, en cours d'exécution, terminée, échec). Pour raffiner une recherche, utilisez le champ *Filter* ou cliquez dans les cases à cocher ci-dessous. En cliquant sur les différentes colonnes, des informations spécifiques à chaque tâche seront affichées :
 
-* *Job ID* affiche la tâche dans [my.SciNet](https://my.scinet.utoronto.ca/) avec les statistiques de performance et des détails au sujet de Slurm. Le message *Not found or not permitted* paraît si la tâche est encore en attente ou si elle a été supprimée. 
+* *Job ID* affiche la tâche dans [my.SciNet](https://my.scinet.utoronto.ca/) avec les statistiques de performance et des détails au sujet de Slurm. Le message *Not found or not permitted* paraît si la tâche est encore en attente ou si elle a été supprimée.
 * *Application* affiche une fenêtre pour modifier le script du modèle utilisé.
 * *Script Location* ouvre une fenêtre de l'endroit où se trouve le script. Cliquez sur la petite icône de terminal pour ouvrir un terminal au même endroit.
 * *Script Name* affiche le script soumis à l'ordonnanceur.
@@ -351,7 +350,7 @@ Présentement, Open Composer prend en charge les applications suivantes pour l'o
 * Hybrid MPI/OpenMP
 * [Python](../software/python.md)
 * [R](../software/r.md)
-* [VASP](../software/vasp.md)
+* VASP
 
 ## Suivi des tâches
 
@@ -371,7 +370,7 @@ Trillium offre plusieurs logiciels accessibles via des modules. Ces modules peuv
 
 ## Debogage
 
-Si vous rencontrez des erreurs lors de l'utilisation d'une tâche interactive, vous pouvez consulter les fichiers de journalisation. Pour y accéder, rendez-vous sous l'onglet *My Interactive Sessions* et sélectionnez votre session active. Cliquez sur le lien `output.log` pour ouvrir un nouvel onglet affichant la sortie de votre tâche. Ce fichier contient la sortie standard et les messages d'erreur générés par la tâche, ce qui peut vous aider à identifier les problèmes qui seraient survenus pendant la session. Si vous avez besoin d'assistance, cliquez sur le bouton d'assistance qui se trouve dans la carte de la session. Veuillez inclure le fichier `output.log` et toute autre information pertinente afin de nous permettre de vous aider plus efficacement.
+Si vous rencontrez des erreurs lors de l'utilisation d'une tâche interactive, vous pouvez consulter les fichiers de journalisation. Pour y accéder, rendez-vous sous l'onglet *My Interactive Sessions* et sélectionnez votre session active. Cliquez sur le lien `output.log` pour ouvrir un nouvel onglet affichant la sortie de votre tâche. Ce fichier contient la sortie standard et les messages d'erreur générés par la tâche, ce qui peut vous aider à identifier les problèmes qui seraient survenus pendant la session. Si vous avez besoin d'assistance, cliquez sur le bouton de soutien qui se trouve dans la carte de la session. Veuillez inclure le fichier `output.log` et toute autre information pertinente afin de nous permettre de vous aider plus efficacement.
 
 ## Dépannage
 
@@ -381,12 +380,12 @@ Cette erreur survient quand le processus de calcul perd la trace de la session O
 
 **Solution**
 
-Cette procédure peut échouer si l'ordonnanceur n'est pas en fonction. 
+Cette procédure peut échouer si l'ordonnanceur n'est pas en fonction :
 1. Cliquez sur le bouton *Cancel*.
-2. Consultez le fichier *output.log* pour lire les messages d'erreur ou les avis de maintenance, s'il y a lieu.
+2. Consultez le fichier `output.log` pour lire les messages d'erreur ou les avis de maintenance, s'il y a lieu.
 3. Soumettez votre session de nouveau.
 
-Si ceci ne fonctionne pas, cliquez sur le bouton *Submit Support Ticket* et joignez le fichier *output.log* ; notre équipe technique examinera le problème.
+Si ceci ne fonctionne pas, cliquez sur le bouton *Submit Support Ticket* et joignez le fichier `output.log`; notre équipe technique examinera le problème.
 
 ## Tutoriels
 
@@ -421,7 +420,7 @@ Vidéos de SciNet (en anglais) :
 | Notification des problèmes de système | non | oui |
 | Notification des quotas de l'utilisateur | non | oui |
 | Journalisation des erreurs | non | oui |
-| Matériel | 1 x CPU de 40 Intel "CascadeLake" cœurs à 2.5 GHz, 1 To de RAM | 62 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 180 Go de RAM (par défaut)<br>3 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 1 To de RAM (mémoire forte)<br>4 x GPU NVIDIA H100 80GB<br>1 x CPU9 de 6 cœurs AMD EPYC 9654 CPU à 2.4 GHz, 810 Go de RAM |
+| Matériel | 1 x CPU de 40 Intel "CascadeLake" cœurs à 2.5 GHz, 1To de RAM | 62 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 180 Go de RAM (par défaut)<br>3 x CPU de 40 cœurs Intel CascadeLake à 2.5 GHz, 1 To de RAM (mémoire forte)<br>4 x GPU NVIDIA H100 80GB<br>1 x CPU9 de 6 cœurs AMD EPYC 9654 CPU à 2.4 GHz, 810 Go de RAM |
 
 <sup>1</sup> À l'intérieur des limites demandées.
 

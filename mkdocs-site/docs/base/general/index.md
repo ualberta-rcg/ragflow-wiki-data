@@ -28,4 +28,5 @@ Auto-generated index for `base/general`.
 - [Terminology](terminology.md)
 - [Test Moderation](test-moderation.md)
 - [Test Syntax](test-syntax.md)
+- [Test12](test12.md)
 - [Testpage](testpage.md)

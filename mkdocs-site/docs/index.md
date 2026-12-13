@@ -77,8 +77,8 @@ title: Home
 | Service | Status |
 |---------|--------|
 | **Vulcan** | :material-check-circle:{ style="color: green" } Operational |
-| **Trillium** | :material-check-circle:{ style="color: green" } Operational |
-| **Narval** | :material-alert:{ style="color: orange" } Problem with login nodes |
+| **Trillium** | :material-calendar:{ style="color: blue" } Partial Shutdown for Cooling Maintenance |
+| **Narval** | :material-check-circle:{ style="color: green" } Operational |
 | **Cedar Cloud** | :material-check-circle:{ style="color: green" } Operational |
 | **Graham Cloud** | :material-check-circle:{ style="color: green" } Operational |
 | **Nibi** | :material-check-circle:{ style="color: green" } Operational |
@@ -90,7 +90,7 @@ title: Home
 | **Lunaris** | :material-check-circle:{ style="color: green" } Operational |
 | **tamIA** | :material-check-circle:{ style="color: green" } Operational |
 
-<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-06 04:36 UTC. See that page for current incident details.*</small>
+<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-13 10:18 UTC. See that page for current incident details.*</small>
 
 ---
 
@@ -100,18 +100,18 @@ Events from the [Alliance training calendar](https://explora.alliancecan.ca/even
 
 | Date | Event | Link |
 |------|-------|------|
-| TBD | Untitled | [Details](https://scinet.courses/1410) |
-| TBD | Untitled | [Details](https://www.eventbrite.com/e/introduction-to-single-cell-transcriptomics-tickets-2004829871113) |
-| TBD | Untitled | [Register](https://forms.gle/u7XZYT3vzs8dh1Mw8) |
-| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053788) |
-| TBD | Untitled | [Register](https://forms.gle/SXkaJZtdDLxD4rbX9) |
-| TBD | Untitled | [Details](https://crdcn.ca/events/rdc-code-sharing/) |
-| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/webinar/register/WN_GbBxkbnsSaKVf_zin5p0ig) |
-| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053035) |
-| TBD | Untitled | [Details](https://training.sharcnet.ca/courses/course/view.php?id=50) |
 | TBD | Untitled | [Details](https://training.computeontario.ca/courses/course/view.php?id=200#section-0) |
+| TBD | Untitled | [Details](https://sharcnet-ca.zoom.us/meeting/register/qeYx69LRQE6hqgyzSW9xnw) |
+| TBD | Untitled | [Register](https://forms.gle/3exrfA37XjVx7ZDx6) |
+| TBD | Untitled | [Register](https://ualberta.libcal.com/event/4052085) |
+| TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4090970) |
+| TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091094) |
+| TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4090976) |
+| TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091095) |
+| TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091994) |
+| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053041) |
 
-<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-06 04:36 UTC.*</small>
+<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-13 10:18 UTC.*</small>
 
 ---
 

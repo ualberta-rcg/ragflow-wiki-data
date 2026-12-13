@@ -212,7 +212,7 @@ Vous pouvez ajouter ici vos propres scripts et autres renseignements qui ne se t
 *   [Webinaires archivés, Université Simon-Fraser](https://training.westdri.ca/tools/visualization)
 
 ### [SciNet, le CHP à l'Université de Toronto](http://www.scinet.utoronto.ca)
-*   [Tests et débogage](../clusters/trillium_quickstart.md#tests-et-débogage) pour la redirection X11 et les sessions graphiques interactives sur Trillium
+*   [Tests et débogage](../clusters/trillium_quickstart.md) pour la redirection X11 et les sessions graphiques interactives sur Trillium
 *   [VNC](../interactive/vnc.md) pour l'accès à un bureau à distance
 
 ## Dépannage

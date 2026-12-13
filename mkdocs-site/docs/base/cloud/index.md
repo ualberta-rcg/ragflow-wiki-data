@@ -36,6 +36,7 @@ Auto-generated index for `base/cloud`.
 - [Managing Your Linux Vm](managing_your_linux_vm.md)
 - [Mounting  Project Space On A Vm In The Cloud](mounting__project_space_on_a_vm_in_the_cloud.md)
 - [Nextcloud](nextcloud.md)
+- [Nextcloud Colibri](nextcloud_colibri.md)
 - [Openstack Command Line Clients](openstack_command_line_clients.md)
 - [Openstack Dashboard Gui](openstack_dashboard_gui.md)
 - [Recovering Data From A Compromised Vm](recovering_data_from_a_compromised_vm.md)

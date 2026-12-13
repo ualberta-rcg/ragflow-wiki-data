@@ -4,245 +4,250 @@ slug: "gromacs"
 lang: "base"
 
 source_wiki_title: "GROMACS"
-source_hash: "76e7d5affcc5e81cb5d641ee4c353bee"
-last_synced: "2026-10-18T00:43:06.821597+00:00"
-last_processed: "2026-10-18T01:28:25.047315+00:00"
+source_hash: "76e75aa00acbe21ad6837a1e7ad2df1e"
+last_synced: "2026-12-13T09:55:38.276954+00:00"
+last_processed: "2026-12-13T10:17:04.498609+00:00"
 
 tags:
   - software
   - biomolecularsimulation
 
 keywords:
-  - "mdrun -multidir"
-  - "force field parameters"
-  - "steered MD"
-  - "Colvars library"
-  - "StdEnv"
-  - "MIG instance"
-  - "FFTW"
-  - "GPU acceleration"
-  - "short jobs"
-  - "Dynamic Load Balancing"
-  - "Colvars"
-  - "pressure coupling"
-  - "split long simulation"
-  - "load imbalance"
-  - "Colvars module"
-  - "collective variables"
-  - "gmx_mpi mdrun"
-  - "MDAnalysis"
-  - "Simulation finished"
-  - "mdrun -maxh"
-  - "module load"
-  - "AVX512)"
-  - "scancel pending jobs"
-  - "Hybrid Quantum‑Classical simulations"
-  - "ACENET"
-  - "openmpi/4.0.3"
-  - "GROMACS mdrun"
-  - "GROMACS"
-  - "GROMACS v2024"
-  - "MDStress library"
-  - "mdrun -nt 1 -deffnm em"
-  - "gromacs/2024.6"
-  - "single and double precision"
-  - "SLURM array"
-  - "cuda/11.0"
-  - "--cpus-per-task"
-  - "Domain Decomposition"
-  - "cuda/9.0.176"
-  - "job array"
-  - "StdEnv module"
-  - "Python wheels"
-  - "gromacs/2018.3"
-  - "job scheduling"
-  - "MDTraj"
-  - "#SBATCH --time"
-  - "PLUMED"
-  - "-update gpu"
-  - "local stress fields"
-  - "GPU support"
-  - "enhanced sampling methods"
-  - "GPU"
-  - "FlexiBLAS & FFTW"
-  - "hybrid quantum-classical"
-  - "Parallel scaling"
-  - "module load command"
-  - "restart a simulation"
-  - "CUDA"
-  - "gromacs"
-  - "CP2K QM/MM support"
-  - "--ntasks-per-node"
-  - "GCC"
-  - "optimum number"
-  - "checkpoint file"
-  - "StdEnv/2020"
-  - "PME ranks"
-  - "cutoff radius"
-  - "openmpi/2.1.1"
-  - "Python"
-  - "GPU utilization"
-  - "GPU fraction"
-  - "gmx_mpi binary"
-  - "Particle-Mesh-Ewald (PME) ranks"
-  - "molecular dynamics"
-  - "system topology (.top)"
-  - "SIMD instruction sets (AVX"
-  - "gcc/9.3.0"
-  - "GitLab issue #4393"
-  - "Alliance clusters"
-  - "Molecular Dynamics Performance Guide"
-  - "XVG files"
-  - "GROMACS trajectories"
-  - "OpenMP threads"
-  - "QM/MM simulations"
-  - "Slurm"
-  - "GPU bug"
-  - "em.tpr"
-  - "cuda/11.4"
-  - "bug discussion"
-  - "#SBATCH --nodes=1"
-  - "openmpi"
-  - "AVX2"
-  - "include directive"
-  - "MDBench benchmark"
-  - "GROMACS mdrun performance"
-  - "cpus-per-task"
-  - "VMD"
   - "gromacs-plumed/2022.3"
-  - "GROMACS versions"
-  - "gcc/6.4.0"
-  - "walltime"
-  - "gromacs/2021.2"
-  - "checkpoint file (.cpt)"
-  - "cuda/12.6"
-  - "official GROMACS releases"
-  - "gmx_cp2k replacement"
-  - "cuda"
-  - "cutoff-scheme (verlet)"
-  - "testing"
-  - "FlexiBLAS"
-  - "load balancing"
-  - "rare error"
-  - "Volta GPUs"
-  - "Performance and benchmarking"
-  - "GROMACS analysis tools"
-  - "mdrun"
-  - "mdrun version 4.6"
-  - "run parameter file (.mdp)"
-  - "CP2K"
-  - "checkpointing"
-  - "tpr files"
-  - "short-range + long-range forces"
-  - "GROMACS-LS"
-  - "SLURM"
-  - "simulation of molecular system"
-  - "domain decomposition"
-  - "backfill scheduling"
-  - "umbrella sampling"
-  - "whole nodes"
-  - "CPU and GPU modules"
-  - "PME offload to GPU"
-  - "multiple simulations"
+  - "cuda/11.4"
+  - "atom‑selection language"
+  - "MDTraj"
+  - "CUDA GPU modules"
+  - "molecular visualization"
+  - "cutoff-scheme = verlet"
   - "default resource allocation"
-  - "molecular visualization program"
+  - "Colvars"
+  - "multiple simulations on a single GPU"
+  - "optimum number of CPUs"
+  - "MDAnalysis"
+  - "StdEnv/2020"
+  - "CP2K"
+  - "GROMACS-LS"
+  - "GROMACS 2021.6 release notes"
+  - "parallel scaling"
+  - "CPUs-per-task"
+  - "error rare"
+  - "gromacs versions"
+  - "gmx_mpi mdrun"
+  - "SLURM job script for GROMACS"
+  - "gromacs"
+  - "Colvars library"
+  - "GROMACS analysis tools"
+  - "StdEnv"
+  - "load imbalance"
+  - "StdEnv software environment"
+  - "run parameter (.mdp) file"
+  - "gromacs/2018.7"
+  - "SLURM job script"
+  - "restart a simulation"
+  - "GROMACS mdrun"
+  - "short jobs"
+  - "GPU acceleration"
+  - "SIMD instruction sets (AVX"
+  - "official GROMACS releases"
+  - "GROMACS project"
+  - "include directive"
+  - "mdrun -multidir"
+  - "--cpus-per-task"
+  - "Performance and benchmarking"
+  - "force field parameters"
+  - "SLURM"
+  - "SLURM array"
+  - "job array"
+  - "GROMACS GPU bug 2021.6"
+  - "GROMACS v2024"
+  - "gromacs/2025.4"
+  - "checkpointing"
+  - "scancel pending jobs"
+  - "system topology (.top) file"
+  - "SLURM job scheduling"
+  - "MDStress library"
+  - "Multi-Instance GPU (MIG)"
+  - "QM/MM simulations"
+  - "split a long simulation"
+  - "Particle-Mesh-Ewald (PME)"
+  - "Simulation finished"
+  - "cuda"
+  - "PME GPU offload"
+  - "Python"
+  - "em.tpr"
+  - "FlexiBLAS & FFTW"
+  - "GitLab issue #4393"
+  - "testing"
+  - "XVG files"
+  - "PME ranks"
+  - "AVX512)"
+  - "openmpi/4.1.5"
+  - "GPU fraction"
+  - "GROMACS-CP2K integration"
+  - "module load"
+  - "enhanced sampling methods"
   - "OMP_NUM_THREADS"
+  - "cuda/12.6"
+  - "GROMACS GPU bug"
+  - "gmx_mpi"
+  - "GROMACS trajectories"
+  - "dynamic load balancing"
+  - "OpenMP threads"
+  - "--ntasks-per-node"
+  - "whole nodes"
+  - "Hybrid Quantum-Classical simulations"
+  - "gromacs/2021.4"
+  - "CUDA"
+  - "Colvars module"
+  - "GROMACS mdrun performance"
+  - "GCC & MKL"
+  - "ACENET"
+  - "manual selection"
+  - "pressure coupling error"
+  - "short-range + long-range forces"
+  - "QM/MM Best Practices Guide"
+  - "FFTW"
+  - "Molecular Dynamics Performance Guide"
+  - "mdrun -maxh"
+  - "FlexiBLAS"
+  - "walltime"
+  - "steered MD"
+  - "openmpi/4.0.3"
+  - "checkpoint (.cpt) file"
+  - "GPU resource waste on small systems"
+  - "gromacs-colvars/2020.6"
+  - "AVX2"
+  - "nodes=1"
+  - "cuda/10.0.130"
+  - "cutoff radius"
+  - "PLUMED"
+  - "gcc/7.3.0"
+  - "MDBench benchmark"
+  - "#SBATCH"
+  - "domain decomposition"
+  - "StdEnv/2018.3"
+  - "tpr files"
+  - "gpus-per-node"
+  - "GROMACS"
+  - ".tpr file compatibility"
+  - "cpus-per-task"
+  - "CP2K QM/MM support"
+  - "umbrella sampling"
+  - "Alliance clusters"
+  - "MPI parallelization"
+  - "gcc/12.3"
+  - "GCC"
+  - "checkpoint file"
+  - "openmpi/3.1.2"
+  - "backfill scheduling"
+  - "molecular dynamics"
+  - "gmx mdrun"
+  - "openmpi"
+  - "mdrun parameter"
+  - "double precision"
   - "gcc"
+  - "SLURM workload manager"
+  - "Collective Variable simulations"
+  - "-update gpu option"
+  - "VMD"
+  - "CUDA synchronization fix"
+  - "gcc/9.3.0"
 
 questions:
-  - "What are the main strengths of GROMACS that make it stand out among other molecular dynamics packages?"
-  - "Which GPU-related settings and requirements must be configured in the mdp file to enable CUDA acceleration in GROMACS?"
-  - "What are the notable weak points of GROMACS, especially concerning analysis capabilities and version compatibility?"
-  - "What are the module load commands for GROMACS 2024.6 with and without CUDA support?"
-  - "Which CUDA version is associated with each GROMACS version in the listed configurations?"
-  - "Which compiler and MPI library versions are common to all the GROMACS module setups shown?"
-  - "Which GROMACS versions listed under the StdEnv/2023 environment provide separate module sets for CPU‑only and GPU‑enabled (CUDA) execution?"
-  - "What compiler (gcc) and OpenMPI versions are required for the CPU and GPU module configurations of GROMACS 2024.1 in the StdEnv/2023 environment?"
-  - "In the StdEnv/2020 table, which GROMACS releases do not have a corresponding GPU (CUDA) module configuration listed?"
-  - "Which GROMACS versions are listed for the StdEnv/2020 environment, and what CPU and GPU module configurations are required for each version?"
-  - "How do the compiler versions and linked libraries (e.g., GCC, MKL, FlexiBLAS, FFTW) differ among the GROMACS releases across the StdEnv/2020, StdEnv/2018.3, and StdEnv/2016.4 environments?"
-  - "Which software environments are flagged as deprecated in the table, and what should users consider when selecting GROMACS modules from those environments?"
-  - "What do the warning symbols next to the module listings indicate for the GCC, FlexiBLAS & FFTW configuration?"
-  - "Which software modules are included in the two StdEnv/2020 environment configurations shown for gromacs/2021.2?"
-  - "How does the presence of CUDA 11.0 in the second configuration affect the usage of GCC, FlexiBLAS & FFTW compared to the first configuration?"
-  - "What are the differences between the module load commands for GROMACS 2018.3 and GROMACS 2018.2 shown in the text?"
-  - "Which additional modules are required when using the CUDA‑enabled version of GROMACS according to the snippet?"
-  - "Why is “GCC & FFTW” mentioned alongside the GROMACS module listings?"
-  - "Which GROMACS versions (2020.0–2021.5) are known to have the bug affecting virial calculations when using the `-update gpu` option on Volta‑class GPUs?"
-  - "What module load commands are needed to run GROMACS 2018.1 with CUDA support according to the table?"
-  - "How can the described bug in the GPU update kernel potentially impact pressure coupling in a molecular dynamics simulation?"
-  - "How can you load the correct GROMACS module using the appropriate Standard software environment, compiler, and MPI (or CUDA) modules?"
-  - "What are the precision and module requirements differences between the CPU‑only and GPU‑enabled versions of GROMACS?"
-  - "Which GROMACS binary suffixes indicate single vs. double precision and MPI vs. non‑MPI builds?"
-  - "What is the nature of the error mentioned and why is it considered rare?"
-  - "How was the error tested and what were the results of those tests?"
-  - "Where can additional information about this bug be found?"
-  - "What does the command `mdrun -nt 1 -deffnm em` do in GROMACS?"
-  - "Why is it recommended to use whole nodes when simulating large molecular systems with GROMACS?"
-  - "How should the values of `--ntasks-per-node` and `--cpus-per-task` be set to match the number of CPU cores?"
-  - "How should you modify `--ntasks-per-node` and `--cpus-per-task` when GROMACS reports a domain‑decomposition error for the chosen number of domains?"
-  - "What SLURM directives (e.g., `--ntasks-per-node`, `--cpus-per-task`, memory settings) are recommended for running GROMACS on a node with 192 CPU cores, as illustrated in the example scripts for Rorqual, Fir, and Nibi?"
-  - "Where can you find the detailed “Performance and benchmarking” information referenced in the text?"
-  - "What is the purpose of the `#SBATCH --time=0-01:00` directive in this SLURM script?"
-  - "Which software modules are loaded before executing GROMACS, and why are they required?"
-  - "How does the script determine and apply the number of OpenMP threads for the `gmx_mpi mdrun` command?"
-  - "How should the number of MPI tasks, OpenMP threads, and memory per CPU be set in a CPU‑only GROMACS Slurm job script?"
-  - "What specific settings, warnings, and performance tips must be considered when running GROMACS on GPUs, including the known bug affecting Volta‑class GPUs?"
-  - "What constraints does GROMACS impose on the relationship between tasks‑per‑node, GPUs‑per‑node, and OpenMP threads, and how should they be applied in a Slurm job script?"
-  - "What are the two recommended solutions for efficiently utilizing modern GPUs when running GROMACS simulations on relatively small systems?"
-  - "How does the `mdrun -multidir` option operate, and what SLURM job‑script settings must be adjusted to run multiple similar simulations on a single GPU?"
-  - "In which situations is a Multi‑Instance GPU (MIG) instance preferred over `-multidir`, and what kinds of dissimilar simulations benefit most from MIG usage?"
+  - "What are the main strengths of GROMACS that make it suitable for large‑scale molecular dynamics simulations?"
+  - "Which limitations or weak points should users be aware of when using GROMACS, especially regarding on‑the‑fly analysis and version compatibility?"
+  - "How is GPU acceleration configured in GROMACS, and what module versions are provided for CPU‑only versus GPU‑enabled runs on the StdEnv systems?"
+  - "Which versions of GROMACS are listed in the module specifications, and how are they paired with different environment module sets?"
+  - "What are the common base modules (e.g., StdEnv, GCC, OpenMPI) used across the configurations, and which additional modules are added for GPU-enabled setups?"
+  - "How does the inclusion of “GCC, FlexiBLAS & FFTW” relate to the overall software stack described in the text?"
+  - "Which GROMACS versions are listed for the StdEnv/2023 environment and what are the corresponding module load commands for CPU‑only and GPU (CUDA) usage?"
+  - "What compiler and MPI module versions are required for the StdEnv/2020 environment, and how do the CPU‑only and CUDA‑enabled module load commands differ?"
+  - "Which additional libraries are noted as being used with all the GROMACS versions in both tables?"
+  - "What GROMACS versions are listed for the StdEnv/2020 environment and what are the corresponding CPU and GPU module load commands?"
+  - "Which GROMACS versions require the deprecated StdEnv/2018.3 or StdEnv/2016.4 environments, and what warnings are associated with them?"
+  - "According to the notes, which linear‑algebra libraries (e.g., GCC, MKL, FlexiBLAS, FFTW) are used for each GROMACS version and how do they differ between CPU‑only and GPU‑enabled configurations?"
+  - "哪些软件模块及其对应的版本在该环境配置中被列出？"
+  - "出现警告图标（[[File:Warning sign 16px.png|frameless|warning]]）的原因是什么，它提示了哪些潜在问题？"
+  - "在使用 gromacs/2021.4 时，是否必须同时加载 GCC、FlexiBLAS、FFTW 以及 CUDA 等依赖？"
+  - "What software modules are included in the `StdEnv/2018.3` environment?"
+  - "Which software environment is flagged as deprecated in the text?"
+  - "What compiler and numerical library combination is referenced under “GCC & MKL”?"
+  - "Which GROMACS versions listed in the table provide GPU modules, and which CUDA toolkit versions are required for each?"
+  - "What compiler and library environments (e.g., GCC, Intel, FFTW, MKL) are associated with the CPU and GPU modules for the different GROMACS releases?"
+  - "What bug affects GROMACS versions 2020.0 through 2021.5 on Volta‑class or newer GPUs when using the `-update gpu` option, and how is it resolved in later releases?"
+  - "Which modules need to be loaded to run a GPU‑enabled GROMACS version, and what precision is available for GPU runs?"
+  - "What do the GROMACS binary suffixes (gmx, gmx_mpi, gmx_d, gmx_mpi_d) indicate about precision and MPI/OpenMP support?"
+  - "How should a SLURM job script be written to submit a serial GROMACS mdrun, and which directives are essential in the provided example?"
+  - "What specific bug is being described, and under which conditions does it arise?"
+  - "How was the bug evaluated during testing, and what conclusions were drawn about its rarity?"
+  - "Where can additional details and discussion about this bug be accessed?"
+  - "What does the command `gmx mdrun -nt 1 -deffnm em` accomplish in GROMACS?"
+  - "Why is it advisable to run large GROMACS simulations on whole nodes rather than partial node allocations?"
+  - "How should the parameters `--ntasks-per-node` and `--cpus-per-task` be set to correspond with the number of CPU cores available?"
+  - "What should you do if GROMACS reports a domain‑decomposition error given the system size and the requested number of domains?"
+  - "How can the values of `--ntasks-per-node` and `--cpus-per-task` be balanced to efficiently use nodes with a large number of CPU cores?"
+  - "What are the main sections and settings shown in the example SLURM scripts for the different clusters (e.g., Narval, Rorqual, Fir, Nibi, Trillium)?"
+  - "What does the “#SBATCH --time=0-01:00” directive specify for the job?"
+  - "Which modules are loaded before running GROMACS, and what role does each module play?"
+  - "How is the number of OpenMP threads determined and applied to the `srun … gmx_mpi mdrun` command?"
+  - "What SLURM directives should be used to request CPU resources (tasks, threads, memory) for a pure‑CPU GROMACS MPI + OpenMP run?"
+  - "Which constraints and known issues must be considered when configuring GROMACS to run with GPUs, especially regarding the –gpus‑per‑node, –cpus‑per‑task settings and the bug affecting Volta‑class GPUs in versions 2020.0–2021.5?"
+  - "How can users decide the optimal balance of MPI ranks, OpenMP threads, and GPU count per node for efficient GROMACS simulations on the available cluster nodes?"
+  - "What are the two recommended approaches to efficiently utilize a modern GPU for GROMACS simulations, and in which situations should each be used?"
+  - "How must the SLURM job script (e.g., `--ntasks-per-node`, `--cpus-per-task`) be set up to run multiple similar simulations with the `-multidir` option on a single GPU?"
+  - "Which files are needed to create a GROMACS .tpr input file, and what is the purpose of each file and the `gmx grompp` command?"
   - "What is the recommended range for the `--cpus-per-task` option according to GROMACS developers?"
-  - "Why should you avoid allocating a larger fraction of CPUs and memory than the fraction of GPUs requested on a node?"
-  - "Where can you explore benchmark results for GROMACS with CUDA support?"
-  - "What is the purpose of the system topology (\".top\") file in a GROMACS simulation?"
-  - "How are individual molecular topologies typically organized and incorporated into the main \".top\" file?"
-  - "Where can detailed information about the options in the run parameter (\".mdp\") file be found?"
-  - "Why is it important to use the same GROMACS version for both grompp and mdrun when handling .tpr files?"
-  - "How does the ‑maxh option enable graceful termination and checkpoint creation at the wall‑time limit?"
-  - "What commands and options are needed to restart a simulation from the most recent checkpoint file?"
-  - "What advantage does ACS provide by allowing a simulation to be restarted and divided into multiple short jobs?"
-  - "How does backfill scheduling impact jobs that request three hours or less?"
-  - "Which resource allocation types (e.g., def‑sponsor, rrg‑sponsor) can benefit from using this short‑job strategy?"
-  - "How does a SLURM job array automate checkpointing and ensure that only one job runs at a time, progressing to the next job after the previous one finishes?"
-  - "What are the main differences between the “Whole nodes (Narval)” and “GPU job” example scripts in terms of resource requests and execution commands?"
-  - "How does the script determine whether the simulation has finished or encountered an error, and what actions does it take on the remaining pending array jobs?"
+  - "Why should users avoid allocating a larger fraction of CPUs and memory than the fraction of GPUs requested on a node?"
+  - "Where can users find benchmark results for GROMACS CUDA performance?"
+  - "What are the common GROMACS file extensions (e.g., .gro, .pdb, .cpt) used for structures, trajectories, and checkpoints?"
+  - "How does the system topology (.top) file specify the force field and include individual molecule parameters via .itp files?"
+  - "Where can users find a detailed description of the options available in the run parameter (.mdp) file?"
+  - "Why must the same GROMACS version be used for both grompp and mdrun when handling .tpr files?"
+  - "How does the -maxh option in gmx mdrun assist with wall‑time limits and checkpoint creation?"
+  - "What commands and parameters are needed to restart a simulation from a checkpoint file?"
+  - "What advantage does ACS provide by allowing a simulation to be restarted and split into multiple short jobs?"
+  - "Why are jobs that request three hours or less eligible for backfill scheduling, and how does this affect their queue wait times?"
+  - "Which resource allocations (e.g., def‑sponsor, rrg‑sponsor) can benefit from using this simulation‑splitting capability?"
+  - "How does a SLURM job array automate checkpointing and ensure that only one job runs at a time, progressing to the next after completion?"
+  - "What are the main differences between the whole‑node and GPU job array scripts shown (e.g., resource requests, module loads, and execution commands)?"
+  - "How does the script determine whether the simulation has encountered an error or finished, and what commands does it use to cancel any remaining pending array jobs?"
   - "What action does the script take when it finds a \"Writing checkpoint, step $nsteps at\" entry in the simulation log?"
-  - "Which organization is responsible for creating the Molecular Dynamics Performance Guide referenced in the text?"
-  - "Where can users access the Molecular Dynamics Performance Guide for Alliance clusters?"
-  - "How does the size and shape of the simulated system affect the choice of optimal GROMACS mdrun parameters?"
-  - "What role do domain decomposition and dynamic load balancing play in GROMACS parallel scaling, and how can they influence performance?"
-  - "How does the Particle‑Mesh‑Ewald (PME) method impact MPI process allocation, and what strategies can be used to address load imbalance between PP and PME ranks?"
+  - "Which organization developed the Molecular Dynamics Performance Guide referenced in the text?"
+  - "For which computing environment or cluster type is the Molecular Dynamics Performance Guide designed?"
+  - "How does the size and shape of the simulated system affect the choice of optimal mdrun parameters in GROMACS?"
+  - "What is the purpose of domain decomposition and dynamic load balancing in GROMACS, and how do they influence parallel scaling performance?"
+  - "How does the Particle‑Mesh‑Ewald (PME) method impact MPI process distribution, and what techniques can be used to address load imbalance between PP and PME ranks?"
   - "What are the current limitations of GPU‑accelerated PME in GROMACS version 2018.1?"
-  - "How should OpenMP threads and the Slurm `--cpus-per-task` parameter be configured to optimize GROMACS performance on multi‑core CPUs?"
-  - "Which GROMACS tools and file formats are recommended for post‑processing and visualizing simulation results, and how can they be used with external programs like Grace or VMD?"
-  - "What does the “ode>” option allow users to control regarding PME ranks?"
-  - "How can a significant load imbalance between PP and PME ranks be reduced by adjusting the cutoff radius?"
-  - "From which version does mdrun automatically try to correct such load imbalances?"
-  - "What are the main features of XVG files and how can they be processed or imported into other programs?"
-  - "How does VMD support the visualization, animation, and analysis of large biomolecular systems, particularly GROMACS trajectories?"
-  - "What options does VMD provide for non‑graphical usage, such as command‑line mode or Python scripting?"
-  - "What file formats and analysis capabilities do the MDAnalysis and MDTraj Python packages provide for GROMACS trajectories?"
-  - "How does the gromacs‑plumed module enable meta‑dynamics simulations, and which GROMACS versions have native PLUMED support?"
-  - "Which module load commands are recommended for running GROMACS‑plumed on CPUs versus GPUs in the StdEnv/2023 and StdEnv/2020 environments?"
-  - "What software modules and version numbers are specified for the GROMACS‑Plumed 2022.3 environment?"
-  - "Which of the listed module configurations include CUDA support, and what versions are used?"
-  - "How do the module sets for GROMACS‑Plumed 2022.3 differ from those for the 2021.6 version in terms of compilers, MPI, and additional libraries?"
-  - "Which GROMACS and PLUMED version pairs are provided for CPU‑only and GPU‑enabled (CUDA) modules in the supported StdEnv/2020 environment?"
-  - "How do the compiler versions and linked libraries (e.g., GCC, Intel, MKL, FFTW) differ among the various software environments listed for the older StdEnv/2018 and StdEnv/2016 tables?"
-  - "What change regarding the Colvars library was introduced in GROMACS version 2024?"
-  - "Which documentation sources detail the use of the Colvars module with GROMACS and specify the required GROMACS versions?"
-  - "What GROMACS‑Colvars modules are available for CPU and GPU execution, and what compiler and library environments do they depend on?"
-  - "How does the GROMACS‑CP2K integration differ from the Colvars modules regarding supported GROMACS versions, hardware (CPU vs. GPU), and the provided executable types?"
-  - "What new capability does GROMACS v2024 provide by adding the Colvars library to its official releases?"
-  - "How does the inclusion of the Colvars library eliminate the need for a patched version of GROMACS?"
-  - "Which enhanced‑sampling techniques (e.g., steered MD, umbrella sampling) are mentioned as being supported by the Colvars library?"
-  - "Which modules are loaded in the StdEnv/2020 environment for running QM/MM simulations with GROMACS and CP2K?"
-  - "What additional libraries are mentioned alongside GCC in this software configuration?"
-  - "Where can users find the official documentation for performing hybrid QM/MM simulations using the GROMACS‑CP2K interface?"
-  - "What modifications are needed to adapt the BioExcel QM/MM tutorial for a different HPC system, especially concerning the `gmx_cp2k` command and Slurm job scripts?"
-  - "How can a trajectory from a newer GROMACS version be processed with GROMACS‑LS, and what changes might be required in the original `.mdp` files to create a compatible `.tpr` file?"
-  - "What are the key limitations of GROMACS‑LS (e.g., precision, parallelism, hardware support) compared to standard GROMACS, and how do they impact simulation performance?"
+  - "How should OpenMP threads and the Slurm `--cpus-per-task` option be configured to optimize performance for MPI processes in GROMACS?"
+  - "Which GROMACS tools and external programs are recommended for post‑processing and visualizing simulation results, and what file formats do they use?"
+  - "How can the number of PME ranks be selected manually according to the text?"
+  - "What causes a “Load Imbalance” between PP and PME ranks, and how can increasing the cutoff radius help resolve it?"
+  - "Since which version does mdrun automatically attempt to adjust the PP/PME workload distribution?"
+  - "What are the typical uses and advantages of XVG files in data processing and analysis?"
+  - "How does VMD facilitate the visualization and analysis of GROMACS trajectories, and what additional features does it provide?"
+  - "In what ways can VMD be operated via command line or Python scripting for automated workflows?"
+  - "What file formats and topology information can MDAnalysis and MDTraj read and write for GROMACS simulations?"
+  - "How does the versatile atom‑selection language in these packages enable custom analyses with Python libraries such as NumPy, SciPy, Pandas, Matplotlib, and Seaborn?"
+  - "Which GROMACS versions and module configurations provide PLUMED support, and how does native PLUMED integration differ in versions 2025 and newer?"
+  - "What are the differences in module versions between the configurations that include CUDA and those that do not?"
+  - "Which specific versions of GROMACS‑Plumed are listed, and how do they correspond to the GCC and OpenMPI versions in each configuration?"
+  - "How do the GCC, FlexiBLAS, and FFTW components integrate with the overall software environment described?"
+  - "Which software environments and modules are needed to run GROMACS‑Plumed on CPUs versus GPUs for the listed versions?"
+  - "What capabilities does the Colvars module add to molecular simulation programs?"
+  - "From which GROMACS version is the Colvars library included in the official release without requiring a patched version?"
+  - "Which GROMACS versions and modules are required to run collective‑variable simulations with the Colvars module, and how are CPU and GPU environments specified?"
+  - "Where can users find the documentation and reference materials needed to set up and use Colvars with GROMACS?"
+  - "What GROMACS‑CP2K modules are available for QM/MM simulations, and what limitations do they have regarding GPU support and precision options?"
+  - "What new functionality does GROMACS v2024 provide concerning the Colvars library?"
+  - "How does the integration of the Colvars library in GROMACS v2024 eliminate the requirement for a patched version?"
+  - "Where can users access the official release notes that describe the major highlights of GROMACS 2024?"
+  - "Which specific versions of GCC, OpenMPI, and the GROMACS‑CP2K package are included in the StdEnv/2020 environment?"
+  - "Besides GCC, which additional numerical libraries are highlighted as part of this environment?"
+  - "Where can users find the official documentation for performing QM/MM simulations using the GROMACS‑CP2K interface?"
+  - "What modifications are needed to adapt the BioExcel QM/MM tutorial (e.g., replacing `gmx_cp2k` and adjusting Slurm scripts) for use on a different HPC system?"
+  - "How can a trajectory produced with a newer GROMACS version be processed with GROMACS‑LS, and what changes to `.mdp` files or `.tpr` generation are required?"
+  - "What are the key performance limitations and compilation requirements of GROMACS‑LS (e.g., double‑precision only, single‑core, no MPI/GPU support) compared to standard GROMACS?"
 
 status:
   downloaded: true
@@ -253,120 +258,135 @@ status:
   qa_generated: false
 ---
 
-# General
+## General
 
-[GROMACS](http://www.gromacs.org/) is a versatile package to perform molecular dynamics for systems with hundreds to millions of particles. It is primarily designed for biochemical molecules like proteins, lipids, and nucleic acids that have a lot of complicated bonded interactions, but since GROMACS is extremely fast at calculating the nonbonded interactions (that usually dominate simulations) many groups are also using it for research on non-biological systems, e.g., polymers.
+[GROMACS](http://www.gromacs.org/) is a versatile package to perform molecular dynamics for systems with hundreds to millions of particles.
+It is primarily designed for biochemical molecules like proteins, lipids and nucleic acids that have a lot of complicated bonded interactions, 
+but since GROMACS is extremely fast at calculating the nonbonded interactions 
+(that usually dominate simulations) many groups are also using it for research on non-biological systems, e.g. polymers.
 
 ## Strengths
 
-*   GROMACS provides extremely high performance compared to all other programs.
-*   Since GROMACS 4.6, we have excellent CUDA-based GPU acceleration on GPUs that have Nvidia compute capability >= 2.0 (e.g., Fermi or later).
-*   GROMACS comes with a large selection of flexible tools for trajectory analysis.
-*   GROMACS can be run in parallel, using either the standard MPI communication protocol, or via our own "Thread MPI" library for single-node workstations.
-*   GROMACS is free software, available under the GNU Lesser General Public License (LGPL), version 2.1.
+* GROMACS provides extremely high performance compared to all other programs. 
+* Since GROMACS 4.6, we have excellent CUDA-based GPU acceleration on GPUs that have Nvidia compute capability >= 2.0 (e.g. Fermi or later).
+* GROMACS comes with a large selection of flexible tools for trajectory analysis.
+* GROMACS can be run in parallel, using either the standard MPI communication protocol, or via our own "Thread MPI" library for single-node workstations.
+* GROMACS is free software, available under the GNU Lesser General Public License (LGPL), version 2.1.
 
 ## Weak points
 
-*   To get very high simulation speed, GROMACS does not do much additional analysis and/or data collection on the fly. It may be a challenge to obtain somewhat non-standard information about the simulated system from a GROMACS simulation.
-*   Different versions may have significant differences in simulation methods and default parameters. Reproducing results of older versions with a newer version may not be straightforward.
-*   Additional tools and utilities that come with GROMACS are not always of the highest quality, may contain bugs and may implement poorly documented methods. Reconfirming the results of such tools with independent methods is always a good idea.
+* To get very high simulation speed, GROMACS does not do much additional analysis and / or data collection on the fly. It may be a challenge to obtain somewhat non-standard information about the simulated system from a GROMACS simulation.
+
+* Different versions may have significant differences in simulation methods and default parameters. Reproducing results of older versions with a newer version may not be straightforward.
+
+* Additional tools and utilities that come with GROMACS are not always of the highest quality, may contain bugs and may implement poorly documented methods. Reconfirming the results of such tools with independent methods is always a good idea.
 
 ## GPU support
 
-The top part of any log file will describe the configuration, and in particular whether your version has GPU support compiled in. GROMACS will automatically use any GPUs it finds.
+The top part of any log file will describe the configuration, 
+and in particular whether your version has GPU support compiled in. 
+GROMACS will automatically use any GPUs it finds. 
 
 GROMACS uses both CPUs and GPUs; it relies on a reasonable balance between CPU and GPU performance.
 
-The new neighbour structure required the introduction of a new variable called "cutoff-scheme" in the mdp file. The behaviour of older GROMACS versions (before 4.6) corresponds to `cutoff-scheme = group`, while in order to use GPU acceleration you must change it to `cutoff-scheme = verlet`, which has become the new default in version 5.0.
+The new neighbour structure required the introduction of a new variable called "cutoff-scheme" in the mdp file.
+The behaviour of older GROMACS versions (before 4.6) corresponds to `cutoff-scheme = group`, while in order to use
+GPU acceleration you must change it to `cutoff-scheme = verlet`, which has become the new default in version 5.0.
 
-# Quickstart guide
-
+= Quickstart guide =
 This section summarizes configuration details.
 
 ## Environment modules
 
 The following versions have been installed:
 
-=== "StdEnv/2023"
-    | GROMACS version | modules for running on CPUs                      | modules for running on GPUs (CUDA)                       | Notes                  |
-    | :-------------- | :--------------------------------------------- | :----------------------------------------------------- | :--------------------- |
-    | gromacs/2026.1  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2026.1` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2026.1` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2025.4  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2025.4` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2025.4` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2024.6  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2024.6` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2024.6` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2024.4  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2024.4` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2024.4` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2024.1  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2024.1` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2024.1` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2023.5  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2023.5` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2023.5` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2023.3  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2023.3` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2023.3` | GCC, FlexiBLAS & FFTW  |
+=== StdEnv/2026 ===
 
-=== "StdEnv/2020"
-    | GROMACS version | modules for running on CPUs                      | modules for running on GPUs (CUDA)                           | Notes                  |
-    | :-------------- | :--------------------------------------------- | :----------------------------------------------------------- | :--------------------- |
-    | gromacs/2023.2  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2023.2` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2023.2` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2023    | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2023`   | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2023`   | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2022.3  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2022.3` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2022.3` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2022.2  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2022.2` |                                                              | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2021.6  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2021.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2021.6` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2021.4  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2021.4` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2021.4` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2021.2  |                                                  | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2021.2` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2021.2  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2021.2` | `StdEnv/2020 gcc/9.3.0 cuda/11.0 openmpi/4.0.3 gromacs/2021.2` | GCC & MKL              |
-    | gromacs/2020.6  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2020.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2020.6` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2020.4  |                                                  | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2020.4` | GCC, FlexiBLAS & FFTW  |
-    | gromacs/2020.4  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2020.4` | `StdEnv/2020 gcc/9.3.0 cuda/11.0 openmpi/4.0.3 gromacs/2020.4` | GCC & MKL              |
+| GROMACS version | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- |
+| gromacs/2026.4 | `StdEnv/2026 gcc/15.3.0 openmpi/5.0.10 gromacs/2026.4` | `StdEnv/2026 gcc/15.3.0 openmpi/5.0.10 cuda/13.3 gromacs/2026.4` | with gmxapi for Python 3.15 |
 
-=== "StdEnv/2018.3"
-    !!! warning "Deprecated"
-        This [software environment](../programming/standard_software_environments.md) is no longer supported.
+=== StdEnv/2023 ===
 
-    | GROMACS version | modules for running on CPUs                         | modules for running on GPUs (CUDA)                           | Notes   |
-    | :-------------- | :-------------------------------------------------- | :----------------------------------------------------------- | :------ |
-    | gromacs/2020.2  | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs/2020.2` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs/2020.2` | GCC & MKL |
-    | gromacs/2019.6  | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs/2019.6` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs/2019.6` | GCC & MKL |
-    | gromacs/2019.3  | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs/2019.3` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs/2019.3` | GCC & MKL † |
-    | gromacs/2018.7  | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs/2018.7` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs/2018.7` | GCC & MKL |
+| GROMACS version | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- |
+| gromacs/2026.1 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.6  gromacs/2026.1` | GCC, FlexiBLAS & FFTW |
+| gromacs/2025.4 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2025.4` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.6  gromacs/2025.4` | GCC, FlexiBLAS & FFTW |
+| gromacs/2024.6 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2024.6` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.6  gromacs/2024.6` | GCC, FlexiBLAS & FFTW |
+| gromacs/2024.4 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2024.4` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs/2024.4` | GCC, FlexiBLAS & FFTW |
+| gromacs/2024.1 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2024.1` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs/2024.1` | GCC, FlexiBLAS & FFTW |
+| gromacs/2023.5 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2023.5` | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs/2023.5` | GCC, FlexiBLAS & FFTW |
+| gromacs/2023.3 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2023.3` | `StdEnv/2023 gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs/2023.3` | GCC, FlexiBLAS & FFTW |
 
-=== "StdEnv/2016.4"
-    !!! warning "Deprecated"
-        This [software environment](../programming/standard_software_environments.md) is no longer supported.
+=== StdEnv/2020 ===
 
-    | GROMACS version | modules for running on CPUs                          | modules for running on GPUs (CUDA)                          | Notes               |
-    | :-------------- | :------------------------------------------------- | :-------------------------------------------------------- | :------------------ |
-    | gromacs/2018.3  | `StdEnv/2016.4 gcc/6.4.0 openmpi/2.1.1 gromacs/2018.3` | `StdEnv/2016.4 gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1 gromacs/2018.3` | GCC & FFTW          |
-    | gromacs/2018.2  | `StdEnv/2016.4 gcc/6.4.0 openmpi/2.1.1 gromacs/2018.2` | `StdEnv/2016.4 gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1 gromacs/2018.2` | GCC & FFTW          |
-    | gromacs/2018.1  | `StdEnv/2016.4 gcc/6.4.0 openmpi/2.1.1 gromacs/2018.1` | `StdEnv/2016.4 gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1 gromacs/2018.1` | GCC & FFTW          |
-    | gromacs/2018    | `StdEnv/2016.4 gromacs/2018`                       | `StdEnv/2016.4 cuda/9.0.176 gromacs/2018`                 | Intel & MKL         |
-    | gromacs/2016.5  | `StdEnv/2016.4 gcc/6.4.0 openmpi/2.1.1 gromacs/2016.5` | `StdEnv/2016.4 gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1 gromacs/2016.5` | GCC & FFTW          |
-    | gromacs/2016.3  | `StdEnv/2016.4 gromacs/2016.3`                     | `StdEnv/2016.4 cuda/8.0.44 gromacs/2016.3`                | Intel & MKL         |
-    | gromacs/5.1.5   | `StdEnv/2016.4 gromacs/5.1.5`                      | `StdEnv/2016.4 cuda/8.0.44 gromacs/5.1.5`                 | Intel & MKL         |
-    | gromacs/5.1.4   | `StdEnv/2016.4 gromacs/5.1.4`                      | `StdEnv/2016.4 cuda/8.0.44 gromacs/5.1.4`                 | Intel & MKL         |
-    | gromacs/5.0.7   | `StdEnv/2016.4 gromacs/5.0.7`                      | `StdEnv/2016.4 cuda/8.0.44 gromacs/5.0.7`                 | Intel & MKL         |
-    | gromacs/4.6.7   | `StdEnv/2016.4 gromacs/4.6.7`                      | `StdEnv/2016.4 cuda/8.0.44 gromacs/4.6.7`                 | Intel & MKL         |
-    | gromacs/4.6.7   | `StdEnv/2016.4 gcc/5.4.0 openmpi/2.1.1 gromacs/4.6.7` | `StdEnv/2016.4 gcc/5.4.0 cuda/8.0 openmpi/2.1.1 gromacs/4.6.7` | GCC & MKL & ThreadMPI |
+| GROMACS version | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- |
+| gromacs/2023.2 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2023.2` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2023.2` | GCC, FlexiBLAS & FFTW |
+| gromacs/2023 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2023` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2023` | GCC, FlexiBLAS & FFTW |
+| gromacs/2022.3 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2022.3` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2022.3` | GCC, FlexiBLAS & FFTW |
+| gromacs/2022.2 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2022.2` | | GCC, FlexiBLAS & FFTW |
+| gromacs/2021.6 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2021.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2021.6` | GCC, FlexiBLAS & FFTW |
+| gromacs/2021.4 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2021.4` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2021.4` (warning) | GCC, FlexiBLAS & FFTW |
+| gromacs/2021.2 | | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2021.2` (warning) | GCC, FlexiBLAS & FFTW |
+| gromacs/2021.2 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2021.2` | `StdEnv/2020  gcc/9.3.0  cuda/11.0  openmpi/4.0.3  gromacs/2021.2` (warning) | GCC & MKL |
+| gromacs/2020.6 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2020.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2020.6` (warning) | GCC, FlexiBLAS & FFTW |
+| gromacs/2020.4 | | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2020.4` (warning) | GCC, FlexiBLAS & FFTW |
+| gromacs/2020.4 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2020.4` | `StdEnv/2020  gcc/9.3.0  cuda/11.0  openmpi/4.0.3  gromacs/2020.4` (warning) | GCC & MKL |
+
+=== StdEnv/2018.3 ===
+
+!!! warning "Deprecated"
+    This [software environment](../programming/standard_software_environments.md) is no longer supported.
+
+| GROMACS version | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- |
+| gromacs/2020.2 | `StdEnv/2018.3  gcc/7.3.0 openmpi/3.1.2 gromacs/2020.2` | `StdEnv/2018.3  gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2  gromacs/2020.2` (warning) | GCC & MKL |
+| gromacs/2019.6 | `StdEnv/2018.3  gcc/7.3.0 openmpi/3.1.2 gromacs/2019.6` | `StdEnv/2018.3  gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2  gromacs/2019.6` | GCC & MKL |
+| gromacs/2019.3 | `StdEnv/2018.3  gcc/7.3.0 openmpi/3.1.2 gromacs/2019.3` | `StdEnv/2018.3  gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2  gromacs/2019.3` | GCC & MKL &nbsp;&#8225; |
+| gromacs/2018.7 | `StdEnv/2018.3  gcc/7.3.0 openmpi/3.1.2 gromacs/2018.7` | `StdEnv/2018.3  gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2  gromacs/2018.7` | GCC & MKL |
+
+=== StdEnv/2016.4 ===
+
+!!! warning "Deprecated"
+    This [software environment](../programming/standard_software_environments.md) is no longer supported.
+
+| GROMACS version | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- |
+| gromacs/2018.3 | `StdEnv/2016.4  gcc/6.4.0 openmpi/2.1.1 gromacs/2018.3` | `StdEnv/2016.4  gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1  gromacs/2018.3` | GCC & FFTW |
+| gromacs/2018.2 | `StdEnv/2016.4  gcc/6.4.0 openmpi/2.1.1 gromacs/2018.2` | `StdEnv/2016.4  gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1  gromacs/2018.2` | GCC & FFTW |
+| gromacs/2018.1 | `StdEnv/2016.4  gcc/6.4.0 openmpi/2.1.1 gromacs/2018.1` | `StdEnv/2016.4  gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1  gromacs/2018.1` | GCC & FFTW |
+| gromacs/2018 | `StdEnv/2016.4  gromacs/2018` | `StdEnv/2016.4  cuda/9.0.176 gromacs/2018` | Intel & MKL |
+| gromacs/2016.5 | `StdEnv/2016.4  gcc/6.4.0  openmpi/2.1.1 gromacs/2016.5` | `StdEnv/2016.4  gcc/6.4.0  cuda/9.0.176  openmpi/2.1.1 gromacs/2016.5` | GCC & FFTW |
+| gromacs/2016.3 | `StdEnv/2016.4  gromacs/2016.3` | `StdEnv/2016.4  cuda/8.0.44 gromacs/2016.3` | Intel & MKL |
+| gromacs/5.1.5 | `StdEnv/2016.4  gromacs/5.1.5` | `StdEnv/2016.4  cuda/8.0.44 gromacs/5.1.5` | Intel & MKL |
+| gromacs/5.1.4 | `StdEnv/2016.4  gromacs/5.1.4` | `StdEnv/2016.4  cuda/8.0.44 gromacs/5.1.4` | Intel & MKL |
+| gromacs/5.0.7 | `StdEnv/2016.4  gromacs/5.0.7` | `StdEnv/2016.4  cuda/8.0.44 gromacs/5.0.7` | Intel & MKL |
+| gromacs/4.6.7 | `StdEnv/2016.4  gromacs/4.6.7` | `StdEnv/2016.4  cuda/8.0.44 gromacs/4.6.7` | Intel & MKL |
+| gromacs/4.6.7 | `StdEnv/2016.4  gcc/5.4.0  openmpi/2.1.1 gromacs/4.6.7` | `StdEnv/2016.4  gcc/5.4.0  cuda/8.0  openmpi/2.1.1  gromacs/4.6.7` | GCC & MKL & ThreadMPI |
 
 **Notes:**
+* GROMACS versions 2020.0 up to and including 2021.5 contain a bug when used on GPUs of Volta or newer generations (i.e. V100, T4, A100, and H100) with `mdrun` option `-update gpu` that could have perturbed the virial calculation and, in turn, led to incorrect pressure coupling. The GROMACS developers state in the 2021.6 Release Notes: *"The GPU update is not enabled by default, so the error can only appear in simulations where it [the `-update gpu` option] was manually selected, and even in this case the error might be rare since we have not observed it in practice in the testing we have performed."* Further discussion of this bug can be found in the GitLab issue #4393 of the GROMACS project.
+* Version 2020.4 and newer have been compiled for the new [Standard software environment](../programming/standard_software_environments.md) `StdEnv/2020`.
+* Version 2018.7 and newer have been compiled with GCC compilers and the MKL-library, as they run a bit faster.
+* Older versions have been compiled with either GCC compilers and FFTW or Intel compilers, using Intel MKL and Open MPI 2.1.1 libraries from the default environment as indicated in the table above.
+* CPU (non-GPU) versions are available in both single- and double precision, with the exception of 2019.3 (**&#8225;**), where double precision is not available for AVX512.
 
-*   !!! warning
-    GROMACS versions 2020.0 up to and including 2021.5 contain a bug when used on GPUs of Volta or newer generations (i.e., V100, T4, A100, and H100) with `mdrun` option `-update gpu` that could have perturbed the virial calculation and, in turn, led to incorrect pressure coupling. The GROMACS developers state in the 2021.6 Release Notes:[^1]
-    > ''The GPU update is not enabled by default, so the error can only appear in simulations where it [the `-update gpu` option] was manually selected, and even in this case the error might be rare since we have not observed it in practice in the testing we have performed.''
-    Further discussion of this bug can be found in [GitLab issue #4393][^2] of the GROMACS project.
-*   Version 2020.4 and newer have been compiled for the new [Standard software environment](../programming/standard_software_environments.md) `StdEnv/2020`.
-*   Version 2018.7 and newer have been compiled with GCC compilers and the MKL-library, as they run a bit faster.
-*   Older versions have been compiled with either GCC compilers and FFTW or Intel compilers, using Intel MKL and Open MPI 2.1.1 libraries from the default environment as indicated in the table above.
-*   CPU (non-GPU) versions are available in both single- and double precision, with the exception of 2019.3 (**†**), where double precision is not available for AVX512.
-
-These modules can be loaded by using a `module load` command with the modules as stated in the second column in the above table. For example:
+These modules can be loaded by using a `module load` command with the modules as stated in the second column in the above table.
+For example:
 
 ```bash
-module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2026.1
-# or
-module load StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs/2023.2
+$ module load  StdEnv/2023  gcc/12.3   openmpi/4.1.5  gromacs/2026.1
+or 
+$ module load  StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs/2023.2
 ```
 
-These versions are also available with GPU support, albeit only with single precision. In order to load the GPU enabled version, the `cuda` module needs to be loaded first. The modules needed are listed in the third column of the above table, e.g.:
+These versions are also available with GPU support, albeit only with single precision. In order to load the GPU enabled version, the `cuda` module needs to be loaded first. The modules needed are listed in the third column of above table, e.g.:
 
 ```bash
-module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2026.1
-# or
-module load StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs/2023.2
+$ module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.6  gromacs/2026.1
+or
+$ module load  StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs/2023.2
 ```
 
 For more information on environment modules, please refer to the [Using modules](../programming/modules.md) page.
@@ -375,20 +395,22 @@ For more information on environment modules, please refer to the [Using modules]
 
 ### GROMACS 5.x, 2016.x and newer
 
-GROMACS 5 and newer releases consist of only four binaries that contain the full functionality. All GROMACS tools from previous versions have been implemented as sub-commands of the gmx binaries. Please refer to [GROMACS 5.0 Tool Changes](http://www.gromacs.org/Documentation/How-tos/Tool_Changes_for_5.0) and the [GROMACS documentation manuals](http://manual.gromacs.org/documentation/) for your version.
+GROMACS 5 and newer releases consist of only four binaries that contain the full functionality. 
+All GROMACS tools from previous versions have been implemented as sub-commands of the gmx binaries.
+Please refer to [GROMACS 5.0 Tool Changes](http://www.gromacs.org/Documentation/How-tos/Tool_Changes_for_5.0) and the [GROMACS documentation manuals](http://manual.gromacs.org/documentation/) for your version.
 
-*   **`gmx`** - mixed ("single") precision GROMACS with OpenMP (threading) but without MPI.
-*   **`gmx_mpi`** - mixed ("single") precision GROMACS with OpenMP and MPI.
-*   **`gmx_d`** - double precision GROMACS with OpenMP but without MPI.
-*   **`gmx_mpi_d`** - double precision GROMACS with OpenMP and MPI.
+* `gmx` - mixed ("single") precision GROMACS with OpenMP (threading) but without MPI.
+* `gmx_mpi` - mixed ("single") precision GROMACS with OpenMP and MPI.
+* `gmx_d` - double precision GROMACS with OpenMP but without MPI.
+* `gmx_mpi_d` - double precision GROMACS with OpenMP and MPI.
 
 ### GROMACS 4.6.7
 
-*   The double precision binaries have the suffix `_d`.
-*   The parallel single and double precision `mdrun` binaries are:
+* The double precision binaries have the suffix `_d`.
+* The parallel single and double precision `mdrun` binaries are:
 
-*   **`mdrun_mpi`**
-*   **`mdrun_mpi_d`**
+* `mdrun_mpi`
+* `mdrun_mpi_d`
 
 ## Submission scripts
 
@@ -396,7 +418,7 @@ Please refer to the page [Running jobs](../running-jobs/running_jobs.md) for hel
 
 ### Serial jobs
 
-Here's a simple job script for serial `mdrun`:
+Here's a simple job script for serial mdrun:
 
 ```bash title="serial_gromacs_job.sh"
 #!/bin/bash
@@ -414,86 +436,96 @@ This will run the simulation of the molecular system in the file `em.tpr`.
 
 Commonly, the systems simulated with GROMACS are so large that you should use a number of whole nodes for the simulation.
 
-Generally, the product of `--ntasks-per-node` and `--cpus-per-task` should match the number of CPU cores of the cluster’s compute nodes. See section [Performance and benchmarking](#performance-and-benchmarking) below.
+Generally, the product of `--ntasks-per-node` and `--cpus-per-task` should match the number of CPU cores of the
+cluster’s compute nodes. See section [Performance and benchmarking](#performance-and-benchmarking) below.
 
-On clusters with a large number of CPU cores (e.g., 192) per compute node, domain decomposition can become a limiting factor when choosing `--ntasks-per-node`. The larger a system is, the more it can be divided into smaller regions, allowing larger `--ntasks-per-node` values. If GROMACS reports an error about domain decomposition being impossible given the system size and requested number of domains, halve `--ntasks-per-node` and double `--cpus-per-task`.
+On clusters with a large number of CPU cores (e.g. 192) per compute node, domain decomposition can become a limiting factor when choosing `--ntasks-per-node`. The larger a system is, the more it can be divided into smaller regions, allowing larger `--ntasks-per-node` values. If GROMACS reports an error about domain decomposition being impossible given the system size and requested number of domains, halve `--ntasks-per-node` and double `--cpus-per-task`.
 
-=== "Narval"
-    ```bash title="gromacs_whole_node_narval.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=32     # request 32 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 32 x 2 = 64 CPUs/node
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=0-01:00           # time limit (D-HH:MM)
-    module purge  
-    module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
-    ```
-=== "Rorqual"
-    ```bash title="gromacs_whole_node_rorqual.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=0-01:00           # time limit (D-HH:MM)
-    module purge  
-    module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
-    ```
-=== "Fir"
-    ```bash title="gromacs_whole_node_fir.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=0-01:00           # time limit (D-HH:MM)
-    module purge  
-    module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
-    ```
-=== "Nibi"
-    ```bash title="gromacs_whole_node_nibi.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=0-01:00           # time limit (D-HH:MM)
-    module purge  
-    module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
-    ```
-=== "Trillium"
-    ```bash title="gromacs_whole_node_trillium.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=0-01:00           # time limit (D-HH:MM)
-    module purge  
-    module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
-    ```
+=== Narval ===
+
+```bash title="gromacs_whole_node_narval.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=32     # request 32 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 32 x 2 = 64 CPUs/node
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=0-01:00           # time limit (D-HH:MM)
+module purge  
+module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+ 
+srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
+```
+
+=== Rorqual ===
+
+```bash title="gromacs_whole_node_rorqual.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=0-01:00           # time limit (D-HH:MM)
+module purge  
+module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
+```
+
+=== Fir ===
+
+```bash title="gromacs_whole_node_fir.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=0-01:00           # time limit (D-HH:MM)
+module purge  
+module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
+```
+
+=== Nibi ===
+
+```bash title="gromacs_whole_node_nibi.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=0-01:00           # time limit (D-HH:MM)
+module purge  
+module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
+```
+
+=== Trillium ===
+
+```bash title="gromacs_whole_node_trillium.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=96     # request 96 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task => total: 96 x 2 = 192 CPUs/node
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=0-01:00           # time limit (D-HH:MM)
+module purge  
+module load  StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2026.1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+srun --cpus-per-task=$OMP_NUM_THREADS gmx_mpi mdrun -deffnm md
+```
 
 ### GPU job
 
 Please read [Using GPUs with Slurm](../running-jobs/using_gpus_with_slurm.md) for general information on using GPUs on our systems.
 
-This is a job script for `mdrun` using 4 OpenMP threads and one GPU:
+This is a job script for mdrun using 4 OpenMP threads and one GPU:
 
 ```bash title="gpu_gromacs_job.sh"
 #!/bin/bash
@@ -512,17 +544,15 @@ gmx mdrun -ntomp ${SLURM_CPUS_PER_TASK:-1} -deffnm md
 
 Note that using more than a single GPU usually leads to poor efficiency. Carefully test and compare multi-GPU and single-GPU performance before deciding to use more than one GPU for your simulations.
 
-*   !!! warning
-    GROMACS versions 2020.0 up to and including 2021.5 contain a bug when used on GPUs of Volta or newer generations (i.e., V100, T4, and A100) with `mdrun` option `-update gpu` that could have perturbed the virial calculation and, in turn, led to incorrect pressure coupling. The GROMACS developers state in the 2021.6 Release Notes:[^1]
-    > ''The GPU update is not enabled by default, so the error can only appear in simulations where it was manually selected, and even in this case the error might be rare since we have not observed it in practice in the testing we have performed.''
-    Further discussion of this bug can be found in [GitLab issue #4393][^2] of the GROMACS project.
-*   Our clusters have differently configured GPU nodes.
-    On the page [Using GPUs with Slurm#available-gpus](../running-jobs/using_gpus_with_slurm.md#available-gpus) you can find more information about the different node configurations (GPU models and number of GPUs and CPUs per node).
-*   GROMACS imposes a number of constraints for choosing the number of GPUs, tasks (MPI ranks) and OpenMP threads.
-    For GROMACS 2018.2 the constraints are:
-    *   The number of `--tasks-per-node` always needs to be the same as, or a multiple of the number of GPUs (`--gpus-per-node`).
-    *   GROMACS will not run GPU runs with only 1 OpenMP thread unless forced by setting the `-ntomp` option. According to GROMACS developers, the optimum number of `--cpus-per-task` is between 2 and 6.
-*   Avoid using a larger fraction of CPUs and memory than the fraction of GPUs you have requested in a node.
+* GROMACS versions 2020.0 up to and including 2021.5 contain a bug when used on GPUs of Volta or newer generations (i.e. V100, T4 and A100) with `mdrun` option `-update gpu` that could have perturbed the virial calculation and, in turn, led to incorrect pressure coupling. The GROMACS developers state in the 2021.6 Release Notes: *"The GPU update is not enabled by default, so the error can only appear in simulations where it was manually selected, and even in this case the error might be rare since we have not observed it in practice in the testing we have performed."* Further discussion of this bug can be found in the GitLab issue #4393 of the GROMACS project.
+* Our clusters have differently configured GPU nodes.
+  On the page [Using GPUs with Slurm](../running-jobs/using_gpus_with_slurm.md#available-gpus) you can find more information about the different node configurations (GPU models and number of GPUs and CPUs per node).
+* GROMACS imposes a number of constraints for choosing the number of GPUs, tasks (MPI ranks) and OpenMP threads.
+  For GROMACS 2018.2 the constraints are:
+    * The number of `--tasks-per-node` always needs to be the same as, or a multiple of the number of GPUs (`--gpus-per-node`).
+    * GROMACS will not run GPU runs with only 1 OpenMP thread unless forced by setting the `-ntomp` option.
+      According to GROMACS developers, the optimum number of `--cpus-per-task` is between 2 and 6.
+* Avoid using a larger fraction of CPUs and memory than the fraction of GPUs you have requested in a node.
 
 You can explore some benchmark results on our [MDBench portal](https://mdbench.ace-net.ca/mdbench/bform/?software_contains=GROMACS.cuda&software_id=&module_contains=&module_version=&site_contains=&gpu_model=&cpu_model=&arch=&dataset=6n4o).
 
@@ -532,62 +562,78 @@ GROMACS and other MD simulation programs are unable to fully use recent GPU mode
 
 There are two recommended solutions to this problem. The first one is to run multiple simulations on a single GPU using `mdrun -multidir` as described below. This is the preferred solution if you run multiple similar simulations, for instance:
 
-*   Repeating the same simulation to acquire more conformational space sampling
-*   Simulating multiple protein variants, multiple small ligands in complex with the same protein, multiple temperatures or ionic concentrations, etc.
-*   Ensemble-based simulations such as replica exchange
+* Repeating the same simulation to acquire more conformational space sampling
+* Simulating multiple protein variants, multiple small ligands in complex with the same protein, multiple temperatures or ionic concentrations, etc.
+* Ensemble-based simulations such as replica exchange
 
 Similar simulations are needed to ensure proper load balancing. If the simulations are dissimilar, some will progress faster and finish earlier than others, leading to idle resources.
 
 The following job script runs three similar simulations in separate directories (`sim1`, `sim2`, `sim3`) using a single GPU. If you change the number of simulations, make sure to adjust `--ntasks-per-node` and `--cpus-per-task`: there should be one task per simulation, while the total number of CPU cores should remain constant.
 
-=== "Narval"
-    ```bash title="gpu_gromacs_job_multidir.sh"
-    #!/bin/bash
-    #SBATCH --gpus-per-node=1        # request 1 GPU per node
-    #SBATCH --ntasks-per-node=3      # number of MPI processes and simulations
-    #SBATCH --cpus-per-task=4        # number of OpenMP threads per MPI process
-    #SBATCH --mem-per-cpu=2000M      # memory limit per CPU core (megabytes)
-    #SBATCH --time=0:30:00           # time limit (D-HH:MM:ss)
-    
-    module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2026.1
-    
-    export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-    
-    srun gmx_mpi mdrun -ntomp ${SLURM_CPUS_PER_TASK:-1} -deffnm md \
-        -multidir sim1 sim2 sim3
-    ```
+=== Narval ===
 
-The second solution is to use a [MIG](../programming/multi-instance_gpu.md) instance (a fraction of a GPU) rather than a full GPU. This is the preferred solution if you have a single simulation or if your simulations are dissimilar, for instance:
+```bash title="gpu_gromacs_job_multidir.sh"
+#!/bin/bash
+#SBATCH --gpus-per-node=1        # request 1 GPU per node
+#SBATCH --ntasks-per-node=3      # number of MPI processes and simulations
+#SBATCH --cpus-per-task=4        # number of OpenMP threads per MPI process
+#SBATCH --mem-per-cpu=2000M      # memory limit per CPU core (megabytes)
+#SBATCH --time=0:30:00           # time limit (D-HH:MM:ss)
 
-*   Systems with different sizes (more than a 10% difference in the numbers of atoms)
-*   Systems with different shapes or compositions, such as a membrane-bound versus a soluble protein
+module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.6 gromacs/2026.1
 
-!!! warning
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+
+srun gmx_mpi mdrun -ntomp ${SLURM_CPUS_PER_TASK:-1} -deffnm md \
+    -multidir sim1 sim2 sim3
+```
+
+The second solution is to use a [Multi-Instance GPU](../programming/multi-instance_gpu.md) instance (a fraction of a GPU) rather than a full GPU. This is the preferred solution if you have a single simulation or if your simulations are dissimilar, for instance:
+
+* Systems with different sizes (more than a 10 % difference in the numbers of atoms)
+* Systems with different shapes or compositions, such as a membrane-bound versus a soluble protein
+
+!!! warning ""
     Note that [Hyper-Q / MPS](hyper-q___mps.md) should never be used with GROMACS. The built-in `-multidir` option achieves the same functionality more efficiently.
 
-# Usage
+= Usage =
 
-!!! note danger "Work in progress"
-    More content for this section will be added at a later time.
+<div style="color: red; border: 1px dashed #2f6fab">
+
+More content for this section will be added at a later time.
+
+</div>
 
 ## System preparation
 
-In order to run a simulation, one needs to create a *tpr* file (portable binary run input file). This file contains the starting structure of the simulation, the molecular topology, and all the simulation parameters.
+In order to run a simulation, one needs to create a *tpr* file (portable binary run input file). This file contains the starting structure of the simulation, the molecular topology and all the simulation parameters.
 
 *Tpr* files are created with the `gmx grompp` command (or simply `grompp` for versions older than 5.0). Therefore one needs the following files:
-*   The coordinate file with the starting structure. GROMACS can read the starting structure from various file formats, such as `.gro`, `.pdb` or `.cpt` (checkpoint).
-*   The system topology (`.top`) file. It defines which force field is used and how the force field parameters are applied to the simulated system. Often the topologies for individual parts of the simulated system (e.g., molecules) are placed in separate `.itp` files and included in the `.top` file using a `#include` directive.
-*   The run parameter (`.mdp`) file. See the GROMACS user guide for a detailed description of the options.
+* The coordinate file with the starting structure. GROMACS can read the starting structure from various file formats, such as `.gro`, `.pdb` or `.cpt` (checkpoint).
+* The system topology (`.top`) file. It defines which force field is used and how the force field parameters are applied to the simulated system. Often the topologies for individual parts of the simulated system (e.g. molecules) are placed in separate `.itp` files and included in the `.top` file using a `#include` directive.
+* The run parameter (`.mdp`) file. See the GROMACS user guide for a detailed description of the options.
 
-*Tpr* files are portable, that is they can be `grompp`'ed on one machine, copied over to a different machine, and used as an input file for `mdrun`. One should always use the same version for both `grompp` and `mdrun`. Although `mdrun` is able to use *tpr* files that have been created with an older version of `grompp`, this can lead to unexpected simulation results.
+*Tpr* files are portable, that is they can be *grompp*'ed on one machine, copied over to a different machine and used as an input file for *mdrun*. One should always use the same version for both *grompp* and *mdrun*. Although *mdrun* is able to use *tpr* files that have been created with an older version of *grompp*, this can lead to unexpected simulation results.
 
 ## Running simulations
 
-MD Simulations often take much longer than the maximum walltime for a job to complete and therefore need to be restarted. To minimize the time a job needs to wait before it starts, you should maximize [the number of nodes you have access to](../running-jobs/job_scheduling_policies.md#percentage-of-the-nodes-you-have-access-to) by choosing a shorter running time for your job. Requesting a walltime of 24 hours or 72 hours (three days) is often a good trade-off between waiting time and running time.
+MD Simulations often take much longer than the maximum walltime for a job
+to complete and therefore need to be restarted.  
+To minimize the time a job needs to wait before it starts, you should maximize 
+[the number of nodes you have access to](../running-jobs/job_scheduling_policies.md#percentage-of-the-nodes-you-have-access-to)
+by choosing a shorter running time for your job.  Requesting a walltime of 
+24 hours or 72 hours (three days) is often a good trade-off between waiting time 
+and running time.
 
-You should use the `mdrun` parameter `-maxh` to tell the program the requested walltime so that it gracefully finishes the current timestep when reaching 99% of this walltime. This causes `mdrun` to create a new checkpoint file at this final timestep and gives it the chance to properly close all output files (trajectories, energy- and log-files, etc.).
+You should use the `mdrun` parameter `-maxh` to tell
+the program the requested walltime so that it gracefully finishes the 
+current timestep when reaching 99% of this walltime.  
+This causes `mdrun` to create a new checkpoint file at this 
+final timestep and gives it the chance to properly close all output files
+(trajectories, energy- and log-files, etc.).
 
-For example, use `#SBATCH --time=24:00` along with `gmx mdrun -maxh 24 ...` or `#SBATCH --time=3-00:00` along with `gmx mdrun -maxh 72 ...`.
+For example use `#SBATCH --time=24:00` along with `gmx mdrun -maxh 24 ...` 
+or  `#SBATCH --time=3-00:00` along with `gmx mdrun -maxh 72 ...`.
 
 ```bash title="gromacs_job.sh"
 #!/bin/bash
@@ -604,11 +650,21 @@ srun  gmx_mpi  mdrun  -deffnm md  -maxh 24
 
 ### Restarting simulations
 
-You can restart a simulation by using the same `mdrun` command as the original simulation and adding the `-cpi state.cpt` parameter where `state.cpt` is the filename of the most recent checkpoint file. `Mdrun` will by default (since version 4.5) try to append to the existing files (trajectories, energy- and log-files, etc.). GROMACS will check the consistency of the output files and - if needed - discard timesteps that are newer than that of the checkpoint file.
+You can restart a simulation by using the same `mdrun` 
+command as the original simulation and adding the `-cpi state.cpt`
+parameter where `state.cpt` is the filename of the most recent
+checkpoint file.  Mdrun will by default (since version 4.5) try to append
+to the existing files (trajectories, energy- and log-files, etc.).
+GROMACS will check the consistency of the output files and - if needed - 
+discard timesteps that are newer than that of the checkpoint file.
 
-Using the `-maxh` parameter ensures that the checkpoint and output files are written in a consistent state when the simulation reaches the time limit.
+Using the `-maxh` parameter ensures that the checkpoint and output
+files are written in a consistent state when the simulation reaches the time 
+limit.
 
-The GROMACS manual contains more detailed information [^3][^4].
+The GROMACS manual contains more detailed information
+[GROMACS User Guide: Managing long simulations.](http://manual.gromacs.org/documentation/current/user-guide/managing-simulations.html)
+[GROMACS Manual page: gmx mdrun](http://manual.gromacs.org/documentation/current/onlinehelp/gmx-mdrun.html#gmx-mdrun).
 
 ```bash title="gromacs_job_restart.sh"
 #!/bin/bash
@@ -625,131 +681,189 @@ srun  gmx_mpi  mdrun  -deffnm md  -maxh 24.0  -cpi md.cpt
 
 ### Checkpointing simulations
 
-You can use GROMACS’ ability to restart a simulation to split a long simulation over multiple short jobs. Shorter jobs wait less in the queue. In particular, those that request 3 hours or less are eligible for backfill scheduling. (See our [job scheduling policies](../running-jobs/job_scheduling_policies.md).) This is especially useful if your research group has only a default resource allocation (e.g., `def-sponsor`) on the cluster, but will benefit even those with competitive resource allocations (e.g., `rrg-sponsor`).
+You can use GROMACS’ ability to restart a simulation to split a long simulation over multiple short jobs. Shorter jobs wait less in the queue. In particular, those that request 3 hours or less are eligible for backfill scheduling. (See our [job scheduling policies](../running-jobs/job_scheduling_policies.md).) This is especially useful if your research group has only a default resource allocation (e.g. `def-sponsor`) on the cluster, but will benefit even those with competitive resource allocations (e.g. `rrg-sponsor`).
 
 By using a [job array](../running-jobs/job_arrays.md), you can automate checkpointing. With an array job script such as the following, a single `sbatch` call submits multiple short jobs, but only the first one is eligible to start. As soon as this first job has completed, the next one becomes eligible to start and resume your simulation. This process repeats until all jobs are complete or the simulation is finished, at which point any remaining pending jobs are automatically cancelled.
 
-=== "Whole nodes (Narval)"
-    ```bash title="gromacs_job_checkpoint.sh"
-    #!/bin/bash
-    #SBATCH --nodes=1                # number of nodes
-    #SBATCH --ntasks-per-node=32     # request 32 MPI tasks per node
-    #SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task
-    #SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
-    #SBATCH --time=03:00:00          # time limit (D-HH:MM:ss)
-    #SBATCH --array=1-20%1           # job range, running only 1 at a time
-    
-    module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2024.4
-    
-    # Adjust simulation name (default filename for -deffnm option)
-    sim_name=md
-    
-    nt=${SLURM_CPUS_PER_TASK:-1}
-    export OMP_NUM_THREADS=$nt
-    
-    nhours=$(squeue -h -j $SLURM_JOB_ID -O TimeLimit | cut -d: -f1)
-    
-    srun gmx_mpi mdrun -ntomp $nt -deffnm $sim_name -cpi "$sim_name.cpt" -maxh $nhours
-    
-    exit_code=$?
-    if (( exit_code != 0 )); then
-    	echo "Simulation exited with an error, cancelling pending jobs"
-    	scancel -t pending $SLURM_ARRAY_JOB_ID
-    	exit $exit_code
-    fi
-    
-    nsteps_expr='^[[:space:]]*nsteps[[:space:]]*=[[:space:]]*[[:digit:]]*$'
-    nsteps=$(grep "$nsteps_expr" "$sim_name.log" | awk '{ print $3 }')
-    if grep "^Writing checkpoint, step $nsteps at " "$sim_name.log"; then
-    	echo "Simulation finished, cancelling pending jobs"
-    	scancel -t pending $SLURM_ARRAY_JOB_ID
-    fi
-    ```
-=== "GPU job"
-    ```bash title="gromacs_job_checkpoint.sh"
-    #!/bin/bash
-    #SBATCH --gpus-per-node=1        # request 1 GPU per node
-    #SBATCH --cpus-per-task=4        # number of OpenMP threads per MPI process
-    #SBATCH --mem-per-cpu=2000M      # memory limit per CPU core (megabytes)
-    #SBATCH --time=03:00:00          # time limit (D-HH:MM:ss)
-    #SBATCH --array=1-20%1           # job range, running only 1 at a time
-    
-    module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2024.4
-    
-    # Adjust simulation name (default filename for -deffnm option)
-    sim_name=md
-    
-    nt=${SLURM_CPUS_PER_TASK:-1}
-    export OMP_NUM_THREADS=$nt
-    
-    nhours=$(squeue -h -j $SLURM_JOB_ID -O TimeLimit | cut -d: -f1)
-    
-    srun gmx mdrun -ntomp $nt -deffnm $sim_name -cpi "$sim_name.cpt" -maxh $nhours
-    
-    exit_code=$?
-    if (( exit_code != 0 )); then
-    	echo "Simulation exited with an error, cancelling pending jobs"
-    	scancel -t pending $SLURM_ARRAY_JOB_ID
-    	exit $exit_code
-    fi
-    
-    nsteps_expr='^[[:space:]]*nsteps[[:space:]]*=[[:space:]]*[[:digit:]]*$'
-    nsteps=$(grep "$nsteps_expr" "$sim_name.log" | awk '{ print $3 }')
-    if grep "^Writing checkpoint, step $nsteps at " "$sim_name.log"; then
-    	echo "Simulation finished, cancelling pending jobs"
-    	scancel -t pending $SLURM_ARRAY_JOB_ID
-    fi
-    ```
+=== Whole nodes (Narval) ===
 
-# Performance and benchmarking
+```bash title="gromacs_job_checkpoint.sh"
+#!/bin/bash
+#SBATCH --nodes=1                # number of nodes
+#SBATCH --ntasks-per-node=32     # request 32 MPI tasks per node
+#SBATCH --cpus-per-task=2        # 2 OpenMP threads per MPI task
+#SBATCH --mem-per-cpu=2000M      # memory per CPU (in MB)
+#SBATCH --time=03:00:00          # time limit (D-HH:MM:ss)
+#SBATCH --array=1-20%1           # job range, running only 1 at a time
 
-A team at [ACENET](https://www.ace-net.ca/) has created a [Molecular Dynamics Performance Guide](https://mdbench.ace-net.ca/mdbench/) for Alliance clusters. It can help you determine optimal conditions for AMBER, GROMACS, NAMD, and OpenMM jobs. The present section focuses on GROMACS performance.
+module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2024.4
 
-Getting the best `mdrun` performance with GROMACS is not a straightforward task. The GROMACS developers are maintaining a long section in their user-guide dedicated to `mdrun`-performance[^5] which explains all relevant options/parameters and strategies.
+# Adjust simulation name (default filename for -deffnm option)
+sim_name=md
 
-There is no "One size fits all", but the best parameters to choose highly depend on the size of the system (number of particles as well as size and shape of the simulation box) and the simulation parameters (cutoffs, use of Particle-Mesh-Ewald[^6] (PME) method for long-range electrostatics).
+nt=${SLURM_CPUS_PER_TASK:-1}
+export OMP_NUM_THREADS=$nt
 
-GROMACS prints performance information and statistics at the end of the `md.log` file, which is helpful in identifying bottlenecks. This section often contains notes on how to further improve the performance.
+nhours=$(squeue -h -j $SLURM_JOB_ID -O TimeLimit | cut -d: -f1)
 
-The **simulation performance** is typically quantified by the number of nanoseconds of MD-trajectory that can be simulated within a day (ns/day).
+srun gmx_mpi mdrun -ntomp $nt -deffnm $simname -cpi "$simname.cpt" -maxh $nhours
 
-**Parallel scaling** is a measure of how effectively the compute resources are used. It is defined as:
+exit_code=$?
+if (( exit_code != 0 )); then
+	echo "Simulation exited with an error, cancelling pending jobs"
+	scancel -t pending $SLURM_ARRAY_JOB_ID
+	exit $exit_code
+fi
 
-$$S = p_N / ( N * p_1 )$$
+nsteps_expr='^[[:space:]]*nsteps[[:space:]]*=[[:space:]]*[[:digit:]]*$'
+nsteps=$(grep "$nsteps_expr" "$simname.log" | awk '{ print $3 }')
+if grep "^Writing checkpoint, step $nsteps at " "$simname.log"; then
+	echo "Simulation finished, cancelling pending jobs"
+	scancel -t pending $SLURM_ARRAY_JOB_ID
+fi
+```
+
+=== GPU job ===
+
+```bash title="gromacs_job_checkpoint.sh"
+#!/bin/bash
+#SBATCH --gpus-per-node=1        # request 1 GPU per node
+#SBATCH --cpus-per-task=4        # number of OpenMP threads per MPI process
+#SBATCH --mem-per-cpu=2000M      # memory limit per CPU core (megabytes)
+#SBATCH --time=03:00:00          # time limit (D-HH:MM:ss)
+#SBATCH --array=1-20%1           # job range, running only 1 at a time
+
+module load StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs/2024.4
+
+# Adjust simulation name (default filename for -deffnm option)
+sim_name=md
+
+nt=${SLURM_CPUS_PER_TASK:-1}
+export OMP_NUM_THREADS=$nt
+
+nhours=$(squeue -h -j $SLURM_JOB_ID -O TimeLimit | cut -d: -f1)
+
+srun gmx mdrun -ntomp $nt -deffnm $simname -cpi "$simname.cpt" -maxh $nhours
+
+exit_code=$?
+if (( exit_code != 0 )); then
+	echo "Simulation exited with an error, cancelling pending jobs"
+	scancel -t pending $SLURM_ARRAY_JOB_ID
+	exit $exit_code
+fi
+
+nsteps_expr='^[[:space:]]*nsteps[[:space:]]*=[[:space:]]*[[:digit:]]*$'
+nsteps=$(grep "$nsteps_expr" "$simname.log" | awk '{ print $3 }')
+if grep "^Writing checkpoint, step $nsteps at " "$simname.log"; then
+	echo "Simulation finished, cancelling pending jobs"
+	scancel -t pending $SLURM_ARRAY_JOB_ID
+fi
+```
+
+= Performance and benchmarking =
+
+A team at [ACENET](https://www.ace-net.ca/) has created a [Molecular Dynamics Performance Guide](https://mdbench.ace-net.ca/mdbench/) for Alliance clusters.
+It can help you determine optimal conditions for AMBER, GROMACS, NAMD, and OpenMM jobs. The present section focuses on GROMACS performance.
+
+Getting the best mdrun performance with GROMACS is not a straightforward 
+task. The GROMACS developers are maintaining a long section in their user-guide
+dedicated to mdrun-performance [GROMACS User-Guide: Getting good performance from mdrun](http://manual.gromacs.org/documentation/current/user-guide/mdrun-performance.html)
+which explains all relevant options/parameters and strategies.
+
+There is no "One size fits all", but the best parameters to choose highly
+depend on the size of the system (number of particles as well as size and 
+shape of the simulation box) and the simulation parameters (cutoffs, use of 
+Particle-Mesh-Ewald [GROMACS User-Guide:  Performance background information](http://manual.gromacs.org/documentation/current/user-guide/mdrun-performance.html#gromacs-background-information)
+(PME) method for long-range electrostatics).
+
+GROMACS prints performance information and statistics at the end of the 
+`md.log` file, which is helpful in identifying bottlenecks.  
+This section often contains notes on how to further improve the performance.
+
+The **simulation performance** is typically quantified by the number of 
+nanoseconds of MD-trajectory that can be simulated within a day (ns/day).
+
+**Parallel scaling** is a measure of how effectively the compute resources 
+are used.  It is defined as:
+
+* <span>S = p<sub>N</sub> / ( N * p<sub>1</sub> )</span>
 
 Where *p<sub>N</sub>* is the performance using *N* CPU cores.
 
-Ideally, the performance increases linearly with the number of CPU cores ("linear scaling"; S = 1).
+Ideally, the performance increases linearly with the number of CPU cores 
+("linear scaling"; S = 1).
 
 ## MPI processes / Slurm tasks / Domain decomposition
 
-To set the number of MPI processes (called MPI-ranks in the GROMACS documentation), use one of the `--ntasks` or `--ntasks-per-node` Slurm options in your job script.
+To set the number of MPI processes (called MPI-ranks in the GROMACS
+documentation), use one of the `--ntasks` or
+`--ntasks-per-node` Slurm options in your job script.
 
-GROMACS uses **Domain Decomposition**[^6] (DD) to distribute the work of solving the non-bonded Particle-Particle (PP) interactions across multiple CPU cores. This is done by effectively cutting the simulation box along the X, Y, and/or Z axes into domains and assigning each domain to one MPI process.
+GROMACS uses **Domain Decomposition** (DD) 
+to distribute the work of solving the non-bonded Particle-Particle (PP) 
+interactions across multiple CPU cores. This is done by effectively cutting
+the simulation box along the X, Y and/or Z axes into domains and assigning
+each domain to one MPI process.
 
-This works well until the time needed for communication becomes large with respect to the size (*number of particles* and *volume*) of the domain. In that case, the parallel scaling will drop significantly below 1 and in extreme cases the performance drops when increasing the number of domains.
+This works well until the time needed for communication becomes large with
+respect to the size (*number of particles* and *volume*) 
+of the domain. In that case the parallel scaling will drop significantly 
+below 1 and in extreme cases the performance drops when increasing the 
+number of domains.
 
-GROMACS can use **Dynamic Load Balancing** to shift the boundaries between domains to some extent, in order to avoid certain domains taking significantly longer to solve than others. The `mdrun` parameter `-dlb auto` is the default.
+GROMACS can use **Dynamic Load Balancing** to shift the boundaries between
+domains to some extent, in order to avoid certain domains taking significantly
+longer to solve than others.  The `mdrun` parameter 
+`-dlb auto` is the default.
 
 Domains cannot be smaller in any direction than the longest cutoff radius.
 
 ### Long-range interactions with PME
 
-The Particle-Mesh-Ewald method (PME) is often used to calculate the long-range non-bonded interactions (interactions beyond the cutoff radius). As PME requires global communication, the performance can degrade quickly when many MPI processes are involved that are calculating both the short-range (PP) as well as the long-range (PME) interactions. This is avoided by having dedicated MPI processes that only perform PME (PME-ranks).
+The Particle-Mesh-Ewald method (PME) is often used to calculate the long-range
+non-bonded interactions (interactions beyond the cutoff radius).  As PME
+requires global communication, the performance can degrade quickly when 
+many MPI processes are involved that are calculating both the short-range 
+(PP) as well as the long-range (PME) interactions.  This is avoided by having
+dedicated MPI processes that only perform PME (PME-ranks).
 
-GROMACS `mdrun` by default uses heuristics to dedicate a number of MPI processes to PME when the total number of MPI processes is 12 or greater. The `mdrun` parameter `-npme` can be used to select the number of PME ranks manually.
+GROMACS mdrun by default uses heuristics to dedicate a number of MPI 
+processes to PME when the total number of MPI processes is 12 or greater.  
+The mdrun parameter `-npme` can be used to select the number of 
+PME ranks manually.
 
-In case there is a significant "Load Imbalance" between the PP and PME ranks (e.g., the PP ranks have more work per timestep than the PME ranks), one can shift work from the PP ranks to the PME ranks by increasing the cutoff radius. This will not affect the result, as the sum of short-range + long-range forces (or energies) will be the same for a given timestep. `Mdrun` will attempt to do that automatically since version 4.6 unless the `mdrun` parameter `-notunepme` is used.
+In case there is a significant "Load Imbalance" between the PP and PME ranks
+(e.g. the PP ranks have more work per timestep than the PME ranks), one can
+shift work from the PP ranks to the PME ranks by increasing the cutoff radius.
+This will not affect the result, as the sum of short-range + long-range forces
+(or energies) will be the same for a given timestep.  Mdrun will attempt to
+do that automatically since version 4.6 unless the mdrun parameter 
+`-notunepme` is used.
 
-Since version 2018, PME can be offloaded to the GPU (see below) however the implementation as of version 2018.1 still has several limitations[^7] among them that only a single GPU rank can be dedicated to PME.
+Since version 2018, PME can be offloaded to the GPU (see below)
+however the implementation as of version 2018.1 still has several limitations
+[GROMACS User-Guide: GPU accelerated calculation of PME](http://manual.gromacs.org/documentation/2018.1/user-guide/mdrun-performance.html#gpu-accelerated-calculation-of-pme) among them that only
+a single GPU rank can be dedicated to PME.
 
 ## OpenMP threads / CPUs-per-task
 
-Once Domain Decomposition with MPI processes reaches the scaling limit (parallel scaling starts dropping), performance can be further improved by using **OpenMP threads** to spread the work of an MPI process (rank) over more than one CPU core. To use OpenMP threads, use Slurm's `--cpus-per-task` parameter in the job script (both for `#SBATCH>` and `srun`) and either set the `OMP_NUM_THREADS` variable with: `export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"` (recommended) or the `mdrun` parameter `-ntomp ${SLURM_CPUS_PER_TASK:-1}`.
+Once Domain Decomposition with MPI processes reaches the scaling limit 
+(parallel scaling starts dropping), performance can be further improved by
+using **OpenMP threads** to spread the work of an MPI process (rank) over more
+than one CPU core.  To use OpenMP threads, use Slurm's `--cpus-per-task`
+parameter in the job script (both for `#SBATCH>` and `srun`)
+and either set the *OMP_NUM_THREADS* variable with:
+`export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"` (recommended)
+or the mdrun parameter `-ntomp ${SLURM_CPUS_PER_TASK:-1}`.
 
-According to GROMACS developers, the optimum is usually between 2 and 6 OpenMP threads per MPI process (cpus-per-task). However, for jobs running on a very large number of nodes it might be worth trying an even larger number of `cpus-per-task`.
+According to GROMACS developers, the optimum is usually between 2 and 6 OpenMP threads
+per MPI process (cpus-per-task).  However for jobs running on a very large
+number of nodes it might be worth trying an even larger number of *cpus-per-task*.
 
-Especially for systems that don't use PME, we don't have to worry about a "PP-PME Load Imbalance". In those cases we can choose 2 or 4 `ntasks-per-node` and set `cpus-per-task` to a value that `ntasks-per-node * cpus-per-task` matches the number of CPU cores in a compute node.
+Especially for systems that don't use PME, we don't have to worry about a 
+"PP-PME Load Imbalance".  In those cases we can choose 2 or 4 *ntasks-per-node*
+and set *cpus-per-task* to a value that *ntasks-per-node * cpus-per-task* 
+matches the number of CPU cores in a compute node.
 
 ## CPU architecture
 
@@ -757,171 +871,200 @@ GROMACS uses optimized kernel functions to compute the real-space portion of sho
 
 ## GPUs
 
-!!! note danger "Work in progress"
-    Tips on how to use GPUs efficiently will be added soon.
+<div style="color: red; border: 1px dashed #2f6fab">
+Tips on how to use GPUs efficiently will be added soon.
+</div>
 
-# Analyzing results
+= Analyzing results =
 
 ## GROMACS tools
 
-GROMACS contains a large number of tools that can be used for common tasks of post-processing and analysis. The GROMACS manual contains a [list of available commands organized by topic](https://manual.gromacs.org/current/user-guide/cmdline.html#commands-by-topic) as well as [organized by name](https://manual.gromacs.org/current/user-guide/cmdline.html#commands-by-name) that give a short description and link to the corresponding command reference.
+*GROMACS* contains a large number of tools that can be used for common tasks of post-processing and analysis. 
+The *GROMACS* manual contains a [list of available commands organized by topic](https://manual.gromacs.org/current/user-guide/cmdline.html#commands-by-topic) as well as [organized by name](https://manual.gromacs.org/current/user-guide/cmdline.html#commands-by-name) that give a short description and link to the corresponding command reference.
 
 These commands will typically read the trajectory (in the *XTC*, *TNG* or *TRR* format) as well as a coordinate file (*GRO*, *PDB*, *TPR*, etc.) and write plots in the [*XVG* format](https://manual.gromacs.org/current/reference-manual/file-formats.html#xvg) which can be used for inputs for the [plotting tool Grace](https://plasma-gate.weizmann.ac.il/Grace/) (command `xmgrace`; [Grace User Guide](https://plasma-gate.weizmann.ac.il/Grace/doc/UsersGuide.html)). As *XVG* files are simple text files, they can also be processed with scripts or imported into other spreadsheet programs.
 
 ## VMD
 
-[VMD](vmd.md) is a molecular visualization program for displaying, animating, and analyzing large biomolecular systems using 3-D graphics and built-in scripting. It can be used to visually inspect GROMACS trajectories and also offers a large number of built-in and external plugins for analysis. It can also be used in command line mode.
+[VMD](vmd.md) is a molecular visualization program for displaying, animating, and analyzing large biomolecular systems using 3-D graphics and built-in scripting.  It can be used to visually inspect GROMACS trajectories and also offers a large number of built-in and external plugins for analysis.
+It can also be used in command line mode.
 
 ## Using Python
 
-[MDAnalysis](https://www.mdanalysis.org/) and [MDTraj](https://www.mdtraj.org/) are two [Python](python.md) packages that we provide as [precompiled Python wheels](../programming/available_python_wheels.md). They can read and write trajectory and coordinate files of GROMACS (*TRR* and *XTC*) and many other MD packages and also include a variety of commonly used analysis functions. MDAnalysis can also read topology information from GROMACS *TPR* files, though often not those created by the latest versions of GROMACS.
+[MDAnalysis](https://www.mdanalysis.org/) and [MDTraj](https://www.mdtraj.org/) are two [Python](python.md) packages that we provide as [precompiled Python wheels](../programming/available_python_wheels.md). They can read and write trajectory and coordinate files of *GROMACS* (*TRR* and *XTC*) and many other MD packages and also include a variety of commonly used analysis functions.  *MDAnalysis* can also read topology information from *GROMACS* *TPR* files, though often not those created by the latest versions of *GROMACS*.
 
-Both packages feature a versatile atom-selection language and expose the coordinates of the trajectories, which makes it very easy to write custom analysis tools that can be tailored to a specific problem and integrate well with Python's data-science packages like `NumPy`, `SciPy` and `Pandas`, as well as plotting libraries like `Matplotlib`/`Pyplot` and `Seaborn`.
+Both packages feature a versatile atom-selection language and expose the coordinates of the trajectories, which makes it very easy to write custom analysis tools that can be tailored to a specific problem and integrate well with Python's data-science packages like *NumPy*, *SciPy* and *Pandas*, as well as plotting libraries like *Matplotlib*/*Pyplot* and *Seaborn*.
 
-# Related modules
+= Related modules =
 
 ## GROMACS-Plumed
 
-PLUMED[^8] is an open-source library for free energy calculations in molecular systems which works together with some of the most popular molecular dynamics engines.
+PLUMED [PLUMED Home](http://www.plumed.org/home) is an open source library for free energy calculations in molecular systems which works together with some of the most popular molecular dynamics engines.
 
-The `gromacs-plumed` modules are versions of GROMACS that have been patched with PLUMED's modifications so that they can run meta-dynamics simulations.
+The `gromacs-plumed` modules are versions of GROMACS that have been patched with PLUMED's modifications  so that they can run meta-dynamics simulations.
 
 Also note that `gromacs` modules version 2025 and newer have native PLUMED support enabled, which can be used after loading any `plumed` module.
 
-=== "StdEnv/2023"
-    | GROMACS | PLUMED | modules for running on CPUs                            | modules for running on GPUs (CUDA)                              | Notes                  |
-    | :------ | :----- | :--------------------------------------------------- | :------------------------------------------------------------ | :--------------------- |
-    | v2023.5 | v2.9.2 | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs-plumed/2023.5` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs-plumed/2023.5` | GCC, FlexiBLAS & FFTW  |
-    | v2020.7 | v2.8.5 | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs-plumed/2020.7` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs-plumed/2020.7` | GCC, FlexiBLAS & FFTW  |
+=== StdEnv/2023 ===
 
-=== "StdEnv/2020"
-    | GROMACS | PLUMED | modules for running on CPUs                            | modules for running on GPUs (CUDA)                              | Notes         |
-    | :------ | :----- | :--------------------------------------------------- | :------------------------------------------------------------ | :------------ |
-    | v2022.6 | v2.8.3 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2022.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-plumed/2022.6` | GCC, FlexiBLAS & FFTW |
-    | v2022.3 | v2.8.1 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2022.3` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-plumed/2022.3` | GCC, FlexiBLAS & FFTW |
-    | v2021.6 | v2.7.4 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2021.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-plumed/2021.6` | GCC, FlexiBLAS & FFTW |
-    | v2021.4 | v2.7.3 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2021.4` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-plumed/2021.4` | GCC, FlexiBLAS & FFTW |
-    | v2021.2 | v2.7.1 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2021.2` | `StdEnv/2020 gcc/9.3.0 cuda/11.0 openmpi/4.0.3 gromacs-plumed/2021.2` | GCC & MKL             |
-    | v2019.6 | v2.6.2 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-plumed/2019.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.0 openmpi/4.0.3 gromacs-plumed/2019.6` | GCC & MKL             |
+| GROMACS | PLUMED | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2023.5 | v2.9.2 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs-plumed/2023.5` | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs-plumed/2023.5` | GCC, FlexiBLAS & FFTW |
+| v2020.7 | v2.8.5 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs-plumed/2020.7` | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs-plumed/2020.7` | GCC, FlexiBLAS & FFTW |
 
-=== "StdEnv/2018 and StdEnv/2016"
-    !!! warning "Deprecated"
-        These [software environments](../programming/standard_software_environments.md) are no longer supported.
+=== StdEnv/2020 ===
 
-    | GROMACS | PLUMED | modules for running on CPUs                               | modules for running on GPUs (CUDA)                                  | Notes   |
-    | :------ | :----- | :------------------------------------------------------ | :------------------------------------------------------------------ | :------ |
-    | v2019.6 | v2.5.4 | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs-plumed/2019.6` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs-plumed/2019.6` | GCC & MKL |
-    | v2019.5 | v2.5.3 | `StdEnv/2018.3 gcc/7.3.0 openmpi/3.1.2 gromacs-plumed/2019.5` | `StdEnv/2018.3 gcc/7.3.0 cuda/10.0.130 openmpi/3.1.2 gromacs-plumed/2019.5` | GCC & MKL |
-    | v2018.1 | v2.4.2 | `StdEnv/2016.4 gcc/6.4.0 openmpi/2.1.1 gromacs-plumed/2018.1` | `StdEnv/2016.4 gcc/6.4.0 cuda/9.0.176 openmpi/2.1.1 gromacs-plumed/2018.1` | GCC & FFTW |
-    | v2016.3 | v2.3.2 | `StdEnv/2016.4 intel/2016.4 openmpi/2.1.1 gromacs-plumed/2016.3` | `StdEnv/2016.4 intel/2016.4 cuda/8.0.44 openmpi/2.1.1 gromacs-plumed/2016.3` | Intel & MKL |
+| GROMACS | PLUMED | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2022.6 | v2.8.3 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2022.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-plumed/2022.6` | GCC, FlexiBLAS & FFTW |
+| v2022.3 | v2.8.1 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2022.3` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-plumed/2022.3` | GCC, FlexiBLAS & FFTW |
+| v2021.6 | v2.7.4 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2021.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-plumed/2021.6` | GCC, FlexiBLAS & FFTW |
+| v2021.4 | v2.7.3 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2021.4` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-plumed/2021.4` | GCC, FlexiBLAS & FFTW |
+| v2021.2 | v2.7.1 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2021.2` | `StdEnv/2020  gcc/9.3.0  cuda/11.0  openmpi/4.0.3  gromacs-plumed/2021.2` | GCC & MKL |
+| v2019.6 | v2.6.2 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-plumed/2019.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.0  openmpi/4.0.3  gromacs-plumed/2019.6` | GCC & MKL |
+
+=== StdEnv/2018 and StdEnv/2016 ===
+
+!!! warning "Deprecated"
+    These [software environments](../programming/standard_software_environments.md) are no longer supported.
+
+| GROMACS | PLUMED | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2019.6 | v2.5.4 | `StdEnv/2018.3  gcc/7.3.0  openmpi/3.1.2  gromacs-plumed/2019.6` | `StdEnv/2018.3  gcc/7.3.0  cuda/10.0.130  openmpi/3.1.2 gromacs-plumed/2019.6` | GCC & MKL |
+| v2019.5 | v2.5.3 | `StdEnv/2018.3  gcc/7.3.0  openmpi/3.1.2  gromacs-plumed/2019.5` | `StdEnv/2018.3  gcc/7.3.0  cuda/10.0.130  openmpi/3.1.2 gromacs-plumed/2019.5` | GCC & MKL |
+| v2018.1 | v2.4.2 | `StdEnv/2016.4  gcc/6.4.0  openmpi/2.1.1  gromacs-plumed/2018.1` | `StdEnv/2016.4  gcc/6.4.0  cuda/9.0.176  openmpi/2.1.1 gromacs-plumed/2018.1` | GCC & FFTW |
+| v2016.3 | v2.3.2 | `StdEnv/2016.4  intel/2016.4  openmpi/2.1.1  gromacs-plumed/2016.3` | `StdEnv/2016.4  intel/2016.4  cuda/8.0.44  openmpi/2.1.1  gromacs-plumed/2016.3` | Intel & MKL |
 
 ## GROMACS-Colvars
 
-Colvars[^9] is a software module for molecular simulation programs, which adds additional capabilities of collective variables to apply biasing potentials, calculate potentials-of-mean-force (PMFs) along any set of variables, use enhanced sampling methods, such as Adaptive Biasing Force (ABF), metadynamics, steered MD and umbrella sampling.
+Colvars [Colvars Home](https://colvars.github.io/) is a software module for molecular simulation programs, which 
+adds additional capabilities of collective variables to apply biasing potentials, calculate potentials-of-mean-force (PMFs) 
+along any set of variables, use enhanced sampling methods, such as Adaptive Biasing Force (ABF), metadynamics, steered MD and umbrella sampling.
 
-As of GROMACS v2024[^10], the Colvars library has been added to the official GROMACS releases and can be used without the need of a patched version.
+As of GROMACS v2024 [GROMACS 2024 Major Release Highlights](https://manual.gromacs.org/2024.1/release-notes/2024/major/highlights.html), 
+the Colvars library has been added to the official GROMACS releases and can be used without the need of a patched version.
 
 Documentation on how to use Colvars with GROMACS:
-*   [Collective Variable simulations with the Colvars module (GROMACS Reference manual)](https://manual.gromacs.org/current/reference-manual/special/colvars.html)
-*   [Colvars .mdp Options (GROMACS User guide)](https://manual.gromacs.org/current/user-guide/mdp-options.html#collective-variables-colvars-module)
-*   [Colvars Reference manual for GROMACS](https://colvars.github.io/colvars-refman-gromacs/colvars-refman-gromacs.html)
-*   [Fiorin et al. 2013, *Using collective variables to drive molecular dynamics simulations.*](http://dx.doi.org/10.1080/00268976.2013.813594)
+* *Collective Variable simulations with the Colvars module* [Collective Variable simulations with the Colvars module (GROMACS Reference manual)](https://manual.gromacs.org/current/reference-manual/special/colvars.html) in the GROMACS Reference manual,
+* Molecular dynamics parameters (.mdp options) for the Colvars module [Colvars .mdp Options (GROMACS User guide)](https://manual.gromacs.org/current/user-guide/mdp-options.html#collective-variables-colvars-module),
+* the Colvars Reference manual for GROMACS [Colvars Reference manual for GROMACS](https://colvars.github.io/colvars-refman-gromacs/colvars-refman-gromacs.html),
+* the publication: Fiorin et al. **2013**, *Using collective variables to drive molecular dynamics simulations.* [Fiorin et al. **2013**, *Using collective variables to drive molecular dynamics simulations.*]
 
-GROMACS versions prior to v2024 required that they have been patched with Colvars modifications, so that the collective variables can be used in simulations.
+GROMACS versions prior to v2024 required that they have been patched with Colvars modifications, so that
+the collective variables can be used in simulations.
 The `gromacs-colvars/2020.6` module is such a modified version of GROMACS that includes Colvars 2021-12-20.
 
-| GROMACS | Colvars    | modules for running on CPUs                             | modules for running on GPUs (CUDA)                              | Notes                  |
-| :------ | :--------- | :---------------------------------------------------- | :------------------------------------------------------------ | :--------------------- |
-| v2020.6 | 2021-12-20 | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-colvars/2020.6` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-colvars/2020.6` | GCC, FlexiBLAS & FFTW  |
+| GROMACS | Colvars | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2020.6 | 2021-12-20 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-colvars/2020.6` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-colvars/2020.6` | GCC, FlexiBLAS & FFTW |
 
 ## GROMACS-CP2K
 
-CP2K[^11] is a quantum chemistry and solid-state physics software package. Since version 2022 GROMACS can be compiled with CP2K-support[^12] to enable Hybrid Quantum-Classical simulations (QM/MM)[^13].
+CP2K [CP2K Home](https://www.cp2k.org/) is a quantum chemistry and solid-state physics software package.
+Since version 2022 GROMACS can be compiled with CP2K-support [Building GROMACS with CP2K  QM/MM support](https://manual.gromacs.org/documentation/current/install-guide/index.html#building-with-cp2k-qm-mm-support) to enable Hybrid Quantum-Classical simulations (QM/MM) [QM/MM with CP2K in the GROMACS Reference manual](https://manual.gromacs.org/documentation/current/reference-manual/special/qmmm.html).
 
 The `gromacs-cp2k` modules are versions of GROMACS that have been compiled with CP2K QM/MM support.
 
-Different from other GROMACS modules, these modules are only available for CPU calculations and not for GPUs (CUDA). Also the modules contain only MPI-enabled executables:
+Different from other GROMACS modules, these modules are only available for CPU calculations and not for GPUs (CUDA).
+Also the modules contain only MPI-enabled executables:
 
-*   **`gmx_mpi`** - mixed precision GROMACS with OpenMP and MPI.
-*   **`gmx_mpi_d`** - double precision GROMACS with OpenMP and MPI.
+* `gmx_mpi` - mixed precision GROMACS with OpenMP and MPI.
+* `gmx_mpi_d` - double precision GROMACS with OpenMP and MPI.
 
-| GROMACS | CP2K | modules for running on CPUs                         | Notes                  |
-| :------ | :--- | :------------------------------------------------ | :--------------------- |
-| v2026.3 | 2025 | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs-cp2k/2026.3` | GCC, FlexiBLAS & FFTW  |
-| v2022.2 | 9.1  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-cp2k/2022.2` | GCC, FlexiBLAS & FFTW  |
+| GROMACS | CP2K | modules for running on CPUs | Notes |
+| --- | --- | --- | --- |
+| v2026.3 | 2025 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs-cp2k/2026.3` | GCC, FlexiBLAS & FFTW |
+| v2022.2 | 9.1 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-cp2k/2022.2` | GCC, FlexiBLAS & FFTW |
 
 Here are links to various resources for running QM/MM simulations with this combination of GROMACS and CP2K:
 
-*   [Hybrid Quantum-Classical simulations (QM/MM) with CP2K interface](https://manual.gromacs.org/documentation/current/reference-manual/special/qmmm.html) in the GROMACS manual.
-*   [CP2K QM/MM Best Practices Guide](https://docs.bioexcel.eu/qmmm_bpg/) by BioExcel.
-*   [QM/MM with GROMACS + CP2K](https://docs.bioexcel.eu/2021-04-22-qmmm-gromacs-cp2k/) Workshop material from BioExcel.
-    This contains tutorial material for setting up and running QM/MM simulations as well as links to YouTube videos with theory lectures. This material was written to be used with HPC resources from the European Centre of Excellence for Computational Biomolecular Research (BioExcel), however only small adjustments are needed to use our HPC systems instead.
-    Most notably, the command `gmx_cp2k` needs to be replaced with either `gmx_mpi` (mixed precision) or `gmx_mpi_d` (double precision). The job scripts, which also use Slurm, need to be adjusted as well.
-    *   [GitHub Repository](https://github.com/bioexcel/2022-06-16-gromacs-cp2k-tutorial) with example file for BioExcel Tutorial.
-*   [GROMACS-CP2K integration](https://www.cp2k.org/tools:gromacs) on CP2K homepage.
+* [Hybrid Quantum-Classical simulations (QM/MM) with CP2K interface](https://manual.gromacs.org/documentation/current/reference-manual/special/qmmm.html) in the GROMACS manual.
+* [CP2K QM/MM Best Practices Guide](https://docs.bioexcel.eu/qmmm_bpg/) by BioExcel.
+* [QM/MM with GROMACS + CP2K](https://docs.bioexcel.eu/2021-04-22-qmmm-gromacs-cp2k/) Workshop material from BioExcel.
+  This contains tutorial material for setting up and running QM/MM simulations as well as links to YouTube videos with theory lectures.  This material was written to be used with HPC resources from the European Centre of Excellence for Computational Biomolecular Research (BioExcel), however only small adjustments are needed to use our HPC systems instead.
+  Most notably, the command `gmx_cp2k` needs to be replaced with either `gmx_mpi` (mixed precision) or `gmx_mpi_d` (double precision). The job scripts, which also use Slurm, need to be adjusted as well.
+    * [GitHub Repository](https://github.com/bioexcel/2022-06-16-gromacs-cp2k-tutorial) with example file for BioExcel Tutorial.
+* [GROMACS-CP2K integration](https://www.cp2k.org/tools:gromacs) on CP2K homepage.
 
 ## GROMACS-LS
 
-GROMACS-LS[^14] and the MDStress library enable the calculation of local stress fields from molecular dynamics simulations. The MDStress library is included in the GROMACS-LS module.
+GROMACS-LS [GROMACS-LS and MDStress library](https://vanegaslab.org/software) and the MDStress library enable the calculation of local stress fields from molecular dynamics simulations.
+The MDStress library is included in the GROMACS-LS module.
 
 Please refer to the manual for GROMACS-LS at: [Local_stress.pdf](https://vanegaslab.org/files/Local_stress.pdf) and the publications listed therein for information about the method and how to use it.
 
-Invoking commands like `gmx_LS mdrun -rerun` or `gmx_LS trjconv` needs a `.tpr` file. If you want to analyze a trajectory that has been simulated with a newer version of GROMACS (e.g., 2024), then an older version cannot read that `.tpr` file because new options are added to the format specification with every major release (2018, 2019 ... 2024). But as the answer to Q14 in the [Local_stress.pdf](https://vanegaslab.org/files/Local_stress.pdf) document suggests, you can use `gmx_LS grompp` or `gmx grompp` from the 2016.6 version (which is available as well) to create a new `.tpr` file using the same input files (`*.mdp`, `topol.top`, `*.itp`, `*.gro`, etc.) which were used to make the `.tpr` file for the simulation. This new `.tpr` is then compatible with GROMACS-LS 2016.3.
-In case the `*.mdp` files used any keywords or features that were not yet present in 2016 (e.g., `pcouple = C-rescale`), then you need to either change or remove it (e.g., change to `pcouple = Berendsen`). In the case of pcouple, the result will not differ anyway, because the trajectory is processed as with the `-rerun` option and pressure coupling will not happen in that case.
-The mentioning of `cutoff-scheme = group` in the answer to Q14 can be ignored, because GROMACS 2016 already supports "cutoff-scheme = Verlet" and the "group" scheme was removed for GROMACS 2020. Therefore GROMACS-LS 2016.3 can be used to process simulations that used either cutoff scheme.
+Invoking commands like `gmx_LS mdrun -rerun` or `gmx_LS trjconv` needs a `.tpr` file.
+If you want to analyze a trajectory that has been simulated with a newer version of GROMACS (e.g. 2024), then an older version cannot read that .tpr file because new options are added to the format specification with every major release (2018, 2019 ... 2024).
+But as the answer to Q14 in the [Local_stress.pdf](https://vanegaslab.org/files/Local_stress.pdf) document suggests, you can use `gmx_LS grompp` or `gmx grompp` from the 2016.6 version (which is available as well) to create a new .tpr file using the same input files (*.mdp, topol.top, *.itp, *.gro, etc.) which were used to make the `.tpr` file for the simulation.
+This new .tpr is then compatible with GROMACS-LS 2016.3.
+In case the `*.mdp` files used any keywords or features that were not yet present in 2016 (e.g. `pcouple = C-rescale`), then you need to either change or remove it (e.g. change to `pcouple = Berendsen`).
+In the case of pcouple, the result will not differ anyway, because the trajectory is processed as with the `-rerun` option and pressure coupling will not happen in that case.
+The mentioning of `cutoff-scheme = group` in the answer to Q14 can be ignored, because GROMACS 2016 already supports "cutoff-scheme = Verlet" and the "group" scheme was removed for GROMACS 2020.
+Therefore GROMACS-LS 2016.3 can be used to process simulations that used either cutoff scheme.
 
 Notes:
 
-*   Because the manual was written for the older GROMACS-LS v4.5.5 while core GROMACS commands have changed in version 5, you need to use commands like `gmx_LS mdrun` and `gmx_LS trjconv` instead of `mdrun_LS` and `trjconv_LS`.
-*   GROMACS-LS must be compiled in double precision, and does not support MPI, SIMD hardware acceleration or GPUs and is therefore much slower than normal GROMACS. It can only use a single CPU core.
-*   Unlike other patched versions of GROMACS, the modules `gromacs-ls/2016.3` and `gromacs/2016.6` can be loaded at the same time.
+* Because the manual was written for the older GROMACS-LS v4.5.5 while core GROMACS commands have changed in version 5, you need to use commands like `gmx_LS mdrun` and `gmx_LS trjconv` instead of `mdrun_LS` and `trjconv_LS`.
+* GROMACS-LS must be compiled in double precision, and does not support MPI, SIMD hardware acceleration or GPUs and is therefore much slower than normal GROMACS. It can only use a single CPU core.
+* Unlike other patched versions of GROMACS, the modules `gromacs-ls/2016.3` and `gromacs/2016.6` can be loaded at the same time.
 
-| module            | modules for running on CPUs                            | Notes                                                              |
-| :---------------- | :--------------------------------------------------- | :----------------------------------------------------------------- |
-| gromacs-ls/2016.3 | `StdEnv/2023 gcc/12.3 gromacs-ls/2016.3`             | GROMACS-LS is a serial application and does not support MPI, OpenMP or GPUs/CUDA. |
-| gromacs/2016.6    | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs/2016.6` | This GROMACS module can be used to prepare TPR input files for GROMACS-LS. |
+| module | modules for running on CPUs | Notes |
+| --- | --- | --- |
+| gromacs-ls/2016.3 | `StdEnv/2023  gcc/12.3  gromacs-ls/2016.3` | GROMACS-LS is a serial application and does not support MPI, OpenMP or GPUs/CUDA. |
+| gromacs/2016.6 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs/2016.6` | This GROMACS module can be used to prepare TPR input files for GROMACS-LS. |
 
 ## GROMACS-RAMD
 
-GROMACS-RAMD is a fork of GROMACS that implements the *Random Acceleration Molecular Dynamics* (RAMD) method.[^15] This method can be used to identify ligand exit routes from the buried binding pockets of receptors and investigate the mechanism of ligand dissociation by running molecular dynamics simulations with an additional randomly oriented force applied to a molecule in the system.
+GROMACS-RAMD is a fork of GROMACS that implements the *Random Acceleration Molecular Dynamics* (RAMD) method. [Information on the RAMD method](https://kbbox.h-its.org/toolbox/methods/molecular-simulation/random-acceleration-molecular-dynamics-ramd/)
+This method can be used to identify ligand exit routes from the buried binding pockets of receptors and investigate the mechanism of ligand dissociation 
+by running molecular dynamics simulations with an additional randomly oriented force applied to a molecule in the system.
 
-Information on RAMD-specific MDP options[^16] can be found on the [GROMACS-RAMD GitHub page](https://github.com/HITS-MCM/gromacs-ramd).
+Information on RAMD-specific MDP options [RAMD-specific MDP options](https://github.com/HITS-MCM/gromacs-ramd#usage) 
+can be found on the [GROMACS-RAMD GitHub page](https://github.com/HITS-MCM/gromacs-ramd).
 
-| GROMACS | RAMD | modules for running on CPUs                                 | modules for running on GPUs (CUDA)                                  | Notes                  |
-| :------ | :--- | :-------------------------------------------------------- | :------------------------------------------------------------------ | :--------------------- |
-| v2024.1 | 2.1  | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs-ramd/2024.1-RAMD-2.1` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs-ramd/2024.1-RAMD-2.1` | GCC, FlexiBLAS & FFTW  |
-| v2020.5 | 2.0  | `StdEnv/2020 gcc/9.3.0 openmpi/4.0.3 gromacs-ramd/2020.5-RAMD-2.0` | `StdEnv/2020 gcc/9.3.0 cuda/11.4 openmpi/4.0.3 gromacs-ramd/2020.5-RAMD-2.0` | GCC, FlexiBLAS & FFTW  |
+| GROMACS | RAMD | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2024.1 | 2.1 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs-ramd/2024.1-RAMD-2.1` | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs-ramd/2024.1-RAMD-2.1` | GCC, FlexiBLAS & FFTW |
+| v2020.5 | 2.0 | `StdEnv/2020  gcc/9.3.0  openmpi/4.0.3  gromacs-ramd/2020.5-RAMD-2.0` | `StdEnv/2020  gcc/9.3.0  cuda/11.4  openmpi/4.0.3  gromacs-ramd/2020.5-RAMD-2.0` | GCC, FlexiBLAS & FFTW |
 
 ## GROMACS-SWAXS
 
-GROMACS-SWAXS[^17] is a modified version of GROMACS for computing small- and wide-angle X-ray or neutron scattering curves (SAXS/SANS) and for doing SAXS/SANS-driven molecular dynamics simulations.
+GROMACS-SWAXS [GROMACS-SWAXS Home](https://biophys.uni-saarland.de/software/gromacs-swaxs/)
+is a modified version of GROMACS for computing small- and wide-angle X-ray or neutron scattering curves (SAXS/SANS) 
+and for doing SAXS/SANS-driven molecular dynamics simulations.
 
-Please refer to the [GROMACS-SWAXS Documentation](https://cbjh.gitlab.io/gromacs-swaxs-docs/) for a description of the features (`mdrun` input and output options, `mdp` options, use of `gmx genscatt` and `gmx genenv` commands) that have been added in addition to normal GROMACS features, and for a number of tutorials.
+Please refer to the [GROMACS-SWAXS Documentation](https://cbjh.gitlab.io/gromacs-swaxs-docs/) for
+a description of the features (mdrun input and output options, mdp options, use of `gmx genscatt`
+and `gmx genenv` commands) that have been added in addition to normal GROMACS features,
+and for a number of tutorials.
 
-| GROMACS | SWAXS | modules for running on CPUs                                   | modules for running on GPUs (CUDA)                                  | Notes                  |
-| :------ | :---- | :---------------------------------------------------------- | :------------------------------------------------------------------ | :--------------------- |
-| v2021.7 | 0.5.1 | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 gromacs-swaxs/2021.7-0.5.1` | `StdEnv/2023 gcc/12.3 openmpi/4.1.5 cuda/12.2 gromacs-swaxs/2021.7-0.5.1` | GCC, FlexiBLAS & FFTW  |
+| GROMACS | SWAXS | modules for running on CPUs | modules for running on GPUs (CUDA) | Notes |
+| --- | --- | --- | --- | --- |
+| v2021.7 | 0.5.1 | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  gromacs-swaxs/2021.7-0.5.1` | `StdEnv/2023  gcc/12.3  openmpi/4.1.5  cuda/12.2  gromacs-swaxs/2021.7-0.5.1` | GCC, FlexiBLAS & FFTW |
 
 ## G_MMPBSA
 
 !!! warning "Deprecated"
-    The [software environment](../programming/standard_software_environments.md) StdEnv/2016.4 is no longer supported. `g_mmpbsa` has not been updated since April 2016. Consider using gmx_MMPBSA[^18] instead.
+    The [software environment](../programming/standard_software_environments.md) StdEnv/2016.4 is no longer supported. `g_mmpbsa` has not been updated since April 2016. Consider using gmx_MMPBSA instead.
 
-G_MMPBSA[^19] is a tool that calculates components of binding energy using MM-PBSA method except the entropic term and energetic contribution of each residue to the binding using energy decomposition scheme.
+G_MMPBSA [G_MMPBSA Homepage](http://rashmikumari.github.io/g_mmpbsa/) is a tool that calculates components of binding energy using MM-PBSA method except the entropic term and energetic contribution of each residue to the binding using energy decomposition scheme.
 
-Development of that tool seems to have stalled in April 2016 and no changes have been made since then. Therefore it is only compatible with GROMACS 5.1.x. For newer version of GROMACS consider using gmx_MMPBSA[^18] instead (see below).
+Development of that tool seems to have stalled in April 2016 and no changes have been made since then.  Therefore it is only compatible with GROMACS 5.1.x.
+For newer version of GROMACS consider using gmx_MMPBSA instead (see below).
 
-The version installed can be loaded with `module load StdEnv/2016.4 gcc/5.4.0 g_mmpbsa/2016-04-19` which is the most up-to-date version and consists of version 1.6 plus the change to make it compatible with `gromacs/5.1.5`. The installed version has been compiled with `gromacs/5.1.5` and `apbs/1.3`.
+The version installed can be loaded with `module load  StdEnv/2016.4  gcc/5.4.0  g_mmpbsa/2016-04-19` which is the most up-to-date version and consists of version 1.6 plus the change to make it compatible with GROMACS 5.1.x.  The installed version has been compiled with `gromacs/5.1.5` and `apbs/1.3`.
 
-Please be aware that G_MMPBSA uses implicit solvents and there have been studies[^20] that conclude that there are issues with the accuracy of these methods for calculating binding free energies.
+Please be aware that G_MMPBSA uses implicit solvents and there have been studies [Comparison of Implicit and Explicit Solvent Models for the Calculation of Solvation Free Energy in Organic Solvents](http://pubs.acs.org/doi/abs/10.1021/acs.jctc.7b00169) that conclude that there are issues with the accuracy of these methods for calculating binding free energies.
 
 ## gmx_MMPBSA
 
-gmx_MMPBSA[^18] is a tool based on [AMBER's MMPBSA.py](amber.md#ambertools-21) aiming to perform end-state free energy calculations with GROMACS files.
+gmx_MMPBSA [gmx_MMPBSA Homepage](https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/getting-started/)
+is a tool based on [AMBER](amber.md)'s MMPBSA.py aiming to perform end-state free energy calculations with GROMACS files.
 
-Other than the older G_MMPBSA[^19], which is only compatible with older versions of GROMACS, gmx_MMPBSA can be used with current versions of GROMACS and [AmberTools](amber.md#ambertools-21).
+Other than the older G_MMPBSA, which is only compatible with older versions of GROMACS,
+gmx_MMPBSA can be used with current versions of GROMACS and [AmberTools](amber.md#ambertools_21).
 
-Please be aware that gmx_MMPBSA uses implicit solvents and there have been studies[^20] that conclude that there are issues with the accuracy of these methods for calculating binding free energies.
+Please be aware that gmx_MMPBSA uses implicit solvents and there have been studies that conclude that there are issues with the accuracy of these methods for calculating binding free energies.
 
 ### Submission scripts
 
@@ -947,6 +1090,7 @@ srun gmx_MMPBSA -O -nogui -i mmpbsa.in \
     -cp topol.top \
     -o FINAL_RESULTS_MMPBSA.dat \
     -eo FINAL_RESULTS_MMPBSA.csv
+ 
 ```
 
 ### Installing gmx_MMPBSA into a virtualenv
@@ -956,7 +1100,7 @@ gmx_MMPBSA needs to be installed in a permanent directory if you intend to use i
 #### Installing for gromacs/2024 (StdEnv/2023)
 
 ```bash
-module load StdEnv/2023 ambertools/23.5 gromacs/2024.4 qt/5.15.11
+module load  StdEnv/2023  ambertools/23.5  gromacs/2024.4  qt/5.15.11
 virtualenv venv-gmxMMPBSA 
 source venv-gmxMMPBSA/bin/activate 
 pip install --no-index gmx_MMPBSA==1.6.3 
@@ -973,7 +1117,7 @@ gmx_MMPBSA -O -i mmpbsa.in -cs com.tpr -ct com_traj.xtc -ci index.ndx -cg 3 4 -c
 
 #### Installing for gromacs/2021 (StdEnv/2020)
 
-1.  Load required modules and create the virtualenv
+1. Load required modules and create the virtualenv
 
 ```bash
 module purge
@@ -985,13 +1129,13 @@ pip install -U pip
 pip install --no-index numpy==1.22.2 seaborn==0.13.1 gmx_MMPBSA==1.5.0.3 ParmEd==3.4.4
 ```
 
-2.  The Qt/PyQt module needs to be loaded after the virtualenv is ready:
+2. The Qt/PyQt module needs to be loaded after the virtualenv is ready:
 
 ```bash
 module load qt/5.15.2
 ```
 
-3.  Test if the main application works:
+3. Test if the main application works:
 
 ```bash
 gmx_MMPBSA -h
@@ -1008,43 +1152,19 @@ module load StdEnv/2020 gcc/9.3.0 python/3.8 ambertools/21 gromacs/2021.4 qt/5.1
 source venv_gmxMMPBSA/bin/activate
 ```
 
-# Links
+## Links
 
 [Biomolecular simulation](molecular-sim/biomolecular_simulation.md)
 
-*   Project resources
-    *   [Main Website](http://www.gromacs.org/)
-    *   [Documentation & GROMACS Manuals](http://manual.gromacs.org/documentation/)
-    *   [GROMACS Community Forums](https://gromacs.bioexcel.eu/)
-        The forums are the successors to the GROMACS email lists.
-*   Tutorials
-    *   [Set of 7 very good Tutorials](http://www.mdtutorials.com/gmx/)
-    *   [Link collection to more tutorials](http://www.gromacs.org/Documentation/Tutorials)
-*   External resources
-    *   [Tool to generate small molecule topology files](http://www.ccpn.ac.uk/v2-software/software/ACPYPE-folder)
-    *   [Database with Force Field topologies (CGenFF, GAFF and OPLS/AA) for small molecules](http://www.virtualchemistry.org/)
-    *   [Web service to generate small molecule topologies for GROMOS force fields](https://atb.uq.edu.au/)
-    *   [Discussion of best GPU configurations for running GROMACS](https://arxiv.org/abs/1507.00898)
-
-# References
-
-[^1]: "Fix missing synchronization in CUDA update kernels" in [GROMACS 2021.6 Release Notes](https://manual.gromacs.org/2021.6/release-notes/2021/2021.6.html#fix-missing-synchronization-in-cuda-update-kernels)
-[^2]: [Issue #4393 in GROMACS Project on GitLab.com](https://gitlab.com/gromacs/gromacs/-/issues/4393)
-[^3]: [GROMACS User Guide: Managing long simulations.](http://manual.gromacs.org/documentation/current/user-guide/managing-simulations.html)
-[^4]: [GROMACS Manual page: gmx mdrun](http://manual.gromacs.org/documentation/current/onlinehelp/gmx-mdrun.html#gmx-mdrun)
-[^5]: [GROMACS User-Guide: Getting good performance from mdrun](http://manual.gromacs.org/documentation/current/user-guide/mdrun-performance.html)
-[^6]: [GROMACS User-Guide: Performance background information](http://manual.gromacs.org/documentation/current/user-guide/mdrun-performance.html#gromacs-background-information)
-[^7]: [GROMACS User-Guide: GPU accelerated calculation of PME](http://manual.gromacs.org/documentation/2018.1/user-guide/mdrun-performance.html#gpu-accelerated-calculation-of-pme)
-[^8]: [PLUMED Home](http://www.plumed.org/home)
-[^9]: [Colvars Home](https://colvars.github.io/)
-[^10]: [GROMACS 2024 Major Release Highlights](https://manual.gromacs.org/2024.1/release-notes/2024/major/highlights.html)
-[^11]: [CP2K Home](https://www.cp2k.org/)
-[^12]: [Building GROMACS with CP2K QM/MM support](https://manual.gromacs.org/documentation/current/install-guide/index.html#building-with-cp2k-qm-mm-support)
-[^13]: [QM/MM with CP2K in the GROMACS Reference manual](https://manual.gromacs.org/documentation/current/reference-manual/special/qmmm.html)
-[^14]: [GROMACS-LS and MDStress library](https://vanegaslab.org/software)
-[^15]: [Information on the RAMD method](https://kbbox.h-its.org/toolbox/methods/molecular-simulation/random-acceleration-molecular-dynamics-ramd/)
-[^16]: [RAMD-specific MDP options](https://github.com/HITS-MCM/gromacs-ramd#usage)
-[^17]: [GROMACS-SWAXS Home](https://biophys.uni-saarland.de/software/gromacs-swaxs/)
-[^18]: [gmx_MMPBSA Homepage](https://valdes-tresanco-ms.github.io/gmx_MMPBSA/dev/getting-started/)
-[^19]: [G_MMPBSA Homepage](http://rashmikumari.github.io/g_mmpbsa/)
-[^20]: [Comparison of Implicit and Explicit Solvent Models for the Calculation of Solvation Free Energy in Organic Solvents](http://pubs.acs.org/doi/abs/10.1021/acs.jctc.7b00169)
+* Project resources
+    * Main Website: http://www.gromacs.org/
+    * Documentation & GROMACS Manuals: http://manual.gromacs.org/documentation/
+    * GROMACS Community Forums: https://gromacs.bioexcel.eu/ <br />The forums are the successors to the GROMACS email lists.
+* Tutorials
+    * Set of 7 very good Tutorials: http://www.mdtutorials.com/gmx/
+    * Link collection to more tutorials: http://www.gromacs.org/Documentation/Tutorials
+* External resources
+    * Tool to generate small molecule topology files: http://www.ccpn.ac.uk/v2-software/software/ACPYPE-folder
+    * Database with Force Field topologies (CGenFF, GAFF and OPLS/AA) for small molecules: http://www.virtualchemistry.org/
+    * Web service to generate small molecule topologies for GROMOS force fields: https://atb.uq.edu.au/
+    * Discussion of best GPU configurations for running GROMACS: [Best bang for your buck: GPU nodes for GROMACS biomolecular simulations](https://arxiv.org/abs/1507.00898)

@@ -5,25 +5,25 @@ lang: "en"
 
 source_wiki_title: "C/en"
 source_hash: "46d8b54c83430b1e8da81990ec6837c7"
-last_synced: "2026-12-06T03:44:22.825305+00:00"
-last_processed: "2026-12-06T04:32:27.464489+00:00"
+last_synced: "2026-12-13T09:55:38.276954+00:00"
+last_processed: "2026-12-13T10:16:17.383781+00:00"
 
 tags:
   []
 
 keywords:
+  - "C programming language"
   - "ISO C standards (C90"
-  - "GCC -O3 optimization"
-  - "C11 memory model"
   - "C99"
-  - "Intel -fp-model precise"
-  - "volatile keyword"
   - "C11)"
+  - "concurrency and memory model"
+  - "compiler optimization flags"
+  - "volatile keyword"
 
 questions:
-  - "What are the major differences introduced in the C99 and C11 ISO standards compared to the original C90 standard?"
-  - "Why is it recommended to compile concurrent C code using C11 or newer, and what issues arise from the lack of a defined memory model in pre‑C11 standards?"
-  - "What are common pitfalls associated with the use of the `volatile` keyword and compiler optimization flags such as GCC’s `-O3` or Intel’s default floating‑point settings?"
+  - "What are the main ISO C standards (C90, C99, C11) and what key language or library features were introduced in each revision?"
+  - "Why is compiling concurrent C code as C11 (or newer) recommended, and what concurrency and memory‑model facilities does C11 provide?"
+  - "What common pitfalls arise from misusing the volatile keyword and from aggressive compiler optimizations (e.g., GCC ‑O3, Intel floating‑point models), and how can they be mitigated?"
 
 status:
   downloaded: true
@@ -42,7 +42,7 @@ C is a general-purpose, high-level, imperative programming language created by D
 2. [C99](https://en.wikipedia.org/wiki/C99): Adds language and Standard Library features. `int` is no longer implicitly assumed.
 3. [C11](https://en.wikipedia.org/wiki/C11_(C_standard_revision)): Major release adding memory model and concurrency (e.g., threads, atomics, compare-and-swap) support.
 
-Should you have a need to refer to the actual ISO standard document for C, you can obtain a link to the last draft (which may well have errors in it!) before each ISO C standard release in the aforementioned Wikipedia pages' reference sections. (If you need the official document, you may purchase it from the [Standards Council of Canada](http://www.scc.ca/).) 
+Should you have a need to refer to the actual ISO standard document for C, you can obtain a link to the last draft (which may well have errors in it!) before each ISO C standard release in the aforementioned Wikipedia pages' reference sections. (If you need the official document, you may purchase it from [Standards Council of Canada](http://www.scc.ca/).) 
 
 ## Well-Defined Concurrency and Memory Models
 
