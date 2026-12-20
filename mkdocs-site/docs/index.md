@@ -76,21 +76,19 @@ title: Home
 
 | Service | Status |
 |---------|--------|
-| **Vulcan** | :material-check-circle:{ style="color: green" } Operational |
-| **Trillium** | :material-calendar:{ style="color: blue" } Partial Shutdown for Cooling Maintenance |
-| **Narval** | :material-check-circle:{ style="color: green" } Operational |
-| **Cedar Cloud** | :material-check-circle:{ style="color: green" } Operational |
+| **Vulcan** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Trillium** | :material-check-circle:{ style="color: green" } Operational |
+| **Narval** | :material-calendar:{ style="color: blue" } 2026-12-23 |
 | **Graham Cloud** | :material-check-circle:{ style="color: green" } Operational |
-| **Nibi** | :material-check-circle:{ style="color: green" } Operational |
-| **Fir** | :material-check-circle:{ style="color: green" } Operational |
-| **Rorqual** | :material-check-circle:{ style="color: green" } Operational |
+| **Nibi** | :material-calendar:{ style="color: blue" } Holiday Security Shutdown |
+| **Rorqual** | :material-calendar:{ style="color: blue" } 2026-12-23 |
 | **Arbutus** | :material-alert:{ style="color: orange" } Volume Slowness Solution |
-| **Juno** | :material-check-circle:{ style="color: green" } Operational |
-| **Killarney** | :material-check-circle:{ style="color: green" } Operational |
+| **Juno** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Killarney** | :material-calendar:{ style="color: blue" } 2026-12-23 |
 | **Lunaris** | :material-check-circle:{ style="color: green" } Operational |
-| **tamIA** | :material-check-circle:{ style="color: green" } Operational |
+| **tamIA** | :material-calendar:{ style="color: blue" } 2026-12-23 |
 
-<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-13 10:18 UTC. See that page for current incident details.*</small>
+<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-20 02:30 UTC. See that page for current incident details.*</small>
 
 ---
 
@@ -100,18 +98,18 @@ Events from the [Alliance training calendar](https://explora.alliancecan.ca/even
 
 | Date | Event | Link |
 |------|-------|------|
-| TBD | Untitled | [Details](https://training.computeontario.ca/courses/course/view.php?id=200#section-0) |
-| TBD | Untitled | [Details](https://sharcnet-ca.zoom.us/meeting/register/qeYx69LRQE6hqgyzSW9xnw) |
-| TBD | Untitled | [Register](https://forms.gle/3exrfA37XjVx7ZDx6) |
-| TBD | Untitled | [Register](https://ualberta.libcal.com/event/4052085) |
 | TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4090970) |
 | TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091094) |
 | TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4090976) |
 | TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091095) |
 | TBD | Untitled | [Details](https://workrooms.ucalgary.ca/event/4091994) |
 | TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053041) |
+| TBD | Untitled | [Register](https://libcal.mcmaster.ca/event/4053042) |
+| TBD | Untitled | [Register](https://libcal.library.ubc.ca/event/4109933) |
+| TBD | Untitled | [Details](https://scinet.courses/1406) |
+| TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/wVpu-EITTDCeErdSp9IXMA) |
 
-<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-13 10:18 UTC.*</small>
+<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-20 02:30 UTC.*</small>
 
 ---
 

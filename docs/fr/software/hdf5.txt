@@ -63,27 +63,26 @@ Utilisez code>module load hdf/version</code> ou <code>module load hdf5/version</
 
 Pour des exemples de scripts pour l'ordonnanceur Slurm, consultez [[Running_jobs/fr|Exécuter des tâches]]. Nous vous recommandons d'utiliser la commande <code>module load ...</code>dans votre script.
 
-== Lier à des bibliothèques HDF ==
+== Lier à des bibliothèques HDF5 ==
 Voici des exemples en mode séquentiel et en mode parallèle ː
 
-===  Mode séquentiel ===
+=== Mode séquentiel ===
 
 {{Commands
 |module load hdf5/1.14.2
 |gcc example.c -lhdf5
 }}
 
-=== Serial HDF5 with Fortran ===
-Using the serial library and the Fortran 90 interface:
+=== Mode séquentiel avec Fortran 90===
 {{Commands
 |module load hdf5/1.14.2
 |h5fc -o example example.f90
 }}
-The <code>h5fc</code> wrapper supplies the Fortran module path and the link flags for the HDF5, szip and zlib libraries. Run <code>h5fc -show</code> to see the exact command. If you link explicitly, the equivalent is:
+L'enveloppe (''wrapper'') <code>h5fc</code> fournit le chemin du module Fortran et les indicateurs (''flags'') pour lier aux bibliothèques HDF5, szip et zlib. Pour voir la commande exacte, lancez  <code>h5fc -show</code>. Pour lier de manière explicite, l'équivalent est
 {{Commands
 |gfortran -o example example.f90 -lhdf5_fortran -lhdf5 -lsz -lz
 }}
-For an MPI build, load <code>hdf5-mpi/1.14.2</code> and use <code>mpifort</code> in place of <code>gfortran</code>.
+For an MPI build, chargez <code>hdf5-mpi/1.14.2</code> et remplacez  <code>gfortran</code> par <code>mpifort</code>.
 
 === Mode parallèle ===
 

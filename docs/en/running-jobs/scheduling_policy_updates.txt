@@ -3,17 +3,36 @@
 This page records changes to [[job scheduling policies]] 
 which might affect the behaviour of job submission commands <code>sbatch</code>, <code>salloc</code> and  <code>srun</code>.
 
-== Accounts ==
+== RAPs and compute accounts ==
 
-=== RAC allocations ===
+{{Note|[[Frequently_Asked_Questions_about_the_CCDB#Resource_Allocation_Projects_(RAP)|Resource Allocation Projects]] (RAPs) are configured in the scheduler as [https://slurm.schedmd.com/sbatch.html#OPT_account compute accounts]. The two main types are [[Resource Allocation Competition|RAC]] (<code>rrg-*</code> or <code>rpp-*</code>) and <em>default</em> (<code>def-*</code>).}}
 
-* RAC 2026 accounts activated
+=== RAC RAPs (allocations) ===
+
+* RAC 2026 RAPs activated
 ** Fir: 2026-04-06
 ** Nibi: 2026-04-06
 ** Narval: 2026-04-07
 ** Rorqual: 2026-04-07
 
-=== Other account updates ===
+=== Default RAPs ===
+
+* New definition of an <b><em>active</em> [[Frequently_Asked_Questions_about_the_CCDB#Resource_Allocation_Projects_(RAP)|default RAP]]</b>: a <code>def-*_(cpu|gpu)</code> compute account is considered <em>active</em> if it has been used with at least one pending or running job in the last 7 or 14 days (depending on the cluster).
+** Implementation date and time window:
+*** Fir: 2026-09-03, 14 days
+*** Nibi: 2026-09-03, 14 days
+*** Narval: 2026-10-30, 7 days
+*** Rorqual: 2026-10-14, 7 days
+** Before the change, the time window was about 10 minutes long. In fact, a default RAP became <em>inactive</em> as soon as there was no job in the [[Monitoring_jobs#Current_jobs|output of <code>squeue</code>]]. That definition kept the number of <em>active</em> default RAPs relatively low.
+** After the change, the number of <em>active</em> default RAPs has increased.
+** Consequently, the [[Job_scheduling_policies#Target_and_recent_usage_with_sshare|allocated amount of <code>RawShares</code>]] is now reduced for each default RAP because the total amount of <code>RawShares</code> reserved for all default RAPs is divided equally among the <em>active</em> ones.
+*** Note 1: the division is done independently for CPU and GPU RAPs.
+*** Note 2: in parallel of this change, the demand for GPU resources has increased significantly. There are really more users that want to submit jobs to a fixed amount of resources, which has lengthened even further the waiting time.
+** Reasons for this change:
+*** With a certain rotation of newly <em>active</em> and <em>inactive</em> default RAPs, having respectively a very high and a low priority, the average priority of the <em>active</em> default RAPs was too high, and this was affecting the RAC RAPs that were used continuously but not at their full potential.
+*** At the beginning of summer 2026, our investigations have found an increasing [[Job_scheduling_policies#Target_and_recent_usage_with_sshare|amount of <code>RawUsage</code>]] from the <em>inactive</em> default RAPs, and this result was caused by the increased rotation of <em>active</em> and <em>inactive</em> default RAPs. To ensure the intended fairness in the system between default and RAC RAPs, we had to adjust the implemented scheduling policy.
+
+=== Sub-allocations ===
 
 * Sub-allocations available
 ** Fir: 2026-04-06
