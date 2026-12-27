@@ -76,19 +76,21 @@ title: Home
 
 | Service | Status |
 |---------|--------|
-| **Vulcan** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Vulcan** | :material-close-circle:{ style="color: red" } 2026-12-23 |
 | **Trillium** | :material-check-circle:{ style="color: green" } Operational |
-| **Narval** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Narval** | :material-close-circle:{ style="color: red" } 2026-12-23 |
+| **Cedar Cloud** | :material-close-circle:{ style="color: red" } 2026-12-23 |
 | **Graham Cloud** | :material-check-circle:{ style="color: green" } Operational |
-| **Nibi** | :material-calendar:{ style="color: blue" } Holiday Security Shutdown |
-| **Rorqual** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Nibi** | :material-close-circle:{ style="color: red" } Holiday Security Shutdown |
+| **Fir** | :material-close-circle:{ style="color: red" } 2026-12-23 |
+| **Rorqual** | :material-close-circle:{ style="color: red" } 2026-12-23 |
 | **Arbutus** | :material-alert:{ style="color: orange" } Volume Slowness Solution |
-| **Juno** | :material-calendar:{ style="color: blue" } 2026-12-23 |
-| **Killarney** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **Juno** | :material-close-circle:{ style="color: red" } 2026-12-23 |
+| **Killarney** | :material-close-circle:{ style="color: red" } 2026-12-23 |
 | **Lunaris** | :material-check-circle:{ style="color: green" } Operational |
-| **tamIA** | :material-calendar:{ style="color: blue" } 2026-12-23 |
+| **tamIA** | :material-close-circle:{ style="color: red" } 2026-12-23 |
 
-<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-20 02:30 UTC. See that page for current incident details.*</small>
+<small>*Auto-generated from [status.alliancecan.ca](https://status.alliancecan.ca) &mdash; updated 2026-12-27 02:45 UTC. See that page for current incident details.*</small>
 
 ---
 
@@ -109,7 +111,7 @@ Events from the [Alliance training calendar](https://explora.alliancecan.ca/even
 | TBD | Untitled | [Details](https://scinet.courses/1406) |
 | TBD | Untitled | [Details](https://engagedri-ca.zoom.us/meeting/register/wVpu-EITTDCeErdSp9IXMA) |
 
-<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-20 02:30 UTC.*</small>
+<small>*Auto-generated from [explora.alliancecan.ca/events](https://explora.alliancecan.ca/events) &mdash; updated 2026-12-27 02:45 UTC.*</small>
 
 ---
 
